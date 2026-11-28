@@ -46,3 +46,9 @@ En `fuente/content.js`, la lista `CAPSULAS` tiene una entrada por cápsula. Copi
 ## Contenido fiscal
 
 El texto fiscal (Módulo 9, sección e.firmas y sellos, anexos 5 a 7 del kit y fundamentos) está en `fuente/fiscal_contenido.js` y `fuente/fiscal.js`. Si el contador pide cambios, se editan ahí y se vuelve a ejecutar `python3 build.py`.
+
+## Diseño y gamificación
+
+- `fuente/ilustraciones.js`: ilustraciones propias en SVG (portada, 9 módulos, tareas del dueño) y los sellos.
+- `fuente/juego.js`: puntos, 11 sellos (insignias) y la celebración al ganar uno. Todo se calcula con lo que ya guarda la app; solo se agrega la lista de sellos ya vistos por persona.
+- `fuente/titulos.woff2`: tipografía de títulos (Bricolage Grotesque, licencia SIL OFL), incrustada en el HTML para que funcione sin internet.

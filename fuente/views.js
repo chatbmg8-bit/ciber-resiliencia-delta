@@ -65,7 +65,7 @@ function marco(r) {
     <a class="brand" href="#${NAV[S.ui.modo][0][0]}"><span class="logo">${LOGO}</span><span><b>Ciber Resiliencia como Servicio</b><em>Despachos contables · Equipo DELTA</em></span></a>
     <div class="ctl">${cons
       ? `<span class="modo-c">Equipo DELTA</span><select id="sel-despacho" data-c="did" aria-label="Despacho activo"><option value="">${ds.length ? 'Elige un despacho' : 'Sin despachos'}</option>${ds.map(x => `<option value="${esc(x.id)}"${x.id === S.ui.did ? ' selected' : ''}>${esc(x.nombre)}</option>`).join('')}</select><button class="btn sm" data-a="modo" data-v="despacho">Ver como despacho</button>`
-      : `${d ? `<span class="quien"><b>${esc(d.nombre)}</b>${p ? ' · ' + esc(p.alias) : ''}</span>` : ''}<button class="lnk mini" data-a="modo" data-v="consultor">Acceso Equipo DELTA</button>`}
+      : `${p ? chipPuntos(p) : ''}${d ? `<span class="quien"><b>${esc(d.nombre)}</b>${p ? ' · ' + esc(p.alias) : ''}</span>` : ''}<button class="lnk mini" data-a="modo" data-v="consultor">Acceso Equipo DELTA</button>`}
     </div></div>
     <nav class="tabs" aria-label="Secciones"><div class="wrap">${NAV[S.ui.modo].map(x => `<a href="#${x[0]}" class="${x[0] === r ? 'on' : ''}"${x[0] === r ? ' aria-current="page"' : ''}>${x[1]}${cons ? '' : navEstado(x[0])}</a>`).join('')}</div></nav>
   </header>`;
@@ -99,16 +99,16 @@ const sobreServicio = () => `<details class="sobre"><summary>Sobre el servicio: 
     ${fuentesHTML(['nist'])}</div></details>`;
 V.inicio = () => {
   const d = D(), p = P();
-  if (!d) return `<section class="hero"><p class="eyebrow">Piloto para despachos contables</p><h1>${LEMA}</h1>
-    <p class="lead">Cada tema parte de lo que le importa a tu despacho: tus clientes, tus ingresos, tu reputación y tus obligaciones fiscales. No necesitas conocimientos técnicos.</p></section>
+  if (!d) return `${heroBienvenida(LEMA, 'Cada tema parte de lo que le importa a tu despacho: tus clientes, tus ingresos, tu reputación y tus obligaciones fiscales. No necesitas conocimientos técnicos.')}
     <div class="card unir"><h2>Para empezar, escribe el código de tu despacho</h2><p>Viene en el mensaje del Equipo DELTA. Tiene esta forma: D-AB12. Si abriste la app desde el enlace del mensaje, este paso no aparece.</p><div class="row"><input id="in-codigo" placeholder="D-____" autocomplete="off" aria-label="Código del despacho" style="max-width:200px"><button class="btn p" data-a="unir">Entrar</button></div></div>
     ${sobreServicio()}`;
-  if (!p) return `<h1>Bienvenida y bienvenido</h1>${vAlias(d)}${dueno(d)}${sobreServicio()}`;
+  if (!p) return `${heroBienvenida('Bienvenida y bienvenido a la capacitación de ' + esc(d.nombre), 'Unos 50 minutos en total, en pasos cortos. Cada paso suma puntos y algunos te dan sellos para tu libreta.')}${vAlias(d)}${dueno(d)}${sobreServicio()}`;
   const hechos = MINIMA.filter(x => pasoHecho(p, x)).length, total = MINIMA.length, sig = siguiente(p), compH = COMPL.filter(x => pasoHecho(p, x)).length;
   const minRest = MINIMA.filter(x => !pasoHecho(p, x)).reduce((a, x) => a + pasoMin(x), 0);
-  return `<div class="hola"><div><p class="eyebrow">${esc(d.nombre)}</p><h1>Hola, ${esc(p.alias)}</h1></div>
-      <div class="avance"><div class="prog"><i style="width:${hechos / total * 100}%"></i></div><small><b>Ruta mínima: ${hechos} de ${total} pasos</b>${hechos < total ? ' · faltan unos ' + minRest + ' min' : ' · completa'} · complementario ${compH} de ${COMPL.length} · <button class="lnk" data-a="pid" data-v="">No soy ${esc(p.alias)}</button></small></div></div>
+  return `${heroParticipante(d, p)}
     ${sigueBloque(p)}
+    ${libretaResumen(p)}
+    <h2 class="sep">Tu ruta <small>ruta mínima ${hechos} de ${total} · complementario ${compH} de ${COMPL.length}</small></h2>
     <div class="etapas">${RUTA.map(([et, xs0, comp]) => { const xs = PASOS_RUTA.filter(x => x.et === et), n = xs.filter(x => pasoHecho(p, x)).length; return `<div class="etapa ${comp ? 'comp' : ''}"><h3>${comp ? 'Complementario' : et}<span>${n}/${xs.length}</span></h3>${comp ? '<p class="mini">A tu ritmo, durante la semana. Profundiza; no es requisito.</p>' : ''}${xs.map(x => { const ok = pasoHecho(p, x); return `<button class="paso-r ${ok ? 'ok' : x === sig ? 'ya' : ''}" data-a="paso" data-v="${x.t}:${x.v}"${x.v === 'quizFinal' && !p.quizInicial ? ' disabled title="Primero el quiz inicial"' : ''}><i></i><span>${pasoTxt(x)}<em>${pasoMin(x)} min</em></span></button>`; }).join('')}</div>`; }).join('')}</div>
     ${p.quizInicial ? `<div class="card paso"><div><h2>Envía tus resultados</h2><p>Se guardan solo en este dispositivo. La app te los pide al terminar el quiz inicial y el final; también puedes copiarlos aquí cuando quieras. No incluyen datos de clientes.</p></div><button class="btn" data-a="codigo">Copiar mis resultados</button></div>` : ''}
     ${dueno(d)}${sobreServicio()}`;
@@ -120,7 +120,8 @@ function sigueBloque(p) {
 }
 function dueno(d) {
   const n = contestadas(diag(d.id).resp), e = S.encuesta[d.id] || {}, k = kit(d.id), cm = compromisos(d.id).length, ne = contestadas(efirma(d.id).resp), nt = contestadas(tiDe(d.id).resp);
-  const b = (h, num, t, s, m, ok, extra) => `<a class="big" href="#${h}"${extra || ''}><b><span class="nn">${num}</span> ${t}</b><span>${s}</span><span class="meta-b ${ok ? 'ok' : ''}">${m}</span></a>`;
+  const ics = { diagnostico: 'diag', efirmas: 'efirmas', ti: 'ti', capacitacion: 'calc', reporte: 'reporte', encuesta: 'encuesta' };
+  const b = (h, num, t, s, m, ok, extra) => `<a class="big ${ok ? 'ok' : ''}" href="#${h}"${extra || ''}><span class="big-ic">${ILUS[ics[h]]}</span><b><span class="nn">${num}</span> ${t}</b><span>${s}</span><span class="meta-b ${ok ? 'ok' : ''}">${m}</span></a>`;
   return `<div><h2>Para el dueño o socio</h2><p class="nota" style="margin:4px 0 12px">Lo contesta una sola persona por despacho, en este orden. Los cuatro primeros, <b>antes</b> de la reunión de entrega (unos 35 minutos); los dos últimos, <b>en</b> la reunión. Al terminar cada uno, la app te muestra un código para enviarlo al Equipo DELTA.</p><div class="dueno">
     ${b('diagnostico', 1, 'Diagnóstico de madurez', DIAG.length + ' preguntas sobre cómo opera hoy el despacho. Unos 17 min.', diagListo(d.id) ? '✓ Completo' : n ? n + ' de ' + DIAG.length + ' contestadas →' : 'Empezar →', diagListo(d.id))}
     ${b('efirmas', 2, 'e.firmas y sellos de clientes', 'Cómo se guardan y quién puede abrirlas. Sin RFC ni nombres. Unos 5 min.', efListo(d.id) ? '✓ Completo' : ne ? ne + ' de ' + EF_PREG.length + ' →' : 'Empezar →', efListo(d.id))}
@@ -153,7 +154,7 @@ V.capacitacion = () => {
     <div class="card paso ${qi ? 'hecho' : ''}"><div><h2>Quiz inicial</h2><p>16 preguntas, unos 6 minutos, antes de la sesión en vivo. Contesta lo que sabes hoy; las respuestas se revisan al final del programa.</p></div>
       ${qi ? pill('Completado', 'ok') : '<button class="btn p" data-a="quiz" data-v="quizInicial">Comenzar</button>'}</div>
     <h2 class="sep">Los ${MODULOS.length} módulos <small>1, 4, 6 y 8 son de la ruta mínima · 2, 3, 7 y 9 complementarios · 5 para el dueño o socio</small></h2>
-    <div class="mods">${MODULOS.map((m, i) => `<button class="mod ${av[i] ? 'hecho' : ''}" data-a="mod" data-v="${m.n}"><span class="n">${m.n}</span><span class="tx"><b>${m.titulo}</b><em>${m.ejercicio} · ${m.min} min</em></span><span class="tags">${lpill(m.lugar)}${[2, 3, 7, 9].includes(m.n) ? pill('Complementario') : m.n === 5 ? pill('Dueño o socio') : ''}${av[i] ? pill('Completado', 'ok') : ''}</span></button>`).join('')}</div>
+    <div class="mods">${MODULOS.map((m, i) => `<button class="mod ${av[i] ? 'hecho' : ''}" data-a="mod" data-v="${m.n}"><span class="mod-il">${ILUS['m' + m.n]}</span><span class="mod-b"><span class="mod-n">Módulo ${m.n} · ${m.min} min</span><b>${m.titulo}</b><em>${m.ejercicio}</em><span class="tags">${lpill(m.lugar)}${[2, 3, 7, 9].includes(m.n) ? pill('Complementario') : m.n === 5 ? pill('Dueño o socio') : ''}${av[i] ? pill('Completado', 'ok') : ''}</span></span>${av[i] ? '<span class="mod-sello" aria-hidden="true">Hecho</span>' : `<span class="mod-pts">+${PUNTOS.modulo} pts</span>`}</button>`).join('')}</div>
     <div class="card paso ${qf ? 'hecho' : ''}"><div><h2>Quiz final</h2><p>16 preguntas equivalentes a las del inicio, con otros casos. Se contesta antes de la reunión de entrega; al terminar verás tu mejora y la explicación de cada respuesta.</p></div>
       ${qf ? pill('Completado', 'ok') : (qi ? '<button class="btn p" data-a="quiz" data-v="quizFinal">Comenzar</button>' : pill('Primero el quiz inicial'))}</div>
     <div class="card paso"><div><h2>Envía tus resultados</h2><p>Tus respuestas se guardan solo en este dispositivo. Al terminar cada etapa, copia tus resultados y pégalos en un mensaje al Equipo DELTA. No incluyen datos de clientes.</p></div><button class="btn p" data-a="codigo">Copiar mis resultados</button></div>
@@ -176,7 +177,7 @@ function vQuiz(p) {
 function vModulo(p, n) {
   const m = MODULOS[n - 1], did = S.ui.did;
   return `<p>${p ? '<button class="lnk" data-a="mod" data-v="">← Volver a la capacitación</button>' : '<button class="lnk" data-a="alinicio">← Volver al inicio</button>'}</p>
-    <p class="eyebrow">Módulo ${m.n} · ${m.tema} ${lpill(m.lugar)}</p><h1>${m.titulo}</h1>${!p ? '<p class="nota">Lo llena el dueño o socio con los números del despacho. No necesita alias.</p>' : ''}
+    <header class="mod-head"><div><p class="eyebrow">Módulo ${m.n} · ${m.tema} ${lpill(m.lugar)}</p><h1>${m.titulo}</h1>${!p ? '<p class="nota">Lo llena el dueño o socio con los números del despacho. No necesita alias.</p>' : `<p class="nota">Al completarlo sumas ${PUNTOS.modulo} puntos.</p>`}</div><div class="mod-head-il">${ILUS['m' + m.n]}</div></header>
     <div class="card leccion"><h2>Microlección <small>lectura de unos ${minLectura(m)} min</small></h2>${m.leccion.map(s => `<h3>${s[0]}</h3><div>${s[1]}</div>`).join('')}${m.clave ? `<div class="clave"><b>Lo esencial</b><ul>${m.clave.map(c => `<li>${c}</li>`).join('')}</ul></div>` : ''}${fuentesHTML(m.fuentes)}</div>
     <div class="card ejercicio"><h2>Ejercicio: ${m.ejercicio}</h2>${m.solo ? `<p class="nota">${m.solo}</p>` : ''}${EJ[n](p, did)}</div>
     ${m.guia ? `<details class="card guia"><summary>Guía para conversar en la sesión en vivo</summary><ol>${m.guia.map(g => `<li>${g}</li>`).join('')}</ol></details>` : ''}`;

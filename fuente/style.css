@@ -445,3 +445,154 @@ ul.req li{color:var(--suave)} ul.req li.ok{color:var(--verde);font-weight:600}
 .paq h2 .chk{font-size:1.1rem;font-weight:700}
 @media (max-width:640px){.subtabs{grid-template-columns:1fr}.subtabs a{padding:8px 10px}}
 @media print{.norma{border-color:#999;background:none;color:#000}}
+
+/* =====================================================================
+   Identidad visual 2 · "Libreta de sellos"
+   Papel con renglones de libro mayor, verde pino para actuar, tinta violeta
+   solo para sellos y ámbar solo para puntos. Tema claro.
+   ===================================================================== */
+:root{
+  --pri:#1d6b57; --pri-d:#124a3c; --pri-f:#e3f0ea; --anillo:#5fb093;
+  --violeta:#5a3ea6; --violeta-f:#efeafb; --ambar:#e3a21a; --ambar-f:#fdf2d8; --ambar-d:#8a5b05;
+  --osc:#16201c; --tinta:#232b28; --suave:#5a6661; --fondo:#eef3ef; --papel:#fffefb; --borde:#d9e2dc; --linea-in:#c3cec8;
+  --renglon:#dcebe3;
+  --titulo:'Bricolage','Inter',system-ui,sans-serif;
+  --sombra:0 1px 0 rgba(22,32,28,.04),0 6px 18px -10px rgba(22,32,28,.18);
+}
+body{background:var(--fondo)}
+h1,h2,h3,.brand b{font-family:var(--titulo)}
+h1{font-weight:780;letter-spacing:-.025em}
+h2{font-weight:700;letter-spacing:-.015em;font-size:1.2rem}
+h3{font-weight:700}
+.eyebrow{text-transform:none;letter-spacing:0;font-size:.86rem;font-weight:650}
+.t thead th{text-transform:none;letter-spacing:0;font-size:.8rem}
+.etapa h3{text-transform:none;letter-spacing:0;font-size:.95rem;color:var(--osc)}
+.etapa h3 span{color:var(--suave)}
+
+/* Encabezado */
+.top{background:rgba(255,254,251,.94);backdrop-filter:saturate(1.4) blur(8px)}
+.logo{background:var(--pri);border-radius:11px}
+.tabs a{border-bottom:0;border-radius:999px;padding:7px 13px;margin:4px 0 8px}
+.tabs a.on{background:var(--pri-f);color:var(--pri-d)}
+.tabs a:hover:not(.on){background:#f1f4f1}
+.pts{display:inline-flex;align-items:center;gap:6px;background:var(--ambar-f);color:var(--ambar-d);border:1px solid #f3d998;border-radius:999px;padding:4px 12px 4px 8px;text-decoration:none;font-size:.82rem;white-space:nowrap}
+.pts svg{width:17px;height:17px;color:var(--ambar)}
+.pts b{font-family:var(--titulo);font-size:1rem;color:#5c3d03;font-variant-numeric:tabular-nums}
+.pts.grande{font-size:.9rem;padding:6px 14px 6px 10px}.pts.grande b{font-size:1.35rem}.pts.grande svg{width:22px;height:22px}
+
+/* Botones: se sienten "presionables" */
+.btn{border-radius:10px;font-weight:650}
+.btn.p{box-shadow:0 2px 0 var(--pri-d);}
+.btn.p:active:not(:disabled){transform:translateY(1px);box-shadow:0 1px 0 var(--pri-d)}
+.chip{border-radius:999px}
+
+/* Tarjetas */
+.card{border-radius:16px;border-color:var(--borde);box-shadow:var(--sombra)}
+.tile{border-radius:12px}
+.tile b{font-family:var(--titulo);font-weight:750}
+.prog{height:10px;border-radius:99px;background:#dfe8e2}
+.prog i{border-radius:99px}
+
+/* Portada */
+.portada{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px 28px;align-items:center;border:1px solid var(--borde);border-radius:24px;padding:34px 36px 30px 64px;overflow:hidden;box-shadow:var(--sombra);
+  background:linear-gradient(90deg,transparent 40px,#f1b8ae 40px,#f1b8ae 41.5px,transparent 41.5px),repeating-linear-gradient(180deg,var(--papel) 0 31px,var(--renglon) 31px 32px),var(--papel)}
+.portada-tx{display:flex;flex-direction:column;gap:14px;min-width:0}
+.portada h1{font-size:clamp(2rem,4.6vw,3rem);line-height:1.02;max-width:16ch}
+.portada.bienvenida h1{font-size:clamp(1.7rem,3.8vw,2.5rem);max-width:20ch}
+.saludo{font-weight:650;color:var(--pri)}
+.portada-il{display:flex;justify-content:center}
+.portada-il .ilus{width:100%;max-width:340px;height:auto}
+.marcador{display:flex;gap:10px;flex-wrap:wrap}
+.m-item{background:var(--papel);border:1px solid var(--borde);border-radius:14px;padding:10px 16px;min-width:104px;display:flex;flex-direction:column}
+.m-n{font-family:var(--titulo);font-size:1.9rem;font-weight:800;line-height:1.05;color:var(--osc);font-variant-numeric:tabular-nums}
+.m-n small{font-size:1rem;color:var(--suave);font-weight:600;margin-left:1px}
+.m-l{font-size:.8rem;color:var(--suave)}
+.m-item:first-child{background:var(--ambar-f);border-color:#f3d998}.m-item:first-child .m-n{color:#6b4703}
+.m-item:nth-child(2){background:var(--violeta-f);border-color:#d8ccf3}.m-item:nth-child(2) .m-n{color:var(--violeta)}
+.nivelbar{display:flex;flex-direction:column;gap:7px;max-width:520px}
+.nb-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nb-top b{font-family:var(--titulo);font-size:1.15rem}
+.nb-badge{background:var(--pri);color:#fff;border-radius:999px;padding:2px 11px;font-size:.78rem;font-weight:700}
+.nb-sig{font-size:.84rem;color:var(--suave);margin-left:auto}
+.xpbar{height:14px;border-radius:99px;background:#e2ebe5;border:1px solid #d3dfd7;overflow:hidden}
+.xpbar i{display:block;height:100%;border-radius:99px;background:repeating-linear-gradient(135deg,var(--pri) 0 10px,#25806a 10px 20px);min-width:14px}
+.promesas{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-weight:600;color:var(--osc)}
+.promesas li{display:flex;gap:8px;align-items:center}
+.promesas svg{width:18px;height:18px;color:var(--ambar);flex:none}
+
+/* Siguiente paso: claro, con acento pino */
+.sigue{background:var(--papel);color:var(--tinta);border:1px solid var(--borde);border-left:8px solid var(--pri);border-radius:18px;box-shadow:var(--sombra)}
+.sigue h2{color:var(--osc);font-size:1.35rem}
+.sigue p{color:var(--suave)}
+.sigue .eyebrow{color:var(--pri)}
+.sigue .btn.p{background:var(--pri);color:#fff;border-color:var(--pri)}
+.sigue .btn.p:hover{background:var(--pri-d)}
+.sigue.compl{border-left-color:var(--violeta)}
+.sigue.fin{background:var(--verde-f);border-left-color:var(--verde)}
+
+/* Libreta de sellos */
+.libreta-card{gap:14px}
+.libreta{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px}
+.libreta .sello{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.libreta .sello b{font-family:var(--titulo);font-size:.98rem;color:var(--osc)}
+.libreta .sello small{font-size:.8rem;line-height:1.35}
+.libreta .sello:not(.ok) b{color:var(--suave)}
+.sello-svg{width:96px;height:96px;display:block}
+.sello-svg.no{opacity:.75}
+.libreta.compacta{display:flex;flex-wrap:wrap;gap:6px}
+.libreta.compacta .sello-svg{width:58px;height:58px}
+.libreta.compacta .sello:not(.ok){opacity:.7}
+
+/* Módulos */
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.mod{position:relative;flex-direction:column;align-items:stretch;padding:0;gap:0;border-radius:18px;overflow:hidden;box-shadow:var(--sombra);transition:transform .15s,box-shadow .15s,border-color .15s;flex-wrap:nowrap}
+.mod:hover{transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(22,32,28,.35)}
+.mod-il{display:block;background:linear-gradient(180deg,#f6faf7,#eef5f0);border-bottom:1px solid var(--borde);padding:10px 0 4px}
+.mod-il .ilus{display:block;width:100%;max-width:200px;height:118px;margin:0 auto}
+.mod-b{display:flex;flex-direction:column;gap:5px;padding:14px 16px 16px}
+.mod-n{font-size:.8rem;font-weight:650;color:var(--pri)}
+.mod-b b{font-family:var(--titulo);font-size:1.06rem;line-height:1.25;color:var(--osc)}
+.mod-b em{font-style:normal;font-size:.86rem;color:var(--suave)}
+.mod-b .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.mod-pts{position:absolute;top:12px;right:12px;background:var(--ambar-f);color:#6b4703;border:1px solid #f3d998;border-radius:999px;padding:2px 10px;font-size:.76rem;font-weight:700}
+.mod-sello{position:absolute;top:16px;right:12px;transform:rotate(-10deg);border:3px double var(--violeta);color:var(--violeta);border-radius:8px;padding:2px 10px;font-family:var(--titulo);font-weight:800;font-size:.95rem;background:rgba(255,255,255,.75);letter-spacing:.04em}
+.mod.hecho .mod-il{filter:saturate(.75)}
+.mod-head{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center}
+.mod-head>div:first-child{display:flex;flex-direction:column;gap:8px}
+.mod-head-il .ilus{width:170px;height:auto;display:block}
+
+/* Tareas del dueño */
+.big{border-radius:16px;padding:18px 18px 16px;gap:6px}
+.big-ic .ilus{width:44px;height:44px;display:block}
+.big.ok{border-color:#b9dcc7;background:linear-gradient(180deg,#fbfefc,#f1f8f4)}
+.big .nn{background:var(--pri);color:#fff}
+
+/* Celebración de sello */
+#celebra{position:fixed;right:20px;bottom:20px;z-index:70;pointer-events:none}
+#celebra .cel-card{display:none}
+#celebra.on .cel-card{display:flex;pointer-events:none;gap:14px;align-items:center;background:var(--papel);border:2px solid var(--violeta);border-radius:18px;padding:14px 40px 14px 14px;box-shadow:0 18px 40px -16px rgba(90,62,166,.5);max-width:360px;position:relative;animation:entra .35s ease-out}
+.cel-sello .sello-svg{width:86px;height:86px;animation:estampa .55s cubic-bezier(.2,1.4,.4,1) both}
+.cel-card b{display:block;font-family:var(--titulo);font-size:1.15rem;color:var(--violeta)}
+.cel-card span{display:block;font-size:.9rem;color:var(--tinta)}
+.cel-card a{font-size:.88rem;font-weight:650;color:var(--violeta)}
+.cel-card a,.cel-x{pointer-events:auto}
+.cel-x{position:absolute;top:6px;right:8px;border:0;background:none;font-size:1.3rem;line-height:1;color:var(--suave);cursor:pointer;padding:4px}
+@keyframes estampa{0%{transform:scale(1.9) rotate(-28deg);opacity:0}55%{transform:scale(.9) rotate(-6deg);opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+@keyframes entra{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+
+/* Quiz más amable */
+.op{border-radius:12px;padding:13px 16px;font-size:.98rem}
+.ops .op{box-shadow:0 1px 0 rgba(22,32,28,.04)}
+
+@media (max-width:760px){
+  .portada{grid-template-columns:1fr;padding:22px 18px 20px 44px;background:linear-gradient(90deg,transparent 26px,#f1b8ae 26px,#f1b8ae 27.5px,transparent 27.5px),repeating-linear-gradient(180deg,var(--papel) 0 31px,var(--renglon) 31px 32px),var(--papel)}
+  .portada-il{order:-1}.portada-il .ilus{max-width:220px}
+  .m-item{min-width:0;flex:1 1 0;padding:8px 10px}.m-n{font-size:1.5rem}
+  .nb-sig{margin-left:0}
+  .mod-head{grid-template-columns:1fr}.mod-head-il{display:none}
+  #celebra{left:12px;right:12px;bottom:12px}#celebra.on .cel-card{max-width:none}
+  .libreta{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+  .pts span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.cel-sello .sello-svg,#celebra.on .cel-card{animation:none}.mod:hover{transform:none}}
+@media print{#celebra{display:none!important}}

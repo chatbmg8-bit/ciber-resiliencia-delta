@@ -42,6 +42,7 @@ function tilesPersona(p, st) {
     <div class="tile ${qi && qf && qf.pct - qi.pct >= 20 ? 'ok' : ''}"><span>Mejora</span><b>${qi && qf ? (qf.pct - qi.pct >= 0 ? '+' : '') + r1(qf.pct - qi.pct) + ' pts' : '—'}</b></div>
     <div class="tile"><span>Ruta mínima</span><b>${st.ruta} de ${MINIMA.length} pasos</b></div>
     <div class="tile"><span>Simulador de mensajes</span><b>${st.ph.n ? st.ph.ok + ' de ' + st.ph.n : '—'}</b></div>
+    <div class="tile"><span>Sellos · puntos</span><b>${sellosDe(p).length} de ${SELLOS.length} · ${puntosDe(p).total}</b></div>
     <div class="tile"><span>Simulacro: acertadas · reloj</span><b>${st.rs.n ? st.rs.ok + ' de ' + st.rs.n + ' · ' + hTxt(st.rs.horas) : '—'}</b></div>
     <div class="tile"><span>Casos de IA · Módulo 8</span><b>${st.ia.n ? st.ia.ok + '/' + st.ia.n : '—'} · ${st.ej8.n ? st.ej8.ok + '/' + st.ej8.n : '—'}</b></div>
     <div class="tile"><span>Nivel</span><b>${nivel(p).act.n}. ${nivel(p).act.t}</b></div>

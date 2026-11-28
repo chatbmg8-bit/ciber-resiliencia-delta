@@ -14,6 +14,7 @@ function render() {
     const r = ruta();
     app.innerHTML = marco(r) + avisos() + `<main class="wrap">${V[r]()}</main>` + pie();
     if (typeof medirTop === 'function') medirTop();
+    if (typeof revisarSellos === 'function') setTimeout(revisarSellos, 350);
   } catch (e) {
     try { console.error(e); } catch (x) {}
     app.innerHTML = `<main class="wrap"><div class="card aviso"><h1>Algo no salió bien en esta pantalla</h1><p>Tus respuestas guardadas siguen en este dispositivo. Prueba volver al inicio. Si se repite, envía tus resultados al Equipo DELTA y avísales qué estabas haciendo.</p>
@@ -79,6 +80,7 @@ const TITULO = 'Ciber Resiliencia como Servicio';
 const slug = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'despacho';
 
 const ACC = {
+  celcerrar: () => { const el = document.getElementById('celebra'); if (el) el.className = ''; _celebrando = false; },
   modo: v => { if (v === 'consultor' && !accesoOk()) return pedirAcceso(); S.ui.modo = v; save(); T.confirm = null; ir(NAV[v][0][0]); },
   acceso: () => { const i = document.getElementById('in-acceso'); if (!abrirAcceso(i.value)) { i.value = ''; i.focus(); document.getElementById('m-err').textContent = 'El código no es correcto.'; return; } document.getElementById('modal').className = ''; ACC.modo('consultor'); toast('Acceso del Equipo DELTA abierto en este dispositivo.'); },
   bloquear: () => { cerrarAcceso(); S.ui.modo = 'despacho'; save(); ir('inicio'); toast('Acceso del equipo cerrado en este dispositivo.'); },
@@ -165,7 +167,7 @@ const ACC = {
   hecho: v => {
     const n = +v, k = kit(S.ui.did);
     if (n === 5) { if (!calcListo(k.calculadora)) return toast('Faltan datos para calcular el costo.'); k.calculadora.fecha = hoy(); k.calculadora.ts = Date.now(); }
-    marcar(P(), n); T.mod = null; if (!P()) { location.hash = 'inicio'; if (n === 5) ACC.codigo('calc'); else toast('Guardado.'); return; } render(); arriba(); if (n === 5) ACC.codigo('calc'); else toast('Módulo ' + n + ' completado.');
+    marcar(P(), n); T.mod = null; if (!P()) { location.hash = 'inicio'; if (n === 5) ACC.codigo('calc'); else toast('Guardado.'); return; } render(); arriba(); if (n === 5) ACC.codigo('calc'); else toast('Módulo ' + n + ' completado · +' + PUNTOS.modulo + ' puntos');
   },
   accfila: () => { const a = kit(S.ui.did).accesos; a.filas.push({ puesto: '', s: {} }); a.ts = Date.now(); save(); render(); },
   encuesta: () => { const e = S.encuesta[S.ui.did] || {}; if (!e.utilidad) return toast('Falta calificar la utilidad del servicio (1 a 5).'); if (!pagoOrden(e)) return toast('Revisa los cuatro precios: deberían ir de menor a mayor.'); e.ts = Date.now(); e.fecha = hoy(); save(); render(); ACC.codigo('encuesta'); },
@@ -241,6 +243,7 @@ window.addEventListener('afterprint', () => { document.getElementById('print-are
 })();
 function medirTop() { const h = document.querySelector('.top'); if (h) document.documentElement.style.setProperty('--topH', h.offsetHeight + 'px'); }
 window.addEventListener('resize', medirTop);
+try { document.body.insertAdjacentHTML('beforeend', DEFS_TINTA); } catch (e) {}
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
 if (location.protocol === 'https:' && /github\.io$/.test(location.hostname) && !EMBEBIDO) { // instalable y sin conexión solo en la dirección publicada
   [['manifest', 'manifest.webmanifest'], ['apple-touch-icon', 'icono-192.png'], ['icon', 'icono.svg']].forEach(([rel, href]) => { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); });
