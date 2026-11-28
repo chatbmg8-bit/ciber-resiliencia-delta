@@ -18,7 +18,7 @@ function ir(r) { if (location.hash === '#' + r) render(); else location.hash = r
 /* --- Controles enlazados al estado --- */
 const idOf = p => 'c_' + p.replace(/[^a-zA-Z0-9]/g, '_');
 const val = p => { const v = getPath(p); return v == null ? '' : v; };
-function inp(p, o = {}) { return `<input id="${idOf(p)}" data-bind="${p}" type="${o.type || 'text'}" value="${esc(val(p))}" placeholder="${esc(o.ph || '')}"${o.upd ? ` data-upd="${o.upd}"` : ''}${o.min != null ? ` min="${o.min}"` : ''}${o.type === 'number' ? ' inputmode="decimal" step="any"' : ''}>`; }
+function inp(p, o = {}) { return `<input id="${idOf(p)}" data-bind="${p}" type="${o.type || 'text'}" value="${esc(val(p))}" placeholder="${esc(o.ph || '')}"${o.al ? ` aria-label="${esc(o.al)}"` : ''}${o.upd ? ` data-upd="${o.upd}"` : ''}${o.min != null ? ` min="${o.min}"` : ''}${o.type === 'number' ? ' inputmode="decimal" step="any"' : ''}>`; }
 function area(p, o = {}) { return `<textarea id="${idOf(p)}" data-bind="${p}" rows="${o.rows || 2}" placeholder="${esc(o.ph || '')}">${esc(val(p))}</textarea>`; }
 function sel(p, ops, o = {}) { const v = String(val(p)); return `<select id="${idOf(p)}" data-bind="${p}"${o.r ? ' data-r' : ''}${o.upd ? ` data-upd="${o.upd}"` : ''}><option value="">Elige…</option>${ops.map(x => `<option${v === String(x) ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>`; }
 function chk(p, label, o = {}) { return `<label class="chk"><input id="${idOf(p)}" type="checkbox" data-bind="${p}"${val(p) ? ' checked' : ''}${o.upd ? ` data-upd="${o.upd}"` : ''}${o.r ? ' data-r' : ''}><span>${label}</span></label>`; }
@@ -62,15 +62,15 @@ function navEstado(id) {
 function marco(r) {
   const ds = Object.values(S.despachos), d = D(), p = P(), cons = S.ui.modo === 'consultor';
   return `<header class="top"><div class="wrap topin">
-    <a class="brand" href="#${NAV[S.ui.modo][0][0]}"><span class="logo">${LOGO}</span><span><b>Ciber Resiliencia como Servicio</b><em>Despachos contables · Equipo DELTA</em></span></a>
+    <button class="saltar" data-a="saltar">Saltar al contenido</button><a class="brand" href="#${NAV[S.ui.modo][0][0]}" aria-label="Ciber Resiliencia como Servicio, inicio"><span class="logo">${LOGO}</span><span class="brand-tx"><b><span class="b-l">Ciber Resiliencia como Servicio</span><span class="b-s">Ciber Resiliencia</span></b><em>Despachos contables · Equipo DELTA</em></span></a>
     <div class="ctl">${cons
       ? `<span class="modo-c">Equipo DELTA</span><select id="sel-despacho" data-c="did" aria-label="Despacho activo"><option value="">${ds.length ? 'Elige un despacho' : 'Sin despachos'}</option>${ds.map(x => `<option value="${esc(x.id)}"${x.id === S.ui.did ? ' selected' : ''}>${esc(x.nombre)}</option>`).join('')}</select><button class="btn sm" data-a="modo" data-v="despacho">Ver como despacho</button>`
-      : `${p ? chipPuntos(p) : ''}${d ? `<span class="quien"><b>${esc(d.nombre)}</b>${p ? ' · ' + esc(p.alias) : ''}</span>` : ''}<button class="lnk mini" data-a="modo" data-v="consultor">Acceso Equipo DELTA</button>`}
+      : `${p ? chipPuntos(p) : ''}${d ? `<span class="quien"><b>${esc(d.nombre)}</b>${p ? ' · ' + esc(p.alias) : ''}</span>` : ''}`}
     </div></div>
     <nav class="tabs" aria-label="Secciones"><div class="wrap">${NAV[S.ui.modo].map(x => `<a href="#${x[0]}" class="${x[0] === r ? 'on' : ''}"${x[0] === r ? ' aria-current="page"' : ''}>${x[1]}${cons ? '' : navEstado(x[0])}</a>`).join('')}</div></nav>
   </header>`;
 }
-const pie = () => `<footer class="pie"><div class="wrap"><p>Proyecto académico del Equipo DELTA para el Reto Dell. Esta aplicación no es un producto de Dell y no cuenta con su respaldo ni patrocinio.</p><p>No pide ni guarda datos personales de los clientes del despacho. Los participantes se identifican con un alias. <button class="lnk" data-a="codigo">Copiar mis resultados para enviarlos</button> · <button class="lnk" data-a="exportar">Guardar respaldo (JSON)</button></p></div></footer>`;
+const pie = () => { const cons = S.ui.modo === 'consultor'; return `<footer class="pie"><div class="wrap"><p>Proyecto académico del Equipo DELTA para el Reto Dell. Esta aplicación no es un producto de Dell y no cuenta con su respaldo ni patrocinio.</p><p>No pide ni guarda datos personales de los clientes del despacho. Los participantes se identifican con un alias.</p><p class="pie-acc">${cons ? '<button class="lnk" data-a="exportar">Guardar respaldo (JSON)</button>' : `${P() ? '<button class="lnk" data-a="codigo">Copiar mis resultados para enviarlos</button>' : ''}<button class="lnk" data-a="exportar">Guardar respaldo (JSON)</button><button class="lnk" data-a="modo" data-v="consultor">Acceso Equipo DELTA</button>`}</p></div></footer>`; };
 
 /* ================= MODO DESPACHO ================= */
 const V = {};
@@ -102,7 +102,7 @@ V.inicio = () => {
   if (!d) return `${heroBienvenida(LEMA, 'Cada tema parte de lo que le importa a tu despacho: tus clientes, tus ingresos, tu reputación y tus obligaciones fiscales. No necesitas conocimientos técnicos.')}
     <div class="card unir"><h2>Para empezar, escribe el código de tu despacho</h2><p>Viene en el mensaje del Equipo DELTA. Tiene esta forma: D-AB12. Si abriste la app desde el enlace del mensaje, este paso no aparece.</p><div class="row"><input id="in-codigo" placeholder="D-____" autocomplete="off" aria-label="Código del despacho" style="max-width:200px"><button class="btn p" data-a="unir">Entrar</button></div></div>
     ${sobreServicio()}`;
-  if (!p) return `${heroBienvenida('Bienvenida y bienvenido a la capacitación de ' + esc(d.nombre), 'Unos 50 minutos en total, en pasos cortos. Cada paso suma puntos y algunos te dan sellos para tu libreta.')}${vAlias(d)}${dueno(d)}${sobreServicio()}`;
+  if (!p) return `${heroBienvenida('Bienvenida y bienvenido a la capacitación de ' + esc(d.nombre), 'Unos 50 minutos por tu cuenta, en pasos cortos, más unos 30 en la sesión en vivo. Cada paso suma puntos y algunos te dan sellos para tu libreta.')}${vAlias(d)}${dueno(d)}${sobreServicio()}`;
   const hechos = MINIMA.filter(x => pasoHecho(p, x)).length, total = MINIMA.length, sig = siguiente(p), compH = COMPL.filter(x => pasoHecho(p, x)).length;
   const minRest = MINIMA.filter(x => !pasoHecho(p, x)).reduce((a, x) => a + pasoMin(x), 0);
   return `${heroParticipante(d, p)}
@@ -171,7 +171,7 @@ function vQuiz(p) {
   return `<h1>${z.tipo === 'quizInicial' ? 'Quiz inicial' : 'Quiz final'}</h1>
     <div class="prog"><i style="width:${(z.i) / QUIZ.length * 100}%"></i></div>
     <div class="card"><p class="eyebrow">Pregunta ${z.i + 1} de ${QUIZ.length} · Módulo ${q.m}</p><h2>${q.q}</h2>
-      <div class="ops">${z.perm[z.i].map(k => `<button class="op ${e === k ? 'sel' : ''}" data-a="qop" data-v="${k}">${esc(q.o[k])}</button>`).join('')}</div>
+      <div class="ops">${z.perm[z.i].map(k => `<button class="op ${e === k ? 'sel' : ''}" aria-pressed="${e === k}" data-a="qop" data-v="${k}">${esc(q.o[k])}</button>`).join('')}</div>
       <div class="row end"><button class="btn" data-a="qsalir">Salir sin guardar</button><button class="btn p" data-a="qsig" ${e == null ? 'disabled' : ''}>${z.i === QUIZ.length - 1 ? 'Terminar' : 'Siguiente'}</button></div></div>`;
 }
 function vModulo(p, n) {
@@ -379,13 +379,13 @@ V.reporte = () => {
     <div class="card plan30"><div class="row between"><h2>Plan de 30 días</h2>${hs.length ? '<button class="btn sm" data-a="plan30auto">Proponer las 3 de mayor gravedad</button>' : ''}</div>
       <p>Elige de 3 a 5 acciones y ponles <b>responsable y fecha</b>. Lo que no tiene dueño ni fecha, no se hace. El plan aparece en el reporte y se revisa en la llamada de seguimiento.</p>
       ${hs.length ? `<div class="scroll"><table class="t ed p30"><thead><tr><th>Incluir</th><th>ID</th><th>Acción sin costo</th><th>Responsable (puesto)</th><th>Fecha compromiso</th><th>Hecho</th></tr></thead><tbody>
-        ${ver.map(h => { const k = `${b}.items.${h.key}`; return `<tr><td class="c"><input type="checkbox" aria-label="Incluir ${h.id}" data-bind="${k}.on" data-upd="rep" ${(pl.items[h.key] || {}).on ? 'checked' : ''}></td><th>${h.id}</th><td class="acc">${esc(h.a0)}<br><small>${esc(h.titulo)} · gravedad ${h.g}</small></td><td>${inp(k + '.resp', { ph: 'Quién', upd: 'rep' })}</td><td>${inp(k + '.fecha', { type: 'date', upd: 'rep' })}</td><td class="c"><input type="checkbox" aria-label="${h.id} hecho" data-bind="${k}.hecho" data-upd="rep" ${(pl.items[h.key] || {}).hecho ? 'checked' : ''}></td></tr>`; }).join('')}</tbody></table></div>
+        ${ver.map(h => { const k = `${b}.items.${h.key}`; return `<tr><td class="c"><input type="checkbox" aria-label="Incluir ${h.id}" data-bind="${k}.on" data-upd="rep" ${(pl.items[h.key] || {}).on ? 'checked' : ''}></td><th>${h.id}</th><td class="acc">${esc(h.a0)}<br><small>${esc(h.titulo)} · gravedad ${h.g}</small></td><td class="p30-resp">${inp(k + '.resp', { ph: 'Quién', upd: 'rep', al: 'Responsable de ' + h.id })}</td><td class="p30-fecha">${inp(k + '.fecha', { type: 'date', upd: 'rep', al: 'Fecha compromiso de ' + h.id })}</td><td class="c p30-hecho"><input type="checkbox" aria-label="${h.id} hecho" data-bind="${k}.hecho" data-upd="rep" ${(pl.items[h.key] || {}).hecho ? 'checked' : ''}></td></tr>`; }).join('')}</tbody></table></div>
         <div class="row between">${hs.length > 8 ? `<button class="lnk" data-a="plantodos">${T.planTodos ? 'Ver solo los 8 principales' : 'Ver los ' + hs.length + ' hallazgos'}</button>` : '<span></span>'}<div class="f" style="max-width:260px">${fld('Fecha de la llamada de seguimiento', inp(b + '.seguimiento', { type: 'date', upd: 'rep' }))}</div></div>`
       : '<p class="nota">Aún no hay hallazgos. Contesta el <a href="#diagnostico">diagnóstico</a> para armar el plan.</p>'}</div>
     <div class="card"><h2>Prueba de restauración <small>en la reunión de entrega</small></h2><p>Con quien administra los respaldos: elijan un archivo de prueba (no de un cliente), recupérenlo desde el respaldo en una carpeta nueva y comprueben que abre. Es la única forma de saber cuánto tardarían en volver a trabajar.</p>
       ${chk('kit.' + d.id + '.restauracion.ok', '<b>Restauramos con éxito un archivo de prueba</b>', { upd: 'rep' })}
       <div class="grid3">${fld('Fecha de la prueba', inp('kit.' + d.id + '.restauracion.fecha', { type: 'date', upd: 'rep' }))}${fld('Minutos que tomó', inp('kit.' + d.id + '.restauracion.tiempo', { type: 'number', min: 0, upd: 'rep' }))}${fld('Observaciones', inp('kit.' + d.id + '.restauracion.obs', { ph: 'Qué funcionó y qué no', upd: 'rep' }))}</div></div>
-    <p class="nota">El reporte se arma solo con el diagnóstico, la capacitación, el análisis del proceso y el inventario. Incluye el kit del despacho como anexos.</p><div class="paper" id="upd-rep">${reporteHTML(d.id)}</div>`;
+    <p class="nota">El reporte se arma solo con el diagnóstico, la capacitación, el análisis del proceso y el inventario. Incluye el kit del despacho como anexos.</p><div class="paper" id="upd-rep" tabindex="0" role="region" aria-label="Vista previa del reporte">${reporteHTML(d.id)}</div>`;
 };
 
 /* ================= DOCUMENTOS ================= */
@@ -410,9 +410,9 @@ function politicaHTML(did) {
   return `<div class="docp">${docHead('Política de uso de inteligencia artificial', did)}
     <p><b>Objetivo.</b> Aprovechar las herramientas de IA sin poner en riesgo la información de los clientes ni la responsabilidad profesional del despacho.</p>
     <p><b>Herramientas aprobadas:</b> ${blanco(k.herramientas)}. Se usan con cuentas del despacho y con los controles de privacidad activados.</p>
-    <div class="cols3"><div><h3>Sí se puede</h3><ul><li>Consultas generales sin datos de clientes.</li><li>Borradores de correos y textos genéricos.</li><li>Fórmulas, formatos y explicaciones.</li></ul></div>
-    <div><h3>Solo con datos anonimizados</h3><ul><li>Estados de cuenta, nóminas, XML y expedientes: se sustituyen nombres, RFC, CURP, cuentas y folios por claves.</li></ul></div>
-    <div><h3>No se puede</h3><ul><li>Escribir contraseñas, la Contraseña del SAT (CIEC) o datos y archivos de la e.firma.</li><li>Entregar resultados de IA sin revisarlos.</li><li>Usar IA para evadir obligaciones o fabricar soportes.</li></ul></div></div>
+    <div class="cols3"><div><h2 class="h3">Sí se puede</h2><ul><li>Consultas generales sin datos de clientes.</li><li>Borradores de correos y textos genéricos.</li><li>Fórmulas, formatos y explicaciones.</li></ul></div>
+    <div><h2 class="h3">Solo con datos anonimizados</h2><ul><li>Estados de cuenta, nóminas, XML y expedientes: se sustituyen nombres, RFC, CURP, cuentas y folios por claves.</li></ul></div>
+    <div><h2 class="h3">No se puede</h2><ul><li>Escribir contraseñas, la Contraseña del SAT (CIEC) o datos y archivos de la e.firma.</li><li>Entregar resultados de IA sin revisarlos.</li><li>Usar IA para evadir obligaciones o fabricar soportes.</li></ul></div></div>
     <p><b>Responsabilidad.</b> Quien firma o entrega un trabajo responde por él, se haya usado IA o no. Responsable de esta política: ${blanco(k.responsable)}.</p>
     <p><b>Verificación.</b> Todo cálculo, fundamento o fecha que provenga de una IA se revisa contra la fuente oficial antes de usarse.</p>
     <p><b>Transparencia con los clientes.</b> El despacho informa que usa IA y con qué cuidados. Medio: ${blanco(k.informa)}.</p>
@@ -423,7 +423,7 @@ function politicaHTML(did) {
 }
 function controlesHTML(did) {
   const hs = ordenGravedad(hallazgos(did));
-  return `<div class="docp">${docHead('Lista de controles de seguridad prioritarios', did)}${hs.length ? `<table class="t"><thead><tr><th></th><th>ID</th><th>Control a implementar</th><th>Atiende</th><th>Gravedad</th></tr></thead><tbody>${hs.map(h => `<tr><td><span class="box"></span></td><th>${h.id}</th><td>${esc(h.a0)}</td><td>${esc(h.titulo)}</td><td>${gpill(h.g)}</td></tr>`).join('')}</tbody></table>` : '<p>Aún no hay hallazgos. Contesta el diagnóstico para generar esta lista.</p>'}</div>`;
+  return `<div class="docp">${docHead('Lista de controles de seguridad prioritarios', did)}${hs.length ? `<table class="t"><thead><tr><th><span class="sr">Listo</span></th><th>ID</th><th>Control a implementar</th><th>Atiende</th><th>Gravedad</th></tr></thead><tbody>${hs.map(h => `<tr><td><span class="box"></span></td><th>${h.id}</th><td>${esc(h.a0)}</td><td>${esc(h.titulo)}</td><td>${gpill(h.g)}</td></tr>`).join('')}</tbody></table>` : '<p>Aún no hay hallazgos. Contesta el diagnóstico para generar esta lista.</p>'}</div>`;
 }
 function procedimientoHTML(did) {
   const k = kit(did).restauracion, info = INFO_CRITICA.filter((t, i) => k.info && k.info[i]);
@@ -516,7 +516,7 @@ V.inventario = () => {
   const d = D(); if (!d) return sinDespachoC();
   const eq = equipos(d.id), b = 'equipos.' + d.id + '.items', sn = ['Sí', 'No'];
   return `<h1>Inventario de equipos</h1><p class="lead">Equipos de <b>${esc(d.nombre)}</b>. Las reglas generan hallazgos solas: más de 4 años, sin respaldo, sin antivirus o sin actualizaciones, y equipo compartido sin contraseña.</p>
-    <div class="card"><div class="scroll"><table class="t ed inv"><thead><tr><th>Equipo</th><th>Marca y modelo</th><th>Antigüedad (años)</th><th>Sistema operativo</th><th>¿Actualizaciones al día?</th><th>¿Antivirus?</th><th>¿Se respalda?</th><th>¿Equipo compartido?</th><th>¿Pide contraseña?</th><th></th></tr></thead><tbody>
+    <div class="card"><div class="scroll"><table class="t ed inv"><thead><tr><th>Equipo</th><th>Marca y modelo</th><th>Antigüedad (años)</th><th>Sistema operativo</th><th>¿Actualizaciones al día?</th><th>¿Antivirus?</th><th>¿Se respalda?</th><th>¿Equipo compartido?</th><th>¿Pide contraseña?</th><th><span class="sr">Quitar</span></th></tr></thead><tbody>
       ${eq.items.map((e, i) => `<tr><td>${inp(`${b}.${i}.nombre`, { ph: 'Recepción', upd: 'invhall' })}</td><td>${inp(`${b}.${i}.marca`)}</td><td>${inp(`${b}.${i}.anios`, { type: 'number', min: 0, upd: 'invhall' })}</td><td>${inp(`${b}.${i}.so`)}</td>${['act', 'av', 'resp', 'comp', 'pass'].map(f => `<td>${sel(`${b}.${i}.${f}`, sn, { upd: 'invhall' })}</td>`).join('')}<td><button class="btn sm" data-a="eqdel" data-v="${i}" aria-label="Quitar equipo">Quitar</button></td></tr>`).join('') || '<tr><td colspan="10" class="nota">Aún no hay equipos.</td></tr>'}</tbody></table></div>
       <p><button class="btn p" data-a="eqadd">Agregar equipo</button></p></div>
     <div id="upd-invhall">${UPD.invhall()}</div>`;
@@ -534,7 +534,7 @@ V.tablero = () => {
   return `<div class="row between"><h1>Tablero del piloto</h1><button class="btn p" data-a="csv">Exportar a CSV</button></div>
     <div class="card"><h2>Cumplimiento del objetivo</h2><p class="mini">Objetivo SMART al 4 de diciembre de 2026, con 2 despachos. La mejora compara dos formas equivalentes del quiz (A y B), asignadas al azar en orden cruzado. Con pocos participantes, léela junto con su n: uno o dos casos mueven el promedio.</p>${t.metas.map((m, i) => `<div class="meta"><div><b>${i + 1}. ${m.t}</b><br><small>${esc(m.d) || 'Sin despachos registrados'}</small></div>${pill(...EPILL[m.e])}</div>`).join('')}</div>
     <div class="card"><h2>Despachos</h2><div class="scroll"><table class="t tab"><thead><tr><th>Despacho</th><th>Sesión</th><th>Participantes</th><th>Con ambos quiz (n)</th><th>Inicial</th><th>Final</th><th>Mejora</th><th>Madurez</th><th>Hallazgos</th><th>Oport. Dell</th><th>Utilidad</th><th>Precio mensual (MXN)</th><th>Paquete inicial</th><th>Plan 30 días</th><th>Propuesta</th><th>Días a la entrega</th><th>Horas del equipo</th></tr></thead><tbody>
-      ${t.filas.map(f => `<tr><th>${esc(f.nombre)}</th><td>${fechaMx(f.fechaSesion)}</td><td>${f.participantes}</td><td>${f.pares}</td><td>${p(f.ini)}</td><td>${p(f.fin)}</td><td>${f.mejora == null ? '—' : r1(f.mejora) + ' pts'}</td><td>${p(f.madurez)}</td><td>${f.hallazgos}</td><td>${f.oportunidades}</td><td>${f.utilidad || '—'}</td><td>${esc([f.contrataria, f.pago].filter(Boolean).join(' · ')) || '—'}</td><td>${f.pagoInicial === '' ? '—' : mxn(f.pagoInicial)}</td><td>${f.comp ? f.compHechos + ' de ' + f.comp + ' hechas' : '—'}</td><td>${esc(f.propuesta) || '—'}</td><td>${f.dias == null ? '—' : f.dias}</td><td>${inp('despachos.' + f.did + '.horas', { type: 'number', min: 0 })}</td></tr>`).join('') || '<tr><td colspan="17" class="nota">Registra un despacho para empezar.</td></tr>'}</tbody></table></div></div>
+      ${t.filas.map(f => `<tr><th>${esc(f.nombre)}</th><td>${fechaMx(f.fechaSesion)}</td><td>${f.participantes}</td><td>${f.pares}</td><td>${p(f.ini)}</td><td>${p(f.fin)}</td><td>${f.mejora == null ? '—' : r1(f.mejora) + ' pts'}</td><td>${p(f.madurez)}</td><td>${f.hallazgos}</td><td>${f.oportunidades}</td><td>${f.utilidad || '—'}</td><td>${esc([f.contrataria, f.pago].filter(Boolean).join(' · ')) || '—'}</td><td>${f.pagoInicial === '' ? '—' : mxn(f.pagoInicial)}</td><td>${f.comp ? f.compHechos + ' de ' + f.comp + ' hechas' : '—'}</td><td>${esc(f.propuesta) || '—'}</td><td>${f.dias == null ? '—' : f.dias}</td><td>${inp('despachos.' + f.did + '.horas', { type: 'number', min: 0, al: 'Horas invertidas en ' + f.nombre })}</td></tr>`).join('') || '<tr><td colspan="17" class="nota">Registra un despacho para empezar.</td></tr>'}</tbody></table></div></div>
     <div class="card"><h2>Aprendizaje aplicado</h2><p class="mini">${pill('Metas sugeridas', 'sup')} Son metas propuestas para el piloto, no estándares ni resultados observados.</p>${INDICADORES.map((x, i) => `<div class="meta"><div><b>${x[0]}</b> · meta sugerida: ${x[1]}<br><small>${esc(t.ind[i].d) || 'Sin datos'} · Se mide con: ${x[2]}</small></div>${pill(...EPILL[t.ind[i].e])}</div>`).join('')}</div>`;
 };
 V.datos = () => `<h1>Datos</h1>

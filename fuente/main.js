@@ -11,10 +11,12 @@ function render() {
   const app = document.getElementById('app');
   try {
     if (S.ui.did && !S.despachos[S.ui.did]) { S.ui.did = null; S.ui.pid = null; }
-    const r = ruta();
-    app.innerHTML = marco(r) + avisos() + `<main class="wrap">${V[r]()}</main>` + pie();
+    const r = ruta(), k = claveFoco(document.activeElement), cambio = _rutaPrev !== null && _rutaPrev !== r; _rutaPrev = r;
+    app.className = S.ui.modo === 'consultor' ? 'cons' : '';
+    app.innerHTML = marco(r) + avisos() + `<main class="wrap" id="contenido">${V[r]()}</main>` + pie();
     if (typeof medirTop === 'function') medirTop();
     if (typeof decorarTitulo === 'function') decorarTitulo(r);
+    restaurarFoco(k, cambio); pestanaVisible();
     if (typeof revisarSellos === 'function') setTimeout(revisarSellos, 350);
   } catch (e) {
     try { console.error(e); } catch (x) {}
@@ -28,6 +30,37 @@ function avisos() {
   if (!ALMACEN_OK) out.push('<div class="banda mal"><div class="wrap">Este navegador no está guardando tu avance (modo privado o sin espacio). Al terminar cada paso, envía tus resultados al Equipo DELTA.</div></div>');
   if (S.ui.modo === 'consultor' && S.ui.ultImport && (!S.ui.ultRespaldo || S.ui.ultRespaldo < S.ui.ultImport)) out.push('<div class="banda"><div class="wrap">Importaste resultados y no has guardado un respaldo desde entonces. <button class="lnk" data-a="exportar">Guardar respaldo (JSON)</button></div></div>');
   return out.join('');
+}
+/* Foco: tras volver a pintar, regresa al mismo control; si ya no existe o cambió la sección, va al título */
+let _rutaPrev = null;
+function claveFoco(e) {
+  try {
+    if (!e || e === document.body || !document.getElementById('app').contains(e)) return null;
+    if (e.id) return '#' + CSS.escape(e.id);
+    const a = e.getAttribute('data-a'), v = e.getAttribute('data-v'), h = e.getAttribute('href');
+    if (a) return `[data-a="${CSS.escape(a)}"]` + (v != null ? `[data-v="${CSS.escape(v)}"]` : '');
+    if (h) return `a[href="${CSS.escape(h)}"]:not(.brand)`;
+    return '';
+  } catch (x) { return null; }
+}
+function focoTitulo() { const h = document.querySelector('main h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); return true; } return false; }
+function restaurarFoco(k, cambio) {
+  try {
+    if (k == null && !cambio) return;
+    if (cambio && document.activeElement === document.body && k == null) return;
+    const el = !cambio && k ? document.querySelector('#app ' + k) : null;
+    if (el && !el.disabled) { el.focus({ preventScroll: true }); return; }
+    focoTitulo();
+  } catch (x) {}
+}
+/* Pestañas: la activa siempre a la vista y una pista cuando hay más a la derecha */
+function pestanaVisible() {
+  try {
+    const t = document.querySelector('.tabs'), on = t && t.querySelector('a.on'); if (!t) return;
+    if (on && (on.offsetLeft + on.offsetWidth > t.clientWidth || on.offsetLeft < t.scrollLeft)) t.scrollLeft = on.offsetLeft - 16;
+    const marca = () => t.classList.toggle('mas', t.scrollWidth - t.scrollLeft - t.clientWidth > 4);
+    marca(); t.addEventListener('scroll', marca, { passive: true });
+  } catch (x) {}
 }
 function arriba() { try { window.scrollTo(0, 0); } catch (e) {} }
 
@@ -197,6 +230,7 @@ const ACC = {
   exportar: () => { S.ui.ultRespaldo = Date.now(); save(); guardar('datos-piloto-' + hoy() + '.json', exportar(), 'application/json'); render(); },
   demo: () => { cargarDemo(); render(); toast('Despacho de ejemplo cargado.'); },
   reset: () => { const ui = S.ui; S = blank(); S.ui.modo = ui.modo; T.confirm = null; save(); render(); toast('Datos borrados.'); },
+  saltar: () => { if (focoTitulo()) { const h = document.querySelector('main h1'); h.scrollIntoView({ block: 'start' }); window.scrollBy(0, -((document.querySelector('.top') || {}).offsetHeight || 0) - 12); } },
   mcerrar: () => { document.getElementById('modal').className = ''; },
   mcopiar: () => { const t = document.getElementById('m-txt'); t.select(); try { navigator.clipboard.writeText(t.value).then(() => toast('Copiado.'), () => toast('Selecciona el texto y cópialo.')); } catch (e) { toast('Selecciona el texto y cópialo.'); } }
 };
@@ -245,6 +279,23 @@ window.addEventListener('afterprint', () => { document.getElementById('print-are
 function medirTop() { const h = document.querySelector('.top'); if (h) document.documentElement.style.setProperty('--topH', h.offsetHeight + 'px'); }
 window.addEventListener('resize', medirTop);
 try { document.body.insertAdjacentHTML('beforeend', DEFS_TINTA); } catch (e) {}
+/* Ventana: foco adentro mientras está abierta y de regreso al cerrar */
+let _modalPrev = null;
+try {
+  const md = document.getElementById('modal'), foc = () => [...md.querySelectorAll('button,input,textarea,select,a[href]')].filter(x => !x.disabled && x.offsetParent);
+  new MutationObserver(() => {
+    if (md.className === 'on') {
+      const box = md.querySelector('[role=dialog]'); if (box) box.setAttribute('aria-modal', 'true');
+      if (!md.contains(document.activeElement)) { _modalPrev = document.activeElement; setTimeout(() => { if (!md.contains(document.activeElement)) { const f = foc(); const pri = md.querySelector('input:not([readonly]),.btn.p') || f[0]; if (pri) pri.focus(); } }, 40); }
+    } else if (_modalPrev) { const p = _modalPrev; _modalPrev = null; if (document.contains(p)) p.focus({ preventScroll: true }); }
+  }).observe(md, { attributes: true, attributeFilter: ['class'], childList: true });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || md.className !== 'on') return;
+    const f = foc(); if (!f.length) return; const a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === a || !md.contains(document.activeElement))) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && (document.activeElement === z || !md.contains(document.activeElement))) { e.preventDefault(); a.focus(); }
+  });
+} catch (e) {}
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
 if (location.protocol === 'https:' && /github\.io$/.test(location.hostname) && !EMBEBIDO) { // instalable y sin conexión solo en la dirección publicada
   [['manifest', 'manifest.webmanifest'], ['apple-touch-icon', 'icono-192.png'], ['icon', 'icono.svg']].forEach(([rel, href]) => { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); });

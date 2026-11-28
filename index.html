@@ -16,7 +16,7 @@
   /* Paleta propia: verde pino + grafito. Sin azules corporativos. El color fuerte solo marca la acción principal y el estado. */
   --pri:#1d6b57; --pri-d:#14513f; --pri-f:#e7f2ee; --anillo:#6bb79f;
   --osc:#18211e; --tinta:#252c29; --suave:#5d6863; --fondo:#f4f5f3; --papel:#ffffff; --borde:#dfe3e0; --linea-in:#c6cdc9;
-  --rojo:#b42318; --amarillo:#b54708; --verde:#2e7d4f; --rojo-f:#fdeceb; --amarillo-f:#fef4e2; --verde-f:#e6f4ec;
+  --rojo:#b42318; --amarillo:#b54708; --verde:#276a43; --rojo-f:#fdeceb; --amarillo-f:#fef4e2; --verde-f:#e6f4ec;
   --sombra:0 1px 2px rgba(24,33,30,.05),0 1px 3px rgba(24,33,30,.06);
   --fuente:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
   color-scheme:light;
@@ -230,7 +230,7 @@ textarea{resize:vertical}
 .cols2r{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .plan>div{background:#f5f7f5;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:5px}
 .semt td:nth-child(2){width:32%}
-.linea{border-bottom:1px solid #8b948f;color:#8b948f;font-size:.8em;padding:0 18px 0 2px;font-style:italic}
+.linea{border-bottom:1px solid #8b948f;color:#646d68;font-size:.8em;padding:0 18px 0 2px;font-style:italic}
 .box{display:inline-block;width:14px;height:14px;border:1.5px solid var(--osc);border-radius:3px}
 .firmas{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:26px}
 .firmas div{border-top:1px solid var(--osc);padding-top:4px;font-size:.82rem;text-align:center}
@@ -420,7 +420,7 @@ ul.req li{color:var(--suave)} ul.req li.ok{color:var(--verde);font-weight:600}
 .cbar i{position:absolute;left:0;height:7px;border-radius:4px}
 .cbar i.pre{top:0;background:#a9b3ae}.cbar i.post{bottom:0;background:var(--pri)}
 .ley{display:inline-block;padding:0 6px;border-radius:4px;font-size:.78rem}
-.ley.pre{background:#a9b3ae;color:#fff}.ley.post{background:var(--pri);color:#fff}
+.ley.pre{background:var(--suave);color:#fff}.ley.post{background:var(--pri);color:#fff}
 .habs{display:flex;flex-direction:column;gap:2px}
 .revhab{border-top:1px solid var(--borde);padding-top:10px}
 .caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
@@ -679,7 +679,7 @@ main.wrap>.prog+.card>h2{font-size:clamp(1.2rem,2.4vw,1.5rem);line-height:1.3;ma
 .r5 label:nth-child(5) input:checked+span{background:var(--pri);border-color:var(--pri)}
 .r3 span{border-radius:10px;border-width:1.5px;font-weight:600}
 .dq .r3 label:nth-child(1) input:checked+span{background:var(--rojo);border-color:var(--rojo)}
-.dq .r3 label:nth-child(2) input:checked+span{background:#d59a2d;border-color:#d59a2d}
+.dq .r3 label:nth-child(2) input:checked+span{background:var(--ambar);border-color:var(--ambar);color:#2b1d00}
 .dq .r3 label:nth-child(3) input:checked+span{background:var(--verde);border-color:var(--verde)}
 .dq{padding:14px 0}
 .dq p{font-size:.98rem}
@@ -727,6 +727,73 @@ input:focus,select:focus,textarea:focus{border-color:var(--pri);outline:none;box
 }
 @media print{.h1-ic{display:none}.const-sello{opacity:1}}
 .cel-card small{display:block;font-size:.8rem;color:var(--suave);margin-top:2px}
+
+/* ===== Pulido UI (revisión de diseño, 28 nov) ===== */
+/* Utilidades de accesibilidad */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.saltar{position:absolute;left:12px;top:-60px;z-index:60;background:var(--osc);color:#fff;border:0;border-radius:8px;padding:10px 14px;font:inherit;font-weight:650;cursor:pointer}
+.saltar:focus{top:10px}
+h1[tabindex="-1"]:focus{outline:none}
+.topin{position:relative}
+.b-s{display:none}
+.brand-tx{display:flex;flex-direction:column}
+.docp h2.h3{font-size:.9rem;margin-top:0;padding:0;border:0}
+/* Pie: acciones en una fila */
+.pie-acc{display:flex;flex-wrap:wrap;gap:4px 18px}
+.pie-acc .lnk{padding:6px 0}
+/* Tablas anchas: sombra que avisa que hay más a los lados */
+.scroll{background:linear-gradient(90deg,var(--papel) 30%,rgba(255,255,255,0)) left/40px 100% no-repeat local,linear-gradient(270deg,var(--papel) 30%,rgba(255,255,255,0)) right/40px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,rgba(24,33,30,.18),transparent) left/12px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,rgba(24,33,30,.18),transparent) right/12px 100% no-repeat scroll}
+.t.tab th:first-child{min-width:170px}
+/* Equipo DELTA: más ancho para sus tablas */
+#app.cons .wrap{max-width:1280px}
+/* Controles pequeños con área de toque suficiente */
+.tabs a{min-height:40px}
+.btn.sm{min-height:38px}
+.activo .lnk,.activo a{display:inline-block;padding:6px 0}
+@media (pointer:coarse){.tabs a,.btn.sm,.pts{min-height:44px}.pie-acc .lnk{padding:12px 0}}
+/* Pestañas: pista de que hay más a la derecha */
+@media (max-width:760px){
+  .tabs.mas{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+}
+/* Celular: la acción primero */
+@media (max-width:640px){
+  .b-l{display:none}.b-s{display:inline}
+  .brand b{font-size:.98rem;white-space:nowrap}
+  .portada-il{display:none}
+  .portada{padding:20px 16px 18px 40px;gap:10px}
+  .portada .portada-tx{gap:10px}
+  .portada.bienvenida .promesas{display:none}
+  .portada.bienvenida h1{font-size:1.6rem}
+  .portada.bienvenida .lead{font-size:.95rem}
+  #app.cons .brand-tx{display:none}
+  #app.cons .ctl{flex-wrap:nowrap;min-width:0;flex:1;justify-content:flex-end}
+  #app.cons .ctl select{min-width:0;flex:1 1 auto;max-width:180px}
+  #app.cons .modo-c{display:none}
+  .grid3.res{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .grid3.res .tile{padding:10px 10px}.grid3.res .tile span{font-size:.74rem;line-height:1.25}.grid3.res .tile b{font-size:1.15rem}
+  .subtabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .subtabs a{flex-direction:column;align-items:flex-start;gap:4px;padding:8px}
+  .subtabs b{font-size:.8rem;line-height:1.2}.subtabs small{font-size:.7rem;line-height:1.2;display:block}
+}
+/* Plan de 30 días en tarjetas cuando no cabe la tabla */
+@media (max-width:820px){
+  .p30 thead{display:none}
+  .p30,.p30 tbody{display:block}
+  .p30 tr{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px 10px;padding:14px 0;border-bottom:1px solid var(--borde)}
+  .p30 td,.p30 th{display:block;padding:0!important;border:0!important;background:none!important}
+  .p30 td:first-child{grid-row:1/3;padding-top:2px!important}
+  .p30 tr>th{grid-column:2;font-size:.82rem;color:var(--pri)}
+  .p30 td.acc{grid-column:2}
+  .p30 .p30-resp,.p30 .p30-fecha,.p30 .p30-hecho{grid-column:2}
+  .p30 .p30-resp::before{content:"Responsable (puesto)"}.p30 .p30-fecha::before{content:"Fecha compromiso"}
+  .p30 .p30-resp::before,.p30 .p30-fecha::before{display:block;font-size:.8rem;font-weight:650;color:var(--suave);margin-bottom:4px}
+  .p30 .p30-resp input,.p30 .p30-fecha input{width:100%;max-width:320px}
+  .p30 .p30-hecho{display:flex;align-items:center;gap:10px;text-align:left}
+  .p30 .p30-hecho::before{content:"¿Ya está hecho?";font-size:.85rem;color:var(--suave);order:2}
+  .plan30 .scroll{overflow:visible;background:none}
+}
+@media (max-width:640px){#app.cons .ctl .btn.sm{white-space:nowrap;padding:5px 10px}}
+.t.tab td{white-space:nowrap}
 
 </style>
 </head>
@@ -2030,7 +2097,7 @@ function ir(r) { if (location.hash === '#' + r) render(); else location.hash = r
 /* --- Controles enlazados al estado --- */
 const idOf = p => 'c_' + p.replace(/[^a-zA-Z0-9]/g, '_');
 const val = p => { const v = getPath(p); return v == null ? '' : v; };
-function inp(p, o = {}) { return `<input id="${idOf(p)}" data-bind="${p}" type="${o.type || 'text'}" value="${esc(val(p))}" placeholder="${esc(o.ph || '')}"${o.upd ? ` data-upd="${o.upd}"` : ''}${o.min != null ? ` min="${o.min}"` : ''}${o.type === 'number' ? ' inputmode="decimal" step="any"' : ''}>`; }
+function inp(p, o = {}) { return `<input id="${idOf(p)}" data-bind="${p}" type="${o.type || 'text'}" value="${esc(val(p))}" placeholder="${esc(o.ph || '')}"${o.al ? ` aria-label="${esc(o.al)}"` : ''}${o.upd ? ` data-upd="${o.upd}"` : ''}${o.min != null ? ` min="${o.min}"` : ''}${o.type === 'number' ? ' inputmode="decimal" step="any"' : ''}>`; }
 function area(p, o = {}) { return `<textarea id="${idOf(p)}" data-bind="${p}" rows="${o.rows || 2}" placeholder="${esc(o.ph || '')}">${esc(val(p))}</textarea>`; }
 function sel(p, ops, o = {}) { const v = String(val(p)); return `<select id="${idOf(p)}" data-bind="${p}"${o.r ? ' data-r' : ''}${o.upd ? ` data-upd="${o.upd}"` : ''}><option value="">Elige…</option>${ops.map(x => `<option${v === String(x) ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select>`; }
 function chk(p, label, o = {}) { return `<label class="chk"><input id="${idOf(p)}" type="checkbox" data-bind="${p}"${val(p) ? ' checked' : ''}${o.upd ? ` data-upd="${o.upd}"` : ''}${o.r ? ' data-r' : ''}><span>${label}</span></label>`; }
@@ -2074,15 +2141,15 @@ function navEstado(id) {
 function marco(r) {
   const ds = Object.values(S.despachos), d = D(), p = P(), cons = S.ui.modo === 'consultor';
   return `<header class="top"><div class="wrap topin">
-    <a class="brand" href="#${NAV[S.ui.modo][0][0]}"><span class="logo">${LOGO}</span><span><b>Ciber Resiliencia como Servicio</b><em>Despachos contables · Equipo DELTA</em></span></a>
+    <button class="saltar" data-a="saltar">Saltar al contenido</button><a class="brand" href="#${NAV[S.ui.modo][0][0]}" aria-label="Ciber Resiliencia como Servicio, inicio"><span class="logo">${LOGO}</span><span class="brand-tx"><b><span class="b-l">Ciber Resiliencia como Servicio</span><span class="b-s">Ciber Resiliencia</span></b><em>Despachos contables · Equipo DELTA</em></span></a>
     <div class="ctl">${cons
       ? `<span class="modo-c">Equipo DELTA</span><select id="sel-despacho" data-c="did" aria-label="Despacho activo"><option value="">${ds.length ? 'Elige un despacho' : 'Sin despachos'}</option>${ds.map(x => `<option value="${esc(x.id)}"${x.id === S.ui.did ? ' selected' : ''}>${esc(x.nombre)}</option>`).join('')}</select><button class="btn sm" data-a="modo" data-v="despacho">Ver como despacho</button>`
-      : `${p ? chipPuntos(p) : ''}${d ? `<span class="quien"><b>${esc(d.nombre)}</b>${p ? ' · ' + esc(p.alias) : ''}</span>` : ''}<button class="lnk mini" data-a="modo" data-v="consultor">Acceso Equipo DELTA</button>`}
+      : `${p ? chipPuntos(p) : ''}${d ? `<span class="quien"><b>${esc(d.nombre)}</b>${p ? ' · ' + esc(p.alias) : ''}</span>` : ''}`}
     </div></div>
     <nav class="tabs" aria-label="Secciones"><div class="wrap">${NAV[S.ui.modo].map(x => `<a href="#${x[0]}" class="${x[0] === r ? 'on' : ''}"${x[0] === r ? ' aria-current="page"' : ''}>${x[1]}${cons ? '' : navEstado(x[0])}</a>`).join('')}</div></nav>
   </header>`;
 }
-const pie = () => `<footer class="pie"><div class="wrap"><p>Proyecto académico del Equipo DELTA para el Reto Dell. Esta aplicación no es un producto de Dell y no cuenta con su respaldo ni patrocinio.</p><p>No pide ni guarda datos personales de los clientes del despacho. Los participantes se identifican con un alias. <button class="lnk" data-a="codigo">Copiar mis resultados para enviarlos</button> · <button class="lnk" data-a="exportar">Guardar respaldo (JSON)</button></p></div></footer>`;
+const pie = () => { const cons = S.ui.modo === 'consultor'; return `<footer class="pie"><div class="wrap"><p>Proyecto académico del Equipo DELTA para el Reto Dell. Esta aplicación no es un producto de Dell y no cuenta con su respaldo ni patrocinio.</p><p>No pide ni guarda datos personales de los clientes del despacho. Los participantes se identifican con un alias.</p><p class="pie-acc">${cons ? '<button class="lnk" data-a="exportar">Guardar respaldo (JSON)</button>' : `${P() ? '<button class="lnk" data-a="codigo">Copiar mis resultados para enviarlos</button>' : ''}<button class="lnk" data-a="exportar">Guardar respaldo (JSON)</button><button class="lnk" data-a="modo" data-v="consultor">Acceso Equipo DELTA</button>`}</p></div></footer>`; };
 
 /* ================= MODO DESPACHO ================= */
 const V = {};
@@ -2114,7 +2181,7 @@ V.inicio = () => {
   if (!d) return `${heroBienvenida(LEMA, 'Cada tema parte de lo que le importa a tu despacho: tus clientes, tus ingresos, tu reputación y tus obligaciones fiscales. No necesitas conocimientos técnicos.')}
     <div class="card unir"><h2>Para empezar, escribe el código de tu despacho</h2><p>Viene en el mensaje del Equipo DELTA. Tiene esta forma: D-AB12. Si abriste la app desde el enlace del mensaje, este paso no aparece.</p><div class="row"><input id="in-codigo" placeholder="D-____" autocomplete="off" aria-label="Código del despacho" style="max-width:200px"><button class="btn p" data-a="unir">Entrar</button></div></div>
     ${sobreServicio()}`;
-  if (!p) return `${heroBienvenida('Bienvenida y bienvenido a la capacitación de ' + esc(d.nombre), 'Unos 50 minutos en total, en pasos cortos. Cada paso suma puntos y algunos te dan sellos para tu libreta.')}${vAlias(d)}${dueno(d)}${sobreServicio()}`;
+  if (!p) return `${heroBienvenida('Bienvenida y bienvenido a la capacitación de ' + esc(d.nombre), 'Unos 50 minutos por tu cuenta, en pasos cortos, más unos 30 en la sesión en vivo. Cada paso suma puntos y algunos te dan sellos para tu libreta.')}${vAlias(d)}${dueno(d)}${sobreServicio()}`;
   const hechos = MINIMA.filter(x => pasoHecho(p, x)).length, total = MINIMA.length, sig = siguiente(p), compH = COMPL.filter(x => pasoHecho(p, x)).length;
   const minRest = MINIMA.filter(x => !pasoHecho(p, x)).reduce((a, x) => a + pasoMin(x), 0);
   return `${heroParticipante(d, p)}
@@ -2183,7 +2250,7 @@ function vQuiz(p) {
   return `<h1>${z.tipo === 'quizInicial' ? 'Quiz inicial' : 'Quiz final'}</h1>
     <div class="prog"><i style="width:${(z.i) / QUIZ.length * 100}%"></i></div>
     <div class="card"><p class="eyebrow">Pregunta ${z.i + 1} de ${QUIZ.length} · Módulo ${q.m}</p><h2>${q.q}</h2>
-      <div class="ops">${z.perm[z.i].map(k => `<button class="op ${e === k ? 'sel' : ''}" data-a="qop" data-v="${k}">${esc(q.o[k])}</button>`).join('')}</div>
+      <div class="ops">${z.perm[z.i].map(k => `<button class="op ${e === k ? 'sel' : ''}" aria-pressed="${e === k}" data-a="qop" data-v="${k}">${esc(q.o[k])}</button>`).join('')}</div>
       <div class="row end"><button class="btn" data-a="qsalir">Salir sin guardar</button><button class="btn p" data-a="qsig" ${e == null ? 'disabled' : ''}>${z.i === QUIZ.length - 1 ? 'Terminar' : 'Siguiente'}</button></div></div>`;
 }
 function vModulo(p, n) {
@@ -2391,13 +2458,13 @@ V.reporte = () => {
     <div class="card plan30"><div class="row between"><h2>Plan de 30 días</h2>${hs.length ? '<button class="btn sm" data-a="plan30auto">Proponer las 3 de mayor gravedad</button>' : ''}</div>
       <p>Elige de 3 a 5 acciones y ponles <b>responsable y fecha</b>. Lo que no tiene dueño ni fecha, no se hace. El plan aparece en el reporte y se revisa en la llamada de seguimiento.</p>
       ${hs.length ? `<div class="scroll"><table class="t ed p30"><thead><tr><th>Incluir</th><th>ID</th><th>Acción sin costo</th><th>Responsable (puesto)</th><th>Fecha compromiso</th><th>Hecho</th></tr></thead><tbody>
-        ${ver.map(h => { const k = `${b}.items.${h.key}`; return `<tr><td class="c"><input type="checkbox" aria-label="Incluir ${h.id}" data-bind="${k}.on" data-upd="rep" ${(pl.items[h.key] || {}).on ? 'checked' : ''}></td><th>${h.id}</th><td class="acc">${esc(h.a0)}<br><small>${esc(h.titulo)} · gravedad ${h.g}</small></td><td>${inp(k + '.resp', { ph: 'Quién', upd: 'rep' })}</td><td>${inp(k + '.fecha', { type: 'date', upd: 'rep' })}</td><td class="c"><input type="checkbox" aria-label="${h.id} hecho" data-bind="${k}.hecho" data-upd="rep" ${(pl.items[h.key] || {}).hecho ? 'checked' : ''}></td></tr>`; }).join('')}</tbody></table></div>
+        ${ver.map(h => { const k = `${b}.items.${h.key}`; return `<tr><td class="c"><input type="checkbox" aria-label="Incluir ${h.id}" data-bind="${k}.on" data-upd="rep" ${(pl.items[h.key] || {}).on ? 'checked' : ''}></td><th>${h.id}</th><td class="acc">${esc(h.a0)}<br><small>${esc(h.titulo)} · gravedad ${h.g}</small></td><td class="p30-resp">${inp(k + '.resp', { ph: 'Quién', upd: 'rep', al: 'Responsable de ' + h.id })}</td><td class="p30-fecha">${inp(k + '.fecha', { type: 'date', upd: 'rep', al: 'Fecha compromiso de ' + h.id })}</td><td class="c p30-hecho"><input type="checkbox" aria-label="${h.id} hecho" data-bind="${k}.hecho" data-upd="rep" ${(pl.items[h.key] || {}).hecho ? 'checked' : ''}></td></tr>`; }).join('')}</tbody></table></div>
         <div class="row between">${hs.length > 8 ? `<button class="lnk" data-a="plantodos">${T.planTodos ? 'Ver solo los 8 principales' : 'Ver los ' + hs.length + ' hallazgos'}</button>` : '<span></span>'}<div class="f" style="max-width:260px">${fld('Fecha de la llamada de seguimiento', inp(b + '.seguimiento', { type: 'date', upd: 'rep' }))}</div></div>`
       : '<p class="nota">Aún no hay hallazgos. Contesta el <a href="#diagnostico">diagnóstico</a> para armar el plan.</p>'}</div>
     <div class="card"><h2>Prueba de restauración <small>en la reunión de entrega</small></h2><p>Con quien administra los respaldos: elijan un archivo de prueba (no de un cliente), recupérenlo desde el respaldo en una carpeta nueva y comprueben que abre. Es la única forma de saber cuánto tardarían en volver a trabajar.</p>
       ${chk('kit.' + d.id + '.restauracion.ok', '<b>Restauramos con éxito un archivo de prueba</b>', { upd: 'rep' })}
       <div class="grid3">${fld('Fecha de la prueba', inp('kit.' + d.id + '.restauracion.fecha', { type: 'date', upd: 'rep' }))}${fld('Minutos que tomó', inp('kit.' + d.id + '.restauracion.tiempo', { type: 'number', min: 0, upd: 'rep' }))}${fld('Observaciones', inp('kit.' + d.id + '.restauracion.obs', { ph: 'Qué funcionó y qué no', upd: 'rep' }))}</div></div>
-    <p class="nota">El reporte se arma solo con el diagnóstico, la capacitación, el análisis del proceso y el inventario. Incluye el kit del despacho como anexos.</p><div class="paper" id="upd-rep">${reporteHTML(d.id)}</div>`;
+    <p class="nota">El reporte se arma solo con el diagnóstico, la capacitación, el análisis del proceso y el inventario. Incluye el kit del despacho como anexos.</p><div class="paper" id="upd-rep" tabindex="0" role="region" aria-label="Vista previa del reporte">${reporteHTML(d.id)}</div>`;
 };
 
 /* ================= DOCUMENTOS ================= */
@@ -2422,9 +2489,9 @@ function politicaHTML(did) {
   return `<div class="docp">${docHead('Política de uso de inteligencia artificial', did)}
     <p><b>Objetivo.</b> Aprovechar las herramientas de IA sin poner en riesgo la información de los clientes ni la responsabilidad profesional del despacho.</p>
     <p><b>Herramientas aprobadas:</b> ${blanco(k.herramientas)}. Se usan con cuentas del despacho y con los controles de privacidad activados.</p>
-    <div class="cols3"><div><h3>Sí se puede</h3><ul><li>Consultas generales sin datos de clientes.</li><li>Borradores de correos y textos genéricos.</li><li>Fórmulas, formatos y explicaciones.</li></ul></div>
-    <div><h3>Solo con datos anonimizados</h3><ul><li>Estados de cuenta, nóminas, XML y expedientes: se sustituyen nombres, RFC, CURP, cuentas y folios por claves.</li></ul></div>
-    <div><h3>No se puede</h3><ul><li>Escribir contraseñas, la Contraseña del SAT (CIEC) o datos y archivos de la e.firma.</li><li>Entregar resultados de IA sin revisarlos.</li><li>Usar IA para evadir obligaciones o fabricar soportes.</li></ul></div></div>
+    <div class="cols3"><div><h2 class="h3">Sí se puede</h2><ul><li>Consultas generales sin datos de clientes.</li><li>Borradores de correos y textos genéricos.</li><li>Fórmulas, formatos y explicaciones.</li></ul></div>
+    <div><h2 class="h3">Solo con datos anonimizados</h2><ul><li>Estados de cuenta, nóminas, XML y expedientes: se sustituyen nombres, RFC, CURP, cuentas y folios por claves.</li></ul></div>
+    <div><h2 class="h3">No se puede</h2><ul><li>Escribir contraseñas, la Contraseña del SAT (CIEC) o datos y archivos de la e.firma.</li><li>Entregar resultados de IA sin revisarlos.</li><li>Usar IA para evadir obligaciones o fabricar soportes.</li></ul></div></div>
     <p><b>Responsabilidad.</b> Quien firma o entrega un trabajo responde por él, se haya usado IA o no. Responsable de esta política: ${blanco(k.responsable)}.</p>
     <p><b>Verificación.</b> Todo cálculo, fundamento o fecha que provenga de una IA se revisa contra la fuente oficial antes de usarse.</p>
     <p><b>Transparencia con los clientes.</b> El despacho informa que usa IA y con qué cuidados. Medio: ${blanco(k.informa)}.</p>
@@ -2435,7 +2502,7 @@ function politicaHTML(did) {
 }
 function controlesHTML(did) {
   const hs = ordenGravedad(hallazgos(did));
-  return `<div class="docp">${docHead('Lista de controles de seguridad prioritarios', did)}${hs.length ? `<table class="t"><thead><tr><th></th><th>ID</th><th>Control a implementar</th><th>Atiende</th><th>Gravedad</th></tr></thead><tbody>${hs.map(h => `<tr><td><span class="box"></span></td><th>${h.id}</th><td>${esc(h.a0)}</td><td>${esc(h.titulo)}</td><td>${gpill(h.g)}</td></tr>`).join('')}</tbody></table>` : '<p>Aún no hay hallazgos. Contesta el diagnóstico para generar esta lista.</p>'}</div>`;
+  return `<div class="docp">${docHead('Lista de controles de seguridad prioritarios', did)}${hs.length ? `<table class="t"><thead><tr><th><span class="sr">Listo</span></th><th>ID</th><th>Control a implementar</th><th>Atiende</th><th>Gravedad</th></tr></thead><tbody>${hs.map(h => `<tr><td><span class="box"></span></td><th>${h.id}</th><td>${esc(h.a0)}</td><td>${esc(h.titulo)}</td><td>${gpill(h.g)}</td></tr>`).join('')}</tbody></table>` : '<p>Aún no hay hallazgos. Contesta el diagnóstico para generar esta lista.</p>'}</div>`;
 }
 function procedimientoHTML(did) {
   const k = kit(did).restauracion, info = INFO_CRITICA.filter((t, i) => k.info && k.info[i]);
@@ -2528,7 +2595,7 @@ V.inventario = () => {
   const d = D(); if (!d) return sinDespachoC();
   const eq = equipos(d.id), b = 'equipos.' + d.id + '.items', sn = ['Sí', 'No'];
   return `<h1>Inventario de equipos</h1><p class="lead">Equipos de <b>${esc(d.nombre)}</b>. Las reglas generan hallazgos solas: más de 4 años, sin respaldo, sin antivirus o sin actualizaciones, y equipo compartido sin contraseña.</p>
-    <div class="card"><div class="scroll"><table class="t ed inv"><thead><tr><th>Equipo</th><th>Marca y modelo</th><th>Antigüedad (años)</th><th>Sistema operativo</th><th>¿Actualizaciones al día?</th><th>¿Antivirus?</th><th>¿Se respalda?</th><th>¿Equipo compartido?</th><th>¿Pide contraseña?</th><th></th></tr></thead><tbody>
+    <div class="card"><div class="scroll"><table class="t ed inv"><thead><tr><th>Equipo</th><th>Marca y modelo</th><th>Antigüedad (años)</th><th>Sistema operativo</th><th>¿Actualizaciones al día?</th><th>¿Antivirus?</th><th>¿Se respalda?</th><th>¿Equipo compartido?</th><th>¿Pide contraseña?</th><th><span class="sr">Quitar</span></th></tr></thead><tbody>
       ${eq.items.map((e, i) => `<tr><td>${inp(`${b}.${i}.nombre`, { ph: 'Recepción', upd: 'invhall' })}</td><td>${inp(`${b}.${i}.marca`)}</td><td>${inp(`${b}.${i}.anios`, { type: 'number', min: 0, upd: 'invhall' })}</td><td>${inp(`${b}.${i}.so`)}</td>${['act', 'av', 'resp', 'comp', 'pass'].map(f => `<td>${sel(`${b}.${i}.${f}`, sn, { upd: 'invhall' })}</td>`).join('')}<td><button class="btn sm" data-a="eqdel" data-v="${i}" aria-label="Quitar equipo">Quitar</button></td></tr>`).join('') || '<tr><td colspan="10" class="nota">Aún no hay equipos.</td></tr>'}</tbody></table></div>
       <p><button class="btn p" data-a="eqadd">Agregar equipo</button></p></div>
     <div id="upd-invhall">${UPD.invhall()}</div>`;
@@ -2546,7 +2613,7 @@ V.tablero = () => {
   return `<div class="row between"><h1>Tablero del piloto</h1><button class="btn p" data-a="csv">Exportar a CSV</button></div>
     <div class="card"><h2>Cumplimiento del objetivo</h2><p class="mini">Objetivo SMART al 4 de diciembre de 2026, con 2 despachos. La mejora compara dos formas equivalentes del quiz (A y B), asignadas al azar en orden cruzado. Con pocos participantes, léela junto con su n: uno o dos casos mueven el promedio.</p>${t.metas.map((m, i) => `<div class="meta"><div><b>${i + 1}. ${m.t}</b><br><small>${esc(m.d) || 'Sin despachos registrados'}</small></div>${pill(...EPILL[m.e])}</div>`).join('')}</div>
     <div class="card"><h2>Despachos</h2><div class="scroll"><table class="t tab"><thead><tr><th>Despacho</th><th>Sesión</th><th>Participantes</th><th>Con ambos quiz (n)</th><th>Inicial</th><th>Final</th><th>Mejora</th><th>Madurez</th><th>Hallazgos</th><th>Oport. Dell</th><th>Utilidad</th><th>Precio mensual (MXN)</th><th>Paquete inicial</th><th>Plan 30 días</th><th>Propuesta</th><th>Días a la entrega</th><th>Horas del equipo</th></tr></thead><tbody>
-      ${t.filas.map(f => `<tr><th>${esc(f.nombre)}</th><td>${fechaMx(f.fechaSesion)}</td><td>${f.participantes}</td><td>${f.pares}</td><td>${p(f.ini)}</td><td>${p(f.fin)}</td><td>${f.mejora == null ? '—' : r1(f.mejora) + ' pts'}</td><td>${p(f.madurez)}</td><td>${f.hallazgos}</td><td>${f.oportunidades}</td><td>${f.utilidad || '—'}</td><td>${esc([f.contrataria, f.pago].filter(Boolean).join(' · ')) || '—'}</td><td>${f.pagoInicial === '' ? '—' : mxn(f.pagoInicial)}</td><td>${f.comp ? f.compHechos + ' de ' + f.comp + ' hechas' : '—'}</td><td>${esc(f.propuesta) || '—'}</td><td>${f.dias == null ? '—' : f.dias}</td><td>${inp('despachos.' + f.did + '.horas', { type: 'number', min: 0 })}</td></tr>`).join('') || '<tr><td colspan="17" class="nota">Registra un despacho para empezar.</td></tr>'}</tbody></table></div></div>
+      ${t.filas.map(f => `<tr><th>${esc(f.nombre)}</th><td>${fechaMx(f.fechaSesion)}</td><td>${f.participantes}</td><td>${f.pares}</td><td>${p(f.ini)}</td><td>${p(f.fin)}</td><td>${f.mejora == null ? '—' : r1(f.mejora) + ' pts'}</td><td>${p(f.madurez)}</td><td>${f.hallazgos}</td><td>${f.oportunidades}</td><td>${f.utilidad || '—'}</td><td>${esc([f.contrataria, f.pago].filter(Boolean).join(' · ')) || '—'}</td><td>${f.pagoInicial === '' ? '—' : mxn(f.pagoInicial)}</td><td>${f.comp ? f.compHechos + ' de ' + f.comp + ' hechas' : '—'}</td><td>${esc(f.propuesta) || '—'}</td><td>${f.dias == null ? '—' : f.dias}</td><td>${inp('despachos.' + f.did + '.horas', { type: 'number', min: 0, al: 'Horas invertidas en ' + f.nombre })}</td></tr>`).join('') || '<tr><td colspan="17" class="nota">Registra un despacho para empezar.</td></tr>'}</tbody></table></div></div>
     <div class="card"><h2>Aprendizaje aplicado</h2><p class="mini">${pill('Metas sugeridas', 'sup')} Son metas propuestas para el piloto, no estándares ni resultados observados.</p>${INDICADORES.map((x, i) => `<div class="meta"><div><b>${x[0]}</b> · meta sugerida: ${x[1]}<br><small>${esc(t.ind[i].d) || 'Sin datos'} · Se mide con: ${x[2]}</small></div>${pill(...EPILL[t.ind[i].e])}</div>`).join('')}</div>`;
 };
 V.datos = () => `<h1>Datos</h1>
@@ -2958,7 +3025,7 @@ function tilesPersona(p, st) {
 function repIndividual(p) {
   const did = p.despachoId, st = stPersona(p), e = p.ej || {};
   const quiz = (z, t) => !z ? `<h2>${t}</h2>${sinDatos('No lo ha contestado o no ha llegado su código.')}` : `<h2>${t} · ${r1(z.pct)}% <small>forma ${z.forma || 'A'}</small></h2>
-    <table class="t det"><thead><tr><th></th><th>Pregunta</th><th>Su respuesta</th><th>Respuesta adecuada</th></tr></thead><tbody>${forma(z).map((q, i) => { const bien = z.resp[i] === q.c; return `<tr class="${bien ? '' : 'mal-f'}"><td>${okx(bien)}</td><td><b>${i + 1}.</b> ${esc(q.q)}<br><small>Módulo ${q.m}${bien ? '' : ' · ' + esc(corto(q.e, 160))}</small></td><td>${esc(q.o[z.resp[i]] || 'Sin respuesta')}</td><td>${bien ? '<small>—</small>' : esc(q.o[q.c])}</td></tr>`; }).join('')}</tbody></table>`;
+    <table class="t det"><thead><tr><th><span class="sr">Resultado</span></th><th>Pregunta</th><th>Su respuesta</th><th>Respuesta adecuada</th></tr></thead><tbody>${forma(z).map((q, i) => { const bien = z.resp[i] === q.c; return `<tr class="${bien ? '' : 'mal-f'}"><td>${okx(bien)}</td><td><b>${i + 1}.</b> ${esc(q.q)}<br><small>Módulo ${q.m}${bien ? '' : ' · ' + esc(corto(q.e, 160))}</small></td><td>${esc(q.o[z.resp[i]] || 'Sin respuesta')}</td><td>${bien ? '<small>—</small>' : esc(q.o[q.c])}</td></tr>`; }).join('')}</tbody></table>`;
   // Dónde reforzar
   const ref = [];
   if (p.quizFinal) forma(p.quizFinal).forEach((q, i) => { if (p.quizFinal.resp[i] !== q.c) ref.push(`Quiz final, pregunta ${i + 1} (Módulo ${q.m}): ${esc(corto(q.q, 80))}`); });
@@ -2966,8 +3033,8 @@ function repIndividual(p) {
   ((e.rs && e.rs.r) || []).forEach((v, i) => { if (v != null && v !== ITEMS.rs[i].c) ref.push(`Simulacro, decisión ${i + 1}: eligió «${esc(corto(ITEMS.rs[i].o[v], 70))}»`); });
   ((e.ia && e.ia.r) || []).forEach((v, i) => { if (v != null && v !== ITEMS.ia[i].c && ITEMS.ia[i].c === 2) ref.push(`Clasificó como «${IA_OPC[v]}» un caso prohibido: ${esc(corto(IA_CASOS[i].t, 70))}`); });
   const ph = (e.ph && e.ph.r) || [];
-  const phT = ph.some(Boolean) ? `<table class="t det"><thead><tr><th></th><th>Mensaje</th><th>Era</th><th>Dijo</th><th>Señales que marcó</th></tr></thead><tbody>${CORREOS.map((c, i) => { const x = ph[i]; if (!x) return `<tr><td></td><td>${esc(nombreMsj(c))}</td><td>${tipoMsj(c)}</td><td colspan="2"><small>Sin respuesta</small></td></tr>`; const bien = x.e === c.fraude, mk = (x.s || []).filter(k => c.s.includes(k)).length, extra = (x.s || []).filter(k => !c.s.includes(k)).length; return `<tr class="${bien ? '' : 'mal-f'}"><td>${okx(bien)}</td><td>${esc(nombreMsj(c))}</td><td>${tipoMsj(c)}</td><td>${x.e ? 'Fraude' : 'Legítimo'}</td><td>${c.s.length ? mk + ' de ' + c.s.length + ' presentes' : 'No había señales'}${extra ? ` <small>· ${extra} de más</small>` : ''}</td></tr>`; }).join('')}</tbody></table>` : sinDatos();
-  const opc = k => { const it = EJS[k].it(), rr = (e[k] && e[k].r) || []; if (!rr.some(v => v != null)) return ''; return `<h2>${EJS[k].t} · ${st[k].ok} de ${st[k].n}</h2><table class="t det"><thead><tr><th></th><th>Reactivo</th><th>Eligió</th><th>Adecuada</th>${k === 'rs' ? '<th>Horas</th>' : ''}</tr></thead><tbody>${it.map((x, i) => { const v = rr[i]; if (v == null) return ''; const bien = v === x.c; return `<tr class="${bien ? '' : 'mal-f'}"><td>${okx(bien)}</td><td>${esc(corto(EJS[k].q(i), 120))}</td><td>${esc(corto(x.o[v], 90))}</td><td>${bien ? '<small>—</small>' : esc(corto(x.o[x.c], 90))}</td>${k === 'rs' ? `<td>${hTxt(x.h[v])}</td>` : ''}</tr>`; }).join('')}</tbody></table>${k === 'rs' ? `<p class="mini">Reloj: ${hTxt(st.rs.horas)} de interrupción contra ${hTxt(RS_MEJOR)} del mejor camino. Horas ilustrativas, para comparar decisiones.</p>` : ''}`; };
+  const phT = ph.some(Boolean) ? `<table class="t det"><thead><tr><th><span class="sr">Resultado</span></th><th>Mensaje</th><th>Era</th><th>Dijo</th><th>Señales que marcó</th></tr></thead><tbody>${CORREOS.map((c, i) => { const x = ph[i]; if (!x) return `<tr><td></td><td>${esc(nombreMsj(c))}</td><td>${tipoMsj(c)}</td><td colspan="2"><small>Sin respuesta</small></td></tr>`; const bien = x.e === c.fraude, mk = (x.s || []).filter(k => c.s.includes(k)).length, extra = (x.s || []).filter(k => !c.s.includes(k)).length; return `<tr class="${bien ? '' : 'mal-f'}"><td>${okx(bien)}</td><td>${esc(nombreMsj(c))}</td><td>${tipoMsj(c)}</td><td>${x.e ? 'Fraude' : 'Legítimo'}</td><td>${c.s.length ? mk + ' de ' + c.s.length + ' presentes' : 'No había señales'}${extra ? ` <small>· ${extra} de más</small>` : ''}</td></tr>`; }).join('')}</tbody></table>` : sinDatos();
+  const opc = k => { const it = EJS[k].it(), rr = (e[k] && e[k].r) || []; if (!rr.some(v => v != null)) return ''; return `<h2>${EJS[k].t} · ${st[k].ok} de ${st[k].n}</h2><table class="t det"><thead><tr><th><span class="sr">Resultado</span></th><th>Reactivo</th><th>Eligió</th><th>Adecuada</th>${k === 'rs' ? '<th>Horas</th>' : ''}</tr></thead><tbody>${it.map((x, i) => { const v = rr[i]; if (v == null) return ''; const bien = v === x.c; return `<tr class="${bien ? '' : 'mal-f'}"><td>${okx(bien)}</td><td>${esc(corto(EJS[k].q(i), 120))}</td><td>${esc(corto(x.o[v], 90))}</td><td>${bien ? '<small>—</small>' : esc(corto(x.o[x.c], 90))}</td>${k === 'rs' ? `<td>${hTxt(x.h[v])}</td>` : ''}</tr>`; }).join('')}</tbody></table>${k === 'rs' ? `<p class="mini">Reloj: ${hTxt(st.rs.horas)} de interrupción contra ${hTxt(RS_MEJOR)} del mejor camino. Horas ilustrativas, para comparar decisiones.</p>` : ''}`; };
   const an = e.an && e.an.v, tk = ANON_TK();
   const anT = an ? `<h2>Taller de anonimización · ${st.an.ok} de ${st.an.n} datos detectados</h2><p>${tk.map((t, k) => t.s ? `<span class="tok-r ${an[k] ? 'si' : 'no'}">${esc(t.t)}</span>` : (an[k] ? `<span class="tok-r de-mas">${esc(t.t)}</span>` : '')).join(' ')}</p><p class="mini">Verde: lo detectó. Rojo: se le pasó. Gris: lo marcó aunque podía quedarse.</p>` : '';
   const sal = e.sal && e.sal.v;
@@ -3145,10 +3212,12 @@ function render() {
   const app = document.getElementById('app');
   try {
     if (S.ui.did && !S.despachos[S.ui.did]) { S.ui.did = null; S.ui.pid = null; }
-    const r = ruta();
-    app.innerHTML = marco(r) + avisos() + `<main class="wrap">${V[r]()}</main>` + pie();
+    const r = ruta(), k = claveFoco(document.activeElement), cambio = _rutaPrev !== null && _rutaPrev !== r; _rutaPrev = r;
+    app.className = S.ui.modo === 'consultor' ? 'cons' : '';
+    app.innerHTML = marco(r) + avisos() + `<main class="wrap" id="contenido">${V[r]()}</main>` + pie();
     if (typeof medirTop === 'function') medirTop();
     if (typeof decorarTitulo === 'function') decorarTitulo(r);
+    restaurarFoco(k, cambio); pestanaVisible();
     if (typeof revisarSellos === 'function') setTimeout(revisarSellos, 350);
   } catch (e) {
     try { console.error(e); } catch (x) {}
@@ -3162,6 +3231,37 @@ function avisos() {
   if (!ALMACEN_OK) out.push('<div class="banda mal"><div class="wrap">Este navegador no está guardando tu avance (modo privado o sin espacio). Al terminar cada paso, envía tus resultados al Equipo DELTA.</div></div>');
   if (S.ui.modo === 'consultor' && S.ui.ultImport && (!S.ui.ultRespaldo || S.ui.ultRespaldo < S.ui.ultImport)) out.push('<div class="banda"><div class="wrap">Importaste resultados y no has guardado un respaldo desde entonces. <button class="lnk" data-a="exportar">Guardar respaldo (JSON)</button></div></div>');
   return out.join('');
+}
+/* Foco: tras volver a pintar, regresa al mismo control; si ya no existe o cambió la sección, va al título */
+let _rutaPrev = null;
+function claveFoco(e) {
+  try {
+    if (!e || e === document.body || !document.getElementById('app').contains(e)) return null;
+    if (e.id) return '#' + CSS.escape(e.id);
+    const a = e.getAttribute('data-a'), v = e.getAttribute('data-v'), h = e.getAttribute('href');
+    if (a) return `[data-a="${CSS.escape(a)}"]` + (v != null ? `[data-v="${CSS.escape(v)}"]` : '');
+    if (h) return `a[href="${CSS.escape(h)}"]:not(.brand)`;
+    return '';
+  } catch (x) { return null; }
+}
+function focoTitulo() { const h = document.querySelector('main h1'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); return true; } return false; }
+function restaurarFoco(k, cambio) {
+  try {
+    if (k == null && !cambio) return;
+    if (cambio && document.activeElement === document.body && k == null) return;
+    const el = !cambio && k ? document.querySelector('#app ' + k) : null;
+    if (el && !el.disabled) { el.focus({ preventScroll: true }); return; }
+    focoTitulo();
+  } catch (x) {}
+}
+/* Pestañas: la activa siempre a la vista y una pista cuando hay más a la derecha */
+function pestanaVisible() {
+  try {
+    const t = document.querySelector('.tabs'), on = t && t.querySelector('a.on'); if (!t) return;
+    if (on && (on.offsetLeft + on.offsetWidth > t.clientWidth || on.offsetLeft < t.scrollLeft)) t.scrollLeft = on.offsetLeft - 16;
+    const marca = () => t.classList.toggle('mas', t.scrollWidth - t.scrollLeft - t.clientWidth > 4);
+    marca(); t.addEventListener('scroll', marca, { passive: true });
+  } catch (x) {}
 }
 function arriba() { try { window.scrollTo(0, 0); } catch (e) {} }
 
@@ -3331,6 +3431,7 @@ const ACC = {
   exportar: () => { S.ui.ultRespaldo = Date.now(); save(); guardar('datos-piloto-' + hoy() + '.json', exportar(), 'application/json'); render(); },
   demo: () => { cargarDemo(); render(); toast('Despacho de ejemplo cargado.'); },
   reset: () => { const ui = S.ui; S = blank(); S.ui.modo = ui.modo; T.confirm = null; save(); render(); toast('Datos borrados.'); },
+  saltar: () => { if (focoTitulo()) { const h = document.querySelector('main h1'); h.scrollIntoView({ block: 'start' }); window.scrollBy(0, -((document.querySelector('.top') || {}).offsetHeight || 0) - 12); } },
   mcerrar: () => { document.getElementById('modal').className = ''; },
   mcopiar: () => { const t = document.getElementById('m-txt'); t.select(); try { navigator.clipboard.writeText(t.value).then(() => toast('Copiado.'), () => toast('Selecciona el texto y cópialo.')); } catch (e) { toast('Selecciona el texto y cópialo.'); } }
 };
@@ -3379,6 +3480,23 @@ window.addEventListener('afterprint', () => { document.getElementById('print-are
 function medirTop() { const h = document.querySelector('.top'); if (h) document.documentElement.style.setProperty('--topH', h.offsetHeight + 'px'); }
 window.addEventListener('resize', medirTop);
 try { document.body.insertAdjacentHTML('beforeend', DEFS_TINTA); } catch (e) {}
+/* Ventana: foco adentro mientras está abierta y de regreso al cerrar */
+let _modalPrev = null;
+try {
+  const md = document.getElementById('modal'), foc = () => [...md.querySelectorAll('button,input,textarea,select,a[href]')].filter(x => !x.disabled && x.offsetParent);
+  new MutationObserver(() => {
+    if (md.className === 'on') {
+      const box = md.querySelector('[role=dialog]'); if (box) box.setAttribute('aria-modal', 'true');
+      if (!md.contains(document.activeElement)) { _modalPrev = document.activeElement; setTimeout(() => { if (!md.contains(document.activeElement)) { const f = foc(); const pri = md.querySelector('input:not([readonly]),.btn.p') || f[0]; if (pri) pri.focus(); } }, 40); }
+    } else if (_modalPrev) { const p = _modalPrev; _modalPrev = null; if (document.contains(p)) p.focus({ preventScroll: true }); }
+  }).observe(md, { attributes: true, attributeFilter: ['class'], childList: true });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || md.className !== 'on') return;
+    const f = foc(); if (!f.length) return; const a = f[0], z = f[f.length - 1];
+    if (e.shiftKey && (document.activeElement === a || !md.contains(document.activeElement))) { e.preventDefault(); z.focus(); }
+    else if (!e.shiftKey && (document.activeElement === z || !md.contains(document.activeElement))) { e.preventDefault(); a.focus(); }
+  });
+} catch (e) {}
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
 if (location.protocol === 'https:' && /github\.io$/.test(location.hostname) && !EMBEBIDO) { // instalable y sin conexión solo en la dirección publicada
   [['manifest', 'manifest.webmanifest'], ['apple-touch-icon', 'icono-192.png'], ['icon', 'icono.svg']].forEach(([rel, href]) => { const l = document.createElement('link'); l.rel = rel; l.href = href; document.head.appendChild(l); });
