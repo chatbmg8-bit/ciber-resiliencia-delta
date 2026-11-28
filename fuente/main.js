@@ -14,6 +14,7 @@ function render() {
     const r = ruta();
     app.innerHTML = marco(r) + avisos() + `<main class="wrap">${V[r]()}</main>` + pie();
     if (typeof medirTop === 'function') medirTop();
+    if (typeof decorarTitulo === 'function') decorarTitulo(r);
     if (typeof revisarSellos === 'function') setTimeout(revisarSellos, 350);
   } catch (e) {
     try { console.error(e); } catch (x) {}

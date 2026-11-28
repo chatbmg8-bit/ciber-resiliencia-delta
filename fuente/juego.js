@@ -76,8 +76,8 @@ function revisarSellos() {
     const s = SELLOS.find(x => x.id === nuevos[nuevos.length - 1]);
     const el = document.getElementById('celebra'); if (!el) return;
     _celebrando = true;
-    el.innerHTML = `<div class="cel-card" role="status"><div class="cel-sello">${selloSVG(s, true, -8)}</div><div><b>${nuevos.length > 1 ? '¡' + nuevos.length + ' sellos nuevos!' : '¡Sello nuevo!'}</b><span>${esc(s.t)} · +${PUNTOS.sello * nuevos.length} puntos</span><a href="#aprender" data-a="celcerrar">Ver mi libreta</a></div><button class="cel-x" data-a="celcerrar" aria-label="Cerrar">×</button></div>`;
+    el.innerHTML = `<div class="cel-card" role="status"><div class="cel-sello">${selloSVG(s, true, -8)}</div><div><b>${nuevos.length > 1 ? '¡' + nuevos.length + ' sellos nuevos!' : '¡Sello nuevo!'}</b><span>${esc(s.t)} · +${PUNTOS.sello * nuevos.length} puntos</span><small>Está en tu libreta, en Seguir aprendiendo.</small></div></div>`;
     el.className = 'on';
-    clearTimeout(revisarSellos._t); revisarSellos._t = setTimeout(() => { el.className = ''; _celebrando = false; }, 5200);
+    clearTimeout(revisarSellos._t); revisarSellos._t = setTimeout(() => { el.className = ''; _celebrando = false; }, 4200);
   } catch (e) {}
 }

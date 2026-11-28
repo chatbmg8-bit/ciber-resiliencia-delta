@@ -91,7 +91,7 @@ function constanciaHTML(p, nombre) {
   const d = S.despachos[p.despachoId], nv = nivel(p).act, av = p.avance || [];
   const mods = MODULOS.filter((m, i) => av[i]).map(m => `${m.n}. ${m.titulo}`), horas = PASOS_RUTA.filter(x => pasoHecho(p, x)).reduce((a, x) => a + pasoMin(x), 0) + 60;
   const folio = 'DELTA-' + (d ? d.id.replace('D-', '') : '') + '-' + String(p.id || '').slice(-4).toUpperCase();
-  return `<div class="docp const"><p class="eyebrow">Ciber Resiliencia como Servicio · Equipo DELTA</p><h1>Constancia de participación</h1>
+  return `<div class="docp const"><div class="const-sello">${ILUS.sello_doc}</div><p class="eyebrow">Ciber Resiliencia como Servicio · Equipo DELTA</p><h1>Constancia de participación</h1>
     <p class="c-a">Se hace constar que</p><p class="c-n">${esc(nombre || p.alias)}</p>
     <p class="c-a">de ${esc(d ? d.nombre : '')} completó la capacitación en ciberseguridad para despachos contables, con una dedicación aproximada de ${r1(horas / 60)} horas, y alcanzó el nivel <b>${nv.n}. ${nv.t}</b>.</p>
     <table class="t"><tbody><tr><th>Módulos completados</th><td>${mods.map(esc).join('<br>') || '—'}</td></tr><tr><th>Evaluación inicial → final</th><td>${p.quizInicial ? r1(p.quizInicial.pct) + '%' : '—'} → ${p.quizFinal ? r1(p.quizFinal.pct) + '%' : '—'}</td></tr><tr><th>Retos de repaso</th><td>${(p.retos || []).filter(r => r.k !== 'p').length} de ${RETOS_DIAS.length}</td></tr><tr><th>Fecha</th><td>${fechaMx(hoy())}</td></tr><tr><th>Folio</th><td>${folio}</td></tr></tbody></table>

@@ -161,7 +161,7 @@ V.capacitacion = () => {
     ${qf ? `<div class="card"><h2>Respuestas y explicaciones</h2>${[['Quiz final', qf], ['Quiz inicial', qi]].map(([t, z], n) => `<details${n ? '' : ' open'}><summary>${t} · ${r1(z.pct)}%</summary>${forma(z).map((q, i) => `<div class="qa"><p><b>${i + 1}. ${q.q}</b></p><p class="${z.resp[i] === q.c ? 'bien' : 'mal'}">Tu respuesta: ${esc(q.o[z.resp[i]] || 'sin respuesta')}</p>${z.resp[i] === q.c ? '' : `<p>Respuesta correcta: ${esc(q.o[q.c])}</p>`}<p class="exp">${q.e}</p></div>`).join('')}</details>`).join('')}</div>` : ''}`;
 };
 function vRepaso(p) {
-  return `<p><button class="lnk" data-a="repsalir">← Volver</button></p><p class="eyebrow">Antes del quiz final</p><h1>Repaso: lo esencial de los 7 módulos</h1>
+  return `<p><button class="lnk" data-a="repsalir">← Volver</button></p><p class="eyebrow">Antes del quiz final</p><h1>Repaso: lo esencial de los ${MODULOS.length} módulos</h1>
     <p class="lead">Unos 5 minutos. Si hiciste los módulos complementarios, te servirá de recordatorio; si no, aquí está lo más importante de cada uno.</p>
     <div class="repaso">${MODULOS.map(m => `<div class="card"><p class="eyebrow">Módulo ${m.n}</p><h2>${m.titulo}</h2><ul class="lista">${m.clave.map(c => `<li>${c}</li>`).join('')}</ul></div>`).join('')}</div>
     <div class="row end"><button class="btn p" data-a="repfin">Listo, ir al quiz final</button></div>`;
