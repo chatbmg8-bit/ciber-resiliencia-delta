@@ -320,6 +320,14 @@ function borrarDespacho(did) {
 const b64u = { enc: u8 => { let s = ''; for (let i = 0; i < u8.length; i += 8192) s += String.fromCharCode.apply(null, u8.subarray(i, i + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); },
   dec: t => { const b = atob(t.replace(/-/g, '+').replace(/_/g, '/')); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; } };
 async function pasar(u8, Clase, fmt) { const st = new Blob([u8]).stream().pipeThrough(new Clase(fmt)); return new Uint8Array(await new Response(st).arrayBuffer()); }
+/* ¿Hay algo que enviar desde este dispositivo? Un alias recién creado no cuenta. */
+function hayResultados(did) {
+  if (!did) return false;
+  const llena = v => v != null && v !== '' && v !== false && (Array.isArray(v) ? v.some(llena) : typeof v === 'object' ? Object.keys(v).some(k => k !== 'ts' && llena(v[k])) : true);
+  const base = ['id', 'alias', 'despachoId', 'orden', 'ts', 'sellosVistos'];
+  if (participantesDe(did).some(p => Object.keys(p).some(k => !base.includes(k) && llena(p[k])))) return true;
+  return ['diagnostico', 'encuesta', 'kit', 'estados', 'plan30', 'efirma', 'ti'].some(c => llena(S[c] && S[c][did]));
+}
 async function codigoResultados(did) {
   const pk = { v: 1, despachos: { [did]: S.despachos[did] }, participantes: {}, diagnostico: {}, proceso: {}, equipos: {}, encuesta: {}, kit: {}, hids: {}, estados: {}, plan30: {}, efirma: {}, ti: {} };
   participantesDe(did).forEach(p => { pk.participantes[p.id] = p; });
