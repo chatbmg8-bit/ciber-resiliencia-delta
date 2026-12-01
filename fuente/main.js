@@ -16,6 +16,7 @@ function render() {
     app.innerHTML = marco(r) + avisos() + `<main class="wrap" id="contenido">${V[r]()}</main>` + pie();
     if (typeof medirTop === 'function') medirTop();
     if (typeof decorarTitulo === 'function') decorarTitulo(r);
+    if (cambio) { const m = document.getElementById('contenido'); if (m) m.classList.add('entra'); }
     restaurarFoco(k, cambio); pestanaVisible();
     if (typeof revisarSellos === 'function') setTimeout(revisarSellos, 350);
   } catch (e) {

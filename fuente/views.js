@@ -99,14 +99,14 @@ const sobreServicio = () => `<details class="sobre"><summary>Sobre el servicio: 
     ${fuentesHTML(['nist'])}</div></details>`;
 V.inicio = () => {
   const d = D(), p = P();
-  if (!d) return `${heroBienvenida(LEMA, 'Cada tema parte de lo que le importa a tu despacho: tus clientes, tus ingresos, tu reputación y tus obligaciones fiscales. No necesitas conocimientos técnicos.')}
-    <div class="card unir"><h2>Para empezar, escribe el código de tu despacho</h2><p>Viene en el mensaje del Equipo DELTA. Tiene esta forma: D-AB12. Si abriste la app desde el enlace del mensaje, este paso no aparece.</p><div class="row"><input id="in-codigo" placeholder="D-____" autocomplete="off" aria-label="Código del despacho" style="max-width:200px"><button class="btn p" data-a="unir">Entrar</button></div></div>
+  if (!d) return `<section class="franja">${heroBienvenida(LEMA, 'Cada tema parte de lo que le importa a tu despacho: tus clientes, tus ingresos, tu reputación y tus obligaciones fiscales. No necesitas conocimientos técnicos.')}
+    <div class="card unir"><h2>Para empezar, escribe el código de tu despacho</h2><p>Viene en el mensaje del Equipo DELTA. Tiene esta forma: D-AB12. Si abriste la app desde el enlace del mensaje, este paso no aparece.</p><div class="row"><input id="in-codigo" placeholder="D-____" autocomplete="off" aria-label="Código del despacho" style="max-width:200px"><button class="btn p" data-a="unir">Entrar</button></div></div></section>
     ${sobreServicio()}`;
-  if (!p) return `${heroBienvenida('Bienvenida y bienvenido a la capacitación de ' + esc(d.nombre), 'Unos 50 minutos por tu cuenta, en pasos cortos, más unos 30 en la sesión en vivo. Cada paso suma puntos y algunos te dan sellos para tu libreta.')}${vAlias(d)}${dueno(d)}${sobreServicio()}`;
+  if (!p) return `<section class="franja">${heroBienvenida('Bienvenida y bienvenido a la capacitación de ' + esc(d.nombre), 'Unos 50 minutos por tu cuenta, en pasos cortos, más unos 30 en la sesión en vivo. Cada paso suma puntos y algunos te dan sellos para tu libreta.')}${vAlias(d)}</section>${dueno(d)}${sobreServicio()}`;
   const hechos = MINIMA.filter(x => pasoHecho(p, x)).length, total = MINIMA.length, sig = siguiente(p), compH = COMPL.filter(x => pasoHecho(p, x)).length;
   const minRest = MINIMA.filter(x => !pasoHecho(p, x)).reduce((a, x) => a + pasoMin(x), 0);
-  return `${heroParticipante(d, p)}
-    ${sigueBloque(p)}
+  return `<section class="franja">${heroParticipante(d, p)}
+    ${sigueBloque(p)}</section>
     ${libretaResumen(p)}
     <h2 class="sep">Tu ruta <small>ruta mínima ${hechos} de ${total} · complementario ${compH} de ${COMPL.length}</small></h2>
     <div class="etapas">${RUTA.map(([et, xs0, comp]) => { const xs = PASOS_RUTA.filter(x => x.et === et), n = xs.filter(x => pasoHecho(p, x)).length; return `<div class="etapa ${comp ? 'comp' : ''}"><h3>${comp ? 'Complementario' : et}<span>${n}/${xs.length}</span></h3>${comp ? '<p class="mini">A tu ritmo, durante la semana. Profundiza; no es requisito.</p>' : ''}${xs.map(x => { const ok = pasoHecho(p, x); return `<button class="paso-r ${ok ? 'ok' : x === sig ? 'ya' : ''}" data-a="paso" data-v="${x.t}:${x.v}"${x.v === 'quizFinal' && !p.quizInicial ? ' disabled title="Primero el quiz inicial"' : ''}><i></i><span>${pasoTxt(x)}<em>${pasoMin(x)} min</em></span></button>`; }).join('')}</div>`; }).join('')}</div>

@@ -153,3 +153,149 @@ html[data-tema="b"] .portada{background:
 [data-tema] .mh,[data-tema] .adj,[data-tema] .paso-r:hover,[data-tema] code.url,[data-tema] .burbuja,[data-tema] .plan>div,[data-tema] .mapa,[data-tema] .capb.hecho{background-color:var(--tinte)}
 [data-tema] .const{border-color:var(--anillo)}
 [data-tema] .reloj{background:var(--ambar-f);border-color:#f3d998;color:var(--ambar-d)}
+
+/* =====================================================================
+   Pase "fluido": una sola página que corre, no un mosaico de tarjetas.
+   - El contenido va sobre el lienzo; las secciones se separan con aire y una línea fina.
+   - Solo conservan superficie lo que se toca o se llena: formularios, opciones, ejercicios, ventanas.
+   - La portada es una franja de lado a lado; la ruta es una línea de tiempo; módulos y tareas son índices.
+   - Un solo movimiento al cambiar de pantalla y la barra de nivel que se llena.
+   ===================================================================== */
+html[data-tema="a"]{--lienzo:#fbfcfe}
+html[data-tema="b"]{--lienzo:#fbfdfc}
+[data-tema] #app{overflow-x:clip}
+html[data-tema]:not([data-tema="l"]) body{background:var(--lienzo)}
+[data-tema] .top{background:color-mix(in srgb,var(--lienzo) 86%,transparent);box-shadow:none}
+[data-tema] .top::after{opacity:.55}
+[data-tema] main.wrap{gap:22px;padding-top:36px}
+
+/* Secciones en lugar de tarjetas */
+[data-tema] main .card{background:none;border:0;border-top:1px solid var(--borde);border-radius:0;box-shadow:none;padding:26px 0 2px}
+[data-tema] main .grid2>.card,[data-tema] main .grid3>.card{border-top:2px solid var(--rejilla);padding-top:18px}
+[data-tema] main>h1+.card,[data-tema] main>.row.between+.card,[data-tema] main>.lead+.card,[data-tema] main>p+.card{border-top:0;padding-top:6px}
+[data-tema] main h2{font-size:1.32rem}
+[data-tema] main .card>h2:first-child{margin-bottom:2px}
+/* Lo que sí conserva superficie */
+[data-tema] main .card.unir,[data-tema] main .card.ejercicio,[data-tema] main .card.aviso,[data-tema] main .card.paq,[data-tema] main .card.activo-c,[data-tema] main .card.plan30 .paper,[data-tema] .panel{background:var(--papel);border:1px solid var(--borde);border-radius:16px;padding:24px 26px;box-shadow:0 1px 0 rgba(var(--sombra-c),.03),0 14px 30px -24px rgba(var(--sombra-c),.35)}
+[data-tema] main .card.ejercicio{background:linear-gradient(180deg,var(--tinte),var(--papel) 160px);border-color:var(--anillo)}
+[data-tema] main .card.aviso{border-left:4px solid var(--ambar)}
+[data-tema] .paper{border-radius:14px}
+[data-tema] main>.prog+.card{padding-top:24px}
+[data-tema] main .card.leccion{padding-left:0;padding-right:0}
+
+/* Franja de portada de lado a lado */
+[data-tema] .franja{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:22px;margin-top:-36px;padding:40px 0 36px}
+[data-tema] .franja::before{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;z-index:-1;border-bottom:1px solid var(--borde);
+  background:linear-gradient(var(--rejilla) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--rejilla) 1px,transparent 1px) 0 0/32px 32px,
+  radial-gradient(60% 90% at 85% 20%,color-mix(in srgb,var(--violeta) 12%,transparent),transparent 70%),
+  radial-gradient(50% 80% at 10% 0%,color-mix(in srgb,var(--pri) 10%,transparent),transparent 70%),var(--lienzo)}
+html[data-tema="b"] .franja::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' viewBox='0 0 240 160' fill='none' stroke='%23e0efeb' stroke-width='1.5'%3E%3Cpath d='M0 30h60l20 20h60M140 50h100M30 0v20l20 20M0 110h40l20-20h50l20 20h110M180 160v-30l20-20M100 160v-20l-20-20H60'/%3E%3C/svg%3E") 0 0/240px 160px,radial-gradient(60% 90% at 85% 20%,color-mix(in srgb,var(--violeta) 10%,transparent),transparent 70%),var(--lienzo)}
+[data-tema] .franja .portada{background:none;border:0;box-shadow:none;border-radius:0;padding:0;overflow:visible}
+[data-tema] .franja .portada::before,[data-tema] .franja .portada::after{display:none}
+[data-tema] .franja .portada-il .ilus{max-width:380px;filter:drop-shadow(0 24px 30px rgba(var(--sombra-c),.12))}
+[data-tema] .franja .portada h1{font-size:clamp(2.2rem,5vw,3.4rem)}
+[data-tema] .franja .portada.bienvenida h1{font-size:clamp(1.9rem,4.2vw,2.9rem)}
+/* Cifras como tira de indicadores, sin cajas */
+[data-tema] .marcador{gap:0}
+[data-tema] .m-item{background:none!important;border:0!important;border-left:1px solid var(--borde)!important;border-radius:0;padding:2px 26px;min-width:0}
+[data-tema] .m-item:first-child{border-left:0!important;padding-left:0}
+[data-tema] .m-l{display:flex;align-items:center;gap:6px}
+[data-tema] .m-l::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--pri)}
+[data-tema] .m-item:first-child .m-l::before{background:var(--ambar)}
+[data-tema] .m-item:nth-child(2) .m-l::before{background:var(--violeta)}
+[data-tema] .m-n{font-size:2.3rem}
+/* Siguiente paso: la barra de mando de la franja */
+[data-tema] .franja .sigue{background:var(--papel);border:1px solid var(--borde);border-left:0;border-radius:16px;padding:20px 22px 20px 26px;box-shadow:0 1px 0 rgba(var(--sombra-c),.04),0 20px 40px -26px rgba(var(--sombra-c),.45);position:relative;overflow:hidden}
+[data-tema] .franja .sigue::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--pri),var(--violeta))}
+[data-tema] main>.sigue{background:none;border:0;border-left:0;border-top:1px solid var(--borde);border-radius:0;box-shadow:none;padding:22px 0 4px}
+[data-tema] .sigue .btn.p::after{content:"→";margin-left:8px;transition:transform .2s}
+[data-tema] .sigue .btn.p:hover::after{transform:translateX(3px)}
+[data-tema] .franja>.card.unir{max-width:720px}
+
+/* Indicadores (resultados, tablero): números sobre el lienzo */
+[data-tema] .tile{background:none;border:0;border-left:2px solid var(--rejilla);border-radius:0;box-shadow:none;padding:4px 0 4px 16px}
+[data-tema] .tile::before{display:none}
+[data-tema] .tile b{font-size:1.6rem}
+
+/* Ruta: línea de tiempo con nodos */
+[data-tema] .etapas{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+[data-tema] .etapa{background:none;border:0;box-shadow:none;border-radius:0;padding:0 20px 8px 0;position:relative;gap:6px}
+[data-tema] .etapa::before{content:"";position:absolute;top:8px;left:0;right:0;height:2px;background:var(--rejilla)}
+[data-tema] .etapa h3{position:relative;padding-top:30px;margin:0 0 2px;font-size:1rem}
+[data-tema] .etapa h3::before{content:"";position:absolute;left:0;top:1px;width:12px;height:12px;border-radius:50%;background:var(--lienzo);border:2.5px solid var(--linea-in);transition:background .3s,border-color .3s}
+[data-tema] .etapa:has(.paso-r.ya) h3::before{border-color:var(--pri);background:var(--pri);box-shadow:0 0 0 5px var(--pri-f)}
+[data-tema] .etapa:not(:has(.paso-r:not(.ok)))::before{background:var(--verde)}
+[data-tema] .etapa:not(:has(.paso-r:not(.ok))) h3::before{border-color:var(--verde);background:var(--verde)}
+[data-tema] .etapa.comp{grid-column:1/-1;margin-top:18px;padding:18px 0 0;border-top:1px dashed var(--linea-in);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 20px;align-items:start}
+[data-tema] .etapa.comp::before{display:none}
+[data-tema] .etapa.comp h3,[data-tema] .etapa.comp .mini{grid-column:1/-1;padding-top:0}
+[data-tema] .etapa.comp h3::before{display:none}
+[data-tema] .paso-r{transition:background .15s}
+[data-tema] .paso-r:hover{background:var(--tinte)}
+[data-tema] .paso-r.ya i{border-color:var(--pri)}
+
+/* Tareas del dueño: índice numerado (es una secuencia) */
+[data-tema] .dueno{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+[data-tema] .big{display:grid;grid-template-columns:48px minmax(0,1fr) auto;column-gap:14px;row-gap:2px;align-items:start;background:none!important;border:0;border-top:1px solid var(--borde);border-radius:0;box-shadow:none;padding:18px 4px;transition:background .15s}
+[data-tema] .big:hover{background:var(--tinte)!important}
+[data-tema] .big-ic{grid-row:1/4;align-self:center}
+[data-tema] .big b{grid-column:2;font-size:1.06rem}
+[data-tema] .big>span:not(.big-ic):not(.meta-b){grid-column:2}
+[data-tema] .big .meta-b{grid-column:3;grid-row:1/4;align-self:center;margin:0;white-space:nowrap}
+[data-tema] .big.ok b{color:var(--suave)}
+
+/* Módulos: índice tipo temario */
+[data-tema] .mods{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+[data-tema] .mod{display:flex;flex-direction:row;align-items:center;gap:18px;background:none;border:0;border-top:1px solid var(--borde);border-radius:0;box-shadow:none;padding:16px 6px;overflow:visible;transition:background .15s}
+[data-tema] .mod:hover{transform:none;box-shadow:none;background:var(--tinte)}
+[data-tema] .mod-il{order:2;flex:none;width:112px;background:none;border:0;padding:0;position:relative}
+[data-tema] .mod-il .ilus{width:112px;height:84px;margin:0}
+[data-tema] .mod-b{padding:0;flex:1;min-width:0}
+[data-tema] .mod-b b{font-size:1.02rem}
+[data-tema] .mod-pts,[data-tema] .mod-sello{top:12px;right:6px}
+[data-tema] .mod.hecho .mod-il{filter:saturate(.6) opacity(.85)}
+[data-tema] .mod-head{border-bottom:1px solid var(--borde);padding-bottom:18px}
+
+/* Libreta: los sellos sobre el lienzo */
+[data-tema] .libreta-card .libreta.compacta{gap:10px}
+
+/* Diagnóstico: preguntas como lista continua */
+[data-tema] .subtabs a{box-shadow:none;background:var(--papel)}
+[data-tema] .subtabs a.on{box-shadow:0 0 0 1.5px var(--pri)}
+[data-tema] .diagbar{box-shadow:none;background:none;border:0;border-bottom:1px solid var(--borde);border-radius:0;padding:8px 0}
+
+/* Pie sin caja */
+[data-tema] .pie{background:none}
+
+/* Movimiento: un cambio de pantalla suave y la barra de nivel que se llena */
+@media (prefers-reduced-motion:no-preference){
+  [data-tema] main.entra{animation:aparece .32s cubic-bezier(.2,.8,.2,1) both}
+  [data-tema] .franja .xpbar i,[data-tema] main.entra .prog i{transform-origin:left center;animation:llena 1s cubic-bezier(.2,.8,.2,1) .12s both}
+  [data-tema] .btn,[data-tema] .op,[data-tema] .tabs a{transition:background .15s,border-color .15s,color .15s,box-shadow .2s,transform .15s}
+}
+@keyframes aparece{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes llena{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+@media (max-width:900px){
+  [data-tema] .etapas{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
+  [data-tema] .etapa.comp{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  [data-tema] .mods,[data-tema] .dueno{grid-template-columns:1fr}
+  [data-tema] .franja{padding:26px 0 24px;margin-top:-36px}
+  [data-tema] .m-item{padding:2px 14px}
+  [data-tema] .m-n{font-size:1.7rem}
+}
+@media (max-width:640px){
+  [data-tema] .etapas{grid-template-columns:1fr;row-gap:0}
+  [data-tema] .etapa{padding:0 0 18px 28px}
+  [data-tema] .etapa::before{top:6px;bottom:0;left:5px;right:auto;width:2px;height:auto}
+  [data-tema] .etapa h3{padding-top:0}
+  [data-tema] .etapa h3::before{left:-28px;top:3px}
+  [data-tema] .etapa.comp{grid-template-columns:1fr;padding-left:0}
+  [data-tema] .big{grid-template-columns:40px minmax(0,1fr)}
+  [data-tema] .big .meta-b{grid-column:2;grid-row:auto;margin-top:4px}
+  [data-tema] .mod-il,[data-tema] .mod-il .ilus{width:84px;height:64px}
+  [data-tema] main .card.unir,[data-tema] main .card.ejercicio,[data-tema] main .card.aviso{padding:20px 18px}
+}
+@media print{[data-tema] .franja::before{display:none}[data-tema] main.entra{animation:none}}
