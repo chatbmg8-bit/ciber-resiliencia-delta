@@ -47,7 +47,7 @@ V.diagnostico = () => {
   if (tab === 'efirmas') return head + vEfirmas(d);
   if (tab === 'ti') return head + vTI(d);
   const dg = diag(d.id), b = 'diagnostico.' + d.id + '.resp';
-  return head + `<p class="nota">${DIAG.length} preguntas en ${DOMINIOS.length} áreas, unos 17 minutos. La contesta el dueño o socio.</p>
+  return head + `<p class="nota">${DIAG.length} preguntas en ${DOMINIOS.length} áreas, unos 20 minutos. La contesta el dueño o socio.</p>
     <div class="diagbar" id="upd-diagprog">${UPD.diagprog()}</div>
     ${DOMINIOS.map((dom, di) => `<div class="card dominio"><h2>${di + 1}. ${dom.n}</h2><p class="nist">Función del NIST CSF 2.0: ${dom.nist} <small>(correspondencia orientativa del Equipo DELTA)</small></p>
       ${DIAG.slice(di * 5, di * 5 + 5).map((q, k) => { const i = di * 5 + k; return `<div class="dq"><p id="dq${i}">${i + 1}. ${q.q} ${fundHTML(q.f)}</p>${r3(`${b}.${i}`, 'dq' + i, dg.resp[i], 'diagres diagprog')}</div>`; }).join('')}</div>`).join('')}
@@ -57,7 +57,7 @@ const r3 = (path, name, v, upd) => `<div class="r3" role="radiogroup" aria-label
 
 function vEfirmas(d) {
   const e = efirma(d.id), b = 'efirma.' + d.id;
-  return `<div class="card"><h2>Resguardo de e.firmas y sellos de clientes</h2><p>Unos 5 minutos. Lo contesta el dueño o socio. <b>No escribas RFC, nombres ni contraseñas</b>: solo cuántas hay y cómo se guardan.</p>
+  return `<div class="card"><h2>Resguardo de e.firmas y sellos de clientes</h2><p>Unos 6 minutos. Lo contesta el dueño o socio. <b>No escribas RFC, nombres ni contraseñas</b>: solo cuántas hay y cómo se guardan.</p>
       <p class="nota">Por qué importa: la e.firma vale como la firma autógrafa de tu cliente (art. 17-D del CFF). Quien tenga el archivo y su contraseña puede presentar trámites y tramitar sellos a su nombre.</p>
       <div class="grid3">${EF_CONTEOS.map(c => fld(c.q, sel(`${b}.c.${c.k}`, c.o, { upd: 'efres' }))).join('')}</div></div>
     <div class="card dominio"><h2>Cómo se guardan y se usan</h2>${EF_PREG.map((q, i) => `<div class="dq"><p id="ef${i}">${i + 1}. ${q.q} ${fundHTML(q.f)}</p>${r3(`${b}.resp.${i}`, 'ef' + i, e.resp[i], 'efres')}</div>`).join('')}</div>
@@ -67,7 +67,7 @@ function vEfirmas(d) {
 }
 function vTI(d) {
   const t = tiDe(d.id), b = 'ti.' + d.id, link = enlaceDespacho(d.id) + '#ti';
-  return `<div class="card"><h2>Tecnología del despacho</h2><p>Unos 6 minutos. Lo contesta <b>quien da soporte técnico</b> al despacho, sea del equipo o externo. Sirve para recomendar la tecnología adecuada al tamaño del despacho y para pedir cotizaciones.</p>
+  return `<div class="card"><h2>Tecnología del despacho</h2><p>Unos 9 minutos. Lo contesta <b>quien da soporte técnico</b> al despacho, sea del equipo o externo. Sirve para recomendar la tecnología adecuada al tamaño del despacho y para pedir cotizaciones.</p>
       <div class="f"><label>Si lo contesta alguien externo, envíale este enlace</label><div class="enlace"><input readonly value="${esc(link)}" aria-label="Enlace para soporte técnico"><button class="btn sm" data-a="copiar" data-v="${esc(link)}">Copiar enlace</button></div><small>Abre directo esta parte, sin alias. Al terminar, la app le muestra un código para enviarlo al Equipo DELTA.</small></div></div>
     <div class="card"><h2>Datos generales</h2><div class="grid2">${TI_DATOS.map(x => x.multi ? `<div class="f"><label>${x.q}</label><div class="chips">${x.multi.map(o => chk(`${b}.so.${o}`, o, { upd: 'tires' })).join('')}</div></div>` : fld(x.q, x.num ? inp(`${b}.datos.${x.k}`, { type: 'number', min: 0, upd: 'tires' }) : sel(`${b}.datos.${x.k}`, x.o, { upd: 'tires' }))).join('')}</div></div>
     <div class="card dominio"><h2>Red, accesos y programas</h2>${TI_PREG.map((q, i) => `<div class="dq"><p id="ti${i}">${i + 1}. ${q.q}</p>${r3(`${b}.resp.${i}`, 'ti' + i, t.resp[i], 'tires')}</div>`).join('')}</div>

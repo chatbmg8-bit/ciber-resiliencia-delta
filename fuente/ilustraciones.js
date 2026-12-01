@@ -62,6 +62,7 @@ const ILUS = {
     <g transform="rotate(-18 60 42)"><path d="M52 14 a8 8 0 0 1 16 0 v16 h-16z" fill="${COL.violeta}" ${_s}/><rect x="56" y="30" width="8" height="9" fill="${COL.ambar}" ${_s}/><rect x="43" y="39" width="34" height="11" rx="2" fill="${COL.pino}" ${_s}/><rect x="45" y="50" width="30" height="5" fill="${COL.violeta}" ${_s}/></g>
     <path d="M226 40 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z M240 72 l2 4 l4 2 l-4 2 l-2 4 l-2 -4 l-4 -2 l4 -2z" fill="${COL.ambar}"/>`, 'hero-il'),
   /* Iconos de las tareas del dueño (48 × 48) */
+  sim: _svg('0 0 48 48', `<path d="M24 5 L40 11 V24 C40 33 33 40 24 43 C15 40 8 33 8 24 V11 Z" fill="${COL.papel}" ${_s}/><path d="M24 15 V26 M24 31 V32" fill="none" ${_s}/>`, 'ic'),
   diag: _svg('0 0 48 48', `<rect x="10" y="8" width="28" height="34" rx="4" fill="${COL.papel}" ${_s}/><rect x="17" y="5" width="14" height="7" rx="2" fill="${COL.pino}" ${_s}/><path d="M16 22 l3 3 l5 -6 M16 32 l3 3 l5 -6 M28 23 h5 M28 33 h5" fill="none" ${_s}/>`, 'ic'),
   efirmas: _svg('0 0 48 48', `<circle cx="17" cy="20" r="9" fill="${COL.ambar}" ${_s}/><path d="M23 26 l15 14 m-5 -5 l-3 3 m-2 -6 l-3 3" fill="none" ${_s}/><circle cx="17" cy="20" r="3" fill="${COL.papel}"/>`, 'ic'),
   ti: _svg('0 0 48 48', `<rect x="9" y="11" width="30" height="20" rx="3" fill="${COL.menta}" ${_s}/><path d="M5 37 h38 l-4 -6 h-30z" fill="${COL.papel}" ${_s}/><path d="M20 21 l3 3 l6 -7" fill="none" stroke="${COL.pino}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`, 'ic'),

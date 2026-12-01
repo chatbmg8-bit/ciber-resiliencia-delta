@@ -299,3 +299,20 @@ html[data-tema="b"] .franja::before{background:url("data:image/svg+xml,%3Csvg xm
   [data-tema] main .card.unir,[data-tema] main .card.ejercicio,[data-tema] main .card.aviso{padding:20px 18px}
 }
 @media print{[data-tema] .franja::before{display:none}[data-tema] main.entra{animation:none}}
+
+/* ===== Simulaciones ===== */
+.sim-banda{display:flex;align-items:center;gap:16px;margin:18px 0;padding:16px 18px;background:var(--papel);border:1px solid var(--borde);border-left:4px solid var(--violeta);border-radius:14px;text-decoration:none;color:var(--tinta);box-shadow:var(--sombra);min-height:44px}
+.sim-banda:hover{border-color:var(--anillo);background:var(--tinte)}
+.sim-banda:focus-visible{outline:3px solid var(--anillo);outline-offset:2px}
+.sim-ic{flex:none;width:40px;height:40px;border-radius:10px;background:var(--violeta-f);color:var(--violeta-d);display:grid;place-items:center}
+.sim-ic svg{width:24px;height:24px}
+.sim-tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.sim-tx b{font-family:var(--titulo);font-size:1.02rem;color:var(--osc)}
+.sim-tx span{font-size:.88rem;color:var(--suave)}
+.sim-go{flex:none;background:var(--violeta-f);color:var(--violeta-d);border:1px solid var(--violeta);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.85rem;white-space:nowrap}
+.mods.sims .mod{align-items:flex-start;text-align:left}
+.mods.sims .mod .sim-go{align-self:center}
+.mods.sims .mod.hecho{opacity:1}
+.escenario{background:var(--tinte);border-left:4px solid var(--violeta);border-radius:8px;padding:12px 14px;margin:0 0 14px}
+.reloj{margin:0;font-size:.9rem;color:var(--suave)}
+@media (max-width:640px){.sim-banda{flex-wrap:wrap}.sim-ic{display:none}.sim-banda .sim-go{width:100%;text-align:center;padding:12px 14px}.mods.sims .mod{flex-wrap:wrap;gap:10px}.mods.sims .mod .mod-b{flex:1 1 100%}.mods.sims .mod .sim-go{align-self:flex-start;padding:10px 16px}}

@@ -1097,6 +1097,23 @@ html[data-tema="b"] .franja::before{background:url("data:image/svg+xml,%3Csvg xm
 }
 @media print{[data-tema] .franja::before{display:none}[data-tema] main.entra{animation:none}}
 
+/* ===== Simulaciones ===== */
+.sim-banda{display:flex;align-items:center;gap:16px;margin:18px 0;padding:16px 18px;background:var(--papel);border:1px solid var(--borde);border-left:4px solid var(--violeta);border-radius:14px;text-decoration:none;color:var(--tinta);box-shadow:var(--sombra);min-height:44px}
+.sim-banda:hover{border-color:var(--anillo);background:var(--tinte)}
+.sim-banda:focus-visible{outline:3px solid var(--anillo);outline-offset:2px}
+.sim-ic{flex:none;width:40px;height:40px;border-radius:10px;background:var(--violeta-f);color:var(--violeta-d);display:grid;place-items:center}
+.sim-ic svg{width:24px;height:24px}
+.sim-tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.sim-tx b{font-family:var(--titulo);font-size:1.02rem;color:var(--osc)}
+.sim-tx span{font-size:.88rem;color:var(--suave)}
+.sim-go{flex:none;background:var(--violeta-f);color:var(--violeta-d);border:1px solid var(--violeta);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.85rem;white-space:nowrap}
+.mods.sims .mod{align-items:flex-start;text-align:left}
+.mods.sims .mod .sim-go{align-self:center}
+.mods.sims .mod.hecho{opacity:1}
+.escenario{background:var(--tinte);border-left:4px solid var(--violeta);border-radius:8px;padding:12px 14px;margin:0 0 14px}
+.reloj{margin:0;font-size:.9rem;color:var(--suave)}
+@media (max-width:640px){.sim-banda{flex-wrap:wrap}.sim-ic{display:none}.sim-banda .sim-go{width:100%;text-align:center;padding:12px 14px}.mods.sims .mod{flex-wrap:wrap;gap:10px}.mods.sims .mod .mod-b{flex:1 1 100%}.mods.sims .mod .sim-go{align-self:flex-start;padding:10px 16px}}
+
 </style>
 </head>
 <body>
@@ -1115,68 +1132,79 @@ const FUENTES = {
   satApocrifos: { t: 'SAT · Correos apócrifos: recomendaciones y ejemplos', u: 'https://www.gob.mx/sat/acciones-y-programas/lista-de-correos-apocrifos' },
   satPortal: { t: 'SAT · Portal oficial (e.firma, Contraseña y CSD)', u: 'https://www.sat.gob.mx' },
   lfpdppp: { t: 'Ley Federal de Protección de Datos Personales en Posesión de los Particulares (nueva ley, DOF 20-03-2025; artículos 16, 18, 19 y 20), Cámara de Diputados', u: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf' },
+  cffReforma: { t: 'DOF 7-nov-2025 · Decreto que reforma, adiciona y deroga diversas disposiciones del Código Fiscal de la Federación (arts. 17-H Bis, 29-A, 49 Bis y 113 Bis)', u: 'https://dof.gob.mx/nota_detalle_popup.php?codigo=5772358' },
+  satBuzon: { t: 'SAT · Buzón Tributario: obligatoriedad y multas (arts. 17-K, 86-C y 86-D del CFF)', u: 'https://www.sat.gob.mx/minisitio/BuzonTributario/index.html' },
+  imssAuditoria: { t: 'IMSS · Boletín 116/2026: alerta a patrones por correos falsos de auditoría', u: 'https://www.imss.gob.mx/node/112410' },
+  imssEfirma: { t: 'IMSS · Boletín 380/2026: la e.firma será el único certificado digital válido para patrones', u: 'https://www.imss.gob.mx/sites/all/statics/i2f_news/IMSS.%20Bolet%C3%ADn.%20380.pdf' },
   nist: { t: 'NIST · Publicación de la versión 2.0 del Cybersecurity Framework, 26 de febrero de 2024', u: 'https://www.nist.gov/news-events/news/2024/02/nist-releases-version-20-landmark-cybersecurity-framework' }
 };
 
 const MODULOS = [
   {
-    n: 1, titulo: '¿Cómo identificar un intento de fraude?', tema: 'Phishing y fraudes digitales', lugar: 'Antes de la sesión (individual)', min: 18,
+    n: 1, titulo: '¿Cómo identificar un intento de fraude?', tema: 'Phishing y fraudes digitales', lugar: 'Antes de la sesión (individual)', min: 20,
     solo: 'Se hace por tu cuenta antes de la sesión en vivo. En la sesión se comentan los mensajes más difíciles.',
-    guia: ['¿Qué mensaje les costó más trabajo y por qué?', '¿Qué mensaje parecido ha llegado al despacho este año, por correo o WhatsApp, y qué se hizo?', 'Si mañana un cliente avisa por correo que cambió de cuenta bancaria, ¿quién le llama y a qué número?', '¿A quién se le reporta un correo sospechoso y por qué medio?', 'Acuerdo de salida: ningún pago ni cambio de cuenta sin llamada de confirmación a un número ya registrado.'],
+    guia: ['¿Qué mensaje les costó más trabajo y por qué?', '¿Qué mensaje parecido ha llegado al despacho este año, por correo o WhatsApp, y qué se hizo?', 'Si mañana un cliente avisa por correo que cambió de cuenta bancaria, ¿quién le llama, a qué número y quién autoriza el cambio?', '¿Cómo comprobamos hoy que un aviso del SAT o del IMSS es real?', '¿A quién se le reporta un correo sospechoso y por qué medio?', 'Acuerdo de salida: ningún pago ni cambio de cuenta sin llamada de confirmación a un número ya registrado y sin una segunda persona que lo autorice.'],
     ejercicio: 'Simulador de mensajes fraudulentos',
     leccion: [
-      ['Por qué le importa a tu despacho', 'Tu despacho recibe todos los días correos de clientes, proveedores y autoridades. Un solo mensaje falso que alguien abra con prisa puede dar acceso a la información fiscal de varias empresas a la vez. El phishing (mensajes que se hacen pasar por alguien de confianza para robar datos o dinero) no se detiene con tecnología solamente: se detiene cuando cada persona sabe qué revisar antes de dar clic.'],
-      ['Las formas más comunes', '<ul><li><b>Correos falsos del SAT:</b> avisos de "irregularidad", "devolución de saldo a favor" o "vencimiento de e.firma" que piden entrar a un enlace o descargar un archivo.</li><li><b>Facturas maliciosas:</b> un adjunto que parece PDF o XML y en realidad es un programa (termina en .exe, .zip, .js o similar).</li><li><b>Enlaces fraudulentos:</b> el texto dice una cosa y la dirección real es otra. Pasa el cursor sobre el enlace sin dar clic para ver a dónde lleva.</li><li><b>Solicitudes falsas de pago o cambio de cuenta bancaria:</b> alguien se hace pasar por un cliente, un proveedor o el dueño del despacho y pide transferir "hoy mismo".</li><li><b>Voz o video generados con IA:</b> una llamada o un audio que suena como una persona conocida y pide algo fuera de lo normal.</li><li><b>Mensajes por WhatsApp o SMS:</b> "cambié de número", "te mandé un código por error". Con ese código de 6 dígitos, otra persona puede registrar tu cuenta en su teléfono y escribirles a tus clientes en tu nombre.</li><li><b>Códigos QR</b> en correos o carteles que llevan a un sitio falso. Un QR es un enlace que no puedes leer antes de abrirlo: trátalo igual que un enlace.</li></ul>'],
-      ['Qué revisar en 30 segundos', '<ol><li><b>Remitente:</b> ¿la dirección completa coincide con la de siempre? Una letra cambiada basta para engañar.</li><li><b>Prisa o amenaza:</b> "último aviso", "en 24 horas", "no me llames". La urgencia busca que no verifiques.</li><li><b>Enlace o adjunto:</b> ¿lo esperabas? ¿La dirección real coincide con el sitio oficial?</li><li><b>Lo que pide:</b> nadie legítimo pide contraseñas, archivos .key ni datos bancarios por correo.</li></ol>'],
-      ['Cuando el remitente sí es el de siempre', 'A veces el mensaje llega desde la <b>dirección real</b> de un cliente o proveedor, porque alguien entró a su cuenta de correo. En ese caso el remitente no te avisa de nada. Por eso la revisión más importante es la última: <b>qué te están pidiendo</b>. Si es dinero, un cambio de cuenta, una contraseña o un código, se verifica por otro canal aunque el remitente sea conocido.'],
-      ['Sobre el SAT en particular', 'El SAT indica en su página sobre correos apócrifos que sus únicos sitios oficiales son <b>sat.gob.mx</b> y <b>gob.mx/sat</b>, que <b>no envía enlaces por correo</b>, que <b>no pide claves ni contraseñas</b> y que no solicita descargar ni ejecutar archivos. En esa misma página publica ejemplos de correos falsos detectados y cómo reportarlos. Ante la duda, no uses el enlace del correo: entra por tu cuenta al portal o al Buzón Tributario.'],
-      ['La regla de oro del despacho', 'Toda solicitud de <b>pago, transferencia o cambio de cuenta bancaria</b> se confirma por un segundo canal: una llamada a un número que ya tenías registrado, nunca al que viene en el mensaje. Y si algo se ve raro, se reporta al responsable del despacho. Reportar una falsa alarma nunca es un error.'],
-      ['Si ya diste clic', 'Pasa en todos los despachos. Lo que cambia el resultado es la rapidez: <ol><li><b>Avisa de inmediato</b> al responsable. Nadie se mete en problemas por avisar.</li><li>Si abriste un archivo, <b>desconecta el equipo de la red</b> y no lo sigas usando.</li><li>Si escribiste una contraseña, <b>cámbiala desde otro equipo</b> y revisa que la verificación en dos pasos esté activa.</li><li>Si se hizo una transferencia, <b>llama al banco en ese momento</b>: las primeras horas son las que cuentan.</li></ol>']
+      ['Por qué le importa a tu despacho', 'Tu despacho recibe todos los días correos de clientes, proveedores y autoridades, y guarda en un mismo lugar las claves, las nóminas y los datos bancarios de muchas empresas. Eso lo vuelve un blanco atractivo: un solo mensaje falso que alguien abra con prisa puede dar acceso a la información fiscal de varios clientes a la vez. El phishing (mensajes que se hacen pasar por alguien de confianza para robar datos o dinero) no se detiene con tecnología solamente: se detiene cuando cada persona sabe qué revisar antes de dar clic.'],
+      ['Las formas más comunes', '<ul><li><b>Falsas notificaciones de una autoridad:</b> "irregularidad fiscal", "devolución de saldo a favor", "vence tu e.firma", "inicio de auditoría" del IMSS o "multa por no habilitar tu Buzón". Piden entrar a un enlace, escanear un QR o descargar un archivo.</li><li><b>Facturas maliciosas:</b> un adjunto que parece PDF o XML y en realidad es un programa (termina en .exe, .zip, .js o similar).</li><li><b>Enlaces fraudulentos:</b> el texto dice una cosa y la dirección real es otra. Pasa el cursor sobre el enlace sin dar clic para ver a dónde lleva.</li><li><b>Solicitudes falsas de pago o cambio de cuenta bancaria:</b> alguien se hace pasar por un cliente, un proveedor o el titular del despacho y pide transferir "hoy mismo". Es el fraude que más dinero mueve.</li><li><b>Cuentas de correo ajenas:</b> el mensaje llega desde la dirección real de un cliente porque alguien entró a su cuenta y contesta un hilo que ya existía.</li><li><b>Falso soporte técnico:</b> una llamada o mensaje "del sistema contable, del banco o del SAT" que pide instalar un programa o dar acceso remoto a tu equipo.</li><li><b>Voz o video generados con IA:</b> una llamada o un audio que suena como una persona conocida y pide algo fuera de lo normal.</li><li><b>Mensajes por WhatsApp o SMS:</b> "cambié de número", "te mandé un código por error". Con ese código de 6 dígitos, otra persona puede registrar tu cuenta en su teléfono y escribirles a tus clientes en tu nombre.</li><li><b>Códigos QR</b> en correos o carteles que llevan a un sitio falso. Un QR es un enlace que no puedes leer antes de abrirlo: trátalo igual que un enlace.</li><li><b>Comprobantes que se ven perfectos:</b> un PDF de factura o una captura de transferencia se fabrica fácil. Se valida en la fuente, no a simple vista.</li></ul>'],
+      ['Qué revisar en 30 segundos', '<ol><li><b>Qué te piden:</b> dinero, un cambio de cuenta, una contraseña, un código, una e.firma o instalar algo. Si es cualquiera de esos, se verifica por otro canal, sin importar quién lo envíe.</li><li><b>Prisa, amenaza o secreto:</b> "último aviso", "en 24 horas", "no me llames", "es confidencial". La urgencia busca que no verifiques.</li><li><b>Enlace, QR o adjunto:</b> ¿lo esperabas? ¿La dirección real coincide con el sitio oficial?</li><li><b>Remitente:</b> ¿la dirección completa coincide con la de siempre? Una letra cambiada basta para engañar. Pero ojo: un remitente correcto no garantiza nada (sigue la siguiente sección).</li></ol>'],
+      ['Un remitente correcto no garantiza nada', 'A veces el mensaje llega desde la <b>dirección real</b> de un cliente o proveedor, porque alguien entró a su cuenta de correo. Y los mensajes que se hacen pasar por una autoridad también pueden verse oficiales: en marzo de 2026 el IMSS alertó a los patrones sobre correos falsos con supuestas notificaciones de inicio de auditoría, que incluso pueden enviarse desde direcciones del dominio @imss.gob.mx, y recomendó no dar clic en ningún enlace de ese tipo. Por eso la revisión que más importa es la primera: <b>qué te están pidiendo</b>.'],
+      ['Cómo te avisan de verdad el SAT y el IMSS', '<ul><li><b>SAT:</b> indica en su página sobre correos apócrifos que sus únicos sitios oficiales son <b>sat.gob.mx</b> y <b>gob.mx/sat</b>, que <b>no envía enlaces por correo</b>, que <b>no pide claves ni contraseñas</b> y que no solicita descargar ni ejecutar archivos. Sus avisos están en el <b>Buzón Tributario</b>: entras tú, escribiendo la dirección del portal.</li><li><b>IMSS:</b> el inicio de una auditoría se notifica de manera personal, por personal notificador de las Subdelegaciones. El documento va firmado electrónicamente y trae un código QR con el que se comprueba que es auténtico. Para lo demás, el Buzón IMSS.</li><li><b>Tu banco:</b> se entra por su aplicación o escribiendo su dirección, nunca desde un enlace de un mensaje.</li></ul><p>Si el aviso llegó por otro camino, no es una notificación: es una pista para ir a verificar por el camino oficial.</p><p><b>Cuidado con los avisos que usan una obligación real como gancho.</b> Habilitar el Buzón Tributario sí es obligatorio, y a partir del 1 de enero de 2027 no hacerlo puede costar una multa de $3,850 a $11,540. Justamente por eso circulan mensajes que piden "habilitarlo" desde un enlace. La solución es entrar tú al portal, nunca al enlace.</p>'],
+      ['La regla de oro del despacho', 'Toda solicitud de <b>pago, transferencia o cambio de cuenta bancaria</b> se confirma por un segundo canal: una llamada a un número que ya tenías registrado, nunca al que viene en el mensaje. En los cambios de cuenta, además:<ol><li>Lo autoriza una <b>segunda persona</b> del despacho.</li><li>Queda anotado quién confirmó, con quién habló y cuándo.</li><li>Al hacer el primer pago a la cuenta nueva, se pide a quien debía recibirlo que confirme que sí le llegó.</li></ol>Y si algo se ve raro, se reporta al responsable del despacho. Reportar una falsa alarma nunca es un error.'],
+      ['Voces y videos que parecen reales', 'Con IA se puede imitar la voz y hasta el rostro de una persona conocida. Un audio o una llamada del titular que pide dinero con urgencia no se acepta por sonar real: se confirma por otro canal o con una <b>palabra clave</b> que solo conoce el equipo. Se acuerda en persona, no se escribe en chats ni en correos y se cambia cuando alguien sale del despacho.'],
+      ['Si ya diste clic o diste un dato', 'Pasa en todos los despachos. Lo que cambia el resultado es la rapidez: <ol><li><b>Avisa de inmediato</b> al responsable. Nadie se mete en problemas por avisar.</li><li>Si abriste un archivo o instalaste algo, <b>desconecta el equipo de la red</b> y no lo sigas usando.</li><li>Si escribiste una contraseña, <b>cámbiala desde otro equipo</b> y revisa que la verificación en dos pasos esté activa.</li><li>Si diste un código de WhatsApp, <b>vuelve a registrar tu número</b> en tu teléfono, activa la verificación en dos pasos y avisa a tus contactos por otro medio.</li><li>Si se hizo una transferencia, <b>llama al banco en ese momento</b>: las primeras horas son las que cuentan.</li><li>Si compartiste la e.firma o un archivo .key de un cliente, <b>avísale</b>: puede pedir que quede sin efectos (Módulo 9).</li></ol>'],
+      ['Practica con casos completos', 'Además del simulador de este módulo, la pestaña <b>Simulaciones</b> tiene escenarios de ataque completos (cambio de cuenta, voz falsa, WhatsApp robado, falso soporte técnico y más) para practicar qué hacer, paso a paso.']
     ],
-    clave: ['Antes de dar clic: remitente, prisa, enlace o adjunto, y qué te piden.', 'Pagos y cambios de cuenta: siempre con llamada a un número que ya tenías.', 'Contraseñas y códigos de verificación no se comparten con nadie, por ningún medio.', 'Si dudas, reporta. Si ya diste clic, avisa en ese momento.'],
-    fuentes: ['satApocrifos']
+    clave: ['Primero fíjate en qué te piden (dinero, cuenta, clave, código, instalar algo); después en el enlace o adjunto. Un remitente correcto no garantiza nada.', 'El SAT y el IMSS no avisan con enlaces por correo: se verifica entrando tú al portal o al Buzón.', 'Pagos y cambios de cuenta: llamada a un número que ya tenías, una segunda persona que autoriza y confirmación del primer pago.', 'Contraseñas, códigos de verificación y e.firma no se comparten con nadie, por ningún medio.', 'Si dudas, reporta. Si ya diste clic, avisa en ese momento.'],
+    fuentes: ['satApocrifos', 'imssAuditoria', 'satBuzon']
   },
   {
-    n: 2, titulo: '¿Quién tiene acceso a la información de mis clientes?', tema: 'Accesos al SAT, contraseñas y verificación en dos pasos', lugar: 'Autoaprendizaje', min: 9,
+    n: 2, titulo: '¿Quién tiene acceso a la información de mis clientes?', tema: 'Accesos al SAT, contraseñas y verificación en dos pasos', lugar: 'Autoaprendizaje', min: 11,
     ejercicio: 'Caso práctico y mapa de accesos',
     leccion: [
       ['Por qué le importa a tu despacho', 'Tus clientes te confían las llaves de su vida fiscal. Si esas llaves se guardan en una carpeta que todos pueden abrir, cualquier descuido (o cualquier persona que ya no trabaja contigo) puede usarlas. Saber quién accede a qué es el primer paso para proteger a tus clientes y a tu reputación.'],
-      ['Las llaves que resguardas', '<ul><li><b>e.firma:</b> equivale a la firma autógrafa del contribuyente. Se compone de un certificado (.cer), una clave privada (.key) y la contraseña de esa clave privada.</li><li><b>CSD (Certificado de Sello Digital):</b> sirve para emitir facturas (CFDI). También tiene archivo .key y contraseña.</li><li><b>Contraseña del SAT (antes CIEC):</b> junto con el RFC, da acceso al portal del SAT.</li></ul>El Código Fiscal de la Federación establece que la firma electrónica avanzada sustituye a la firma autógrafa y produce los mismos efectos (artículo 17-D), y que el titular debe actuar con diligencia para impedir su uso no autorizado y responde de las consecuencias si no lo hace (artículo 17-J). Por eso, si un cliente te la confía, conviene dejar por escrito para qué la usarás y quién la tendrá.'],
-      ['Cuatro reglas prácticas', '<ol><li><b>Los archivos .key y sus contraseñas nunca se guardan juntos.</b> Tampoco se envían por WhatsApp ni por correo.</li><li><b>Cada persona usa su propio usuario.</b> Las cuentas compartidas impiden saber quién hizo qué.</li><li><b>Cada quien ve solo a los clientes que atiende.</b> Menos accesos, menos exposición.</li><li><b>Cuando alguien sale del despacho, sus accesos se retiran ese mismo día</b> y se cambian las contraseñas que conocía.</li></ol>'],
-      ['Gestor de contraseñas y verificación en dos pasos', 'Un <b>gestor de contraseñas</b> es un programa que guarda todas tus claves en una "caja fuerte" cifrada; solo recuerdas una contraseña maestra. La <b>verificación en dos pasos (MFA)</b> pide, además de la contraseña, un código temporal en tu celular. Se activa en la <b>configuración de seguridad de cada cuenta</b>: correo, nube, banca y software contable, cuando el servicio la ofrece. Con ella, una contraseña robada ya no basta para entrar. Cuando el servicio lo permita, usa una <b>aplicación de códigos</b> en lugar de mensajes SMS, y guarda los <b>códigos de recuperación</b> en un lugar seguro: son la llave de repuesto si pierdes el celular. Empieza por el correo, porque desde el correo se recuperan las demás contraseñas.'],
+      ['Las llaves que resguardas', '<ul><li><b>e.firma:</b> equivale a la firma autógrafa del contribuyente. Se compone de un certificado (.cer), una clave privada (.key) y la contraseña de esa clave privada.</li><li><b>CSD (Certificado de Sello Digital):</b> sirve para emitir facturas (CFDI). También tiene archivo .key y contraseña.</li><li><b>Contraseña del SAT (antes CIEC):</b> junto con el RFC, da acceso al portal del SAT.</li><li><b>Accesos de seguridad social:</b> el IMSS usa la e.firma en sus trámites de patrones y anunció que será el único certificado digital válido para ellos. Quien tiene la e.firma de una empresa puede actuar también ante el IMSS.</li></ul>El Código Fiscal de la Federación establece que la firma electrónica avanzada sustituye a la firma autógrafa y produce los mismos efectos (artículo 17-D), y que el titular debe actuar con diligencia para impedir su uso no autorizado y responde de las consecuencias si no lo hace (artículo 17-J). Por eso, si un cliente te la confía, conviene dejar por escrito para qué la usarás y quién la tendrá.'],
+      ['La mejor protección: guardar menos llaves', 'Cada e.firma que guardas es una responsabilidad más. Antes de pedirla, pregúntate qué trámite se va a hacer y qué llave necesita:<ul><li>Para consultas y muchos avisos puede bastar la <b>Contraseña</b>, que el cliente cambia cuando quiera.</li><li>Para los trámites que sí exigen e.firma, valora si el propio cliente puede firmar él mismo (en persona o a distancia) en lugar de entregártela.</li><li>Si la guardas, que sea con <b>autorización escrita</b> del cliente: para qué trámites, quién la usa y cómo se le devuelve.</li><li>Cuando termina la relación, se borra y se le deja constancia.</li></ul>Lo que no se guarda no se filtra. La meta no es solo resguardar bien las e.firmas, sino <b>tener las menos posibles</b>. Qué trámites aceptan cada llave lo confirma tu contador.'],
+      ['Cinco reglas prácticas', '<ol><li><b>Los archivos .key y sus contraseñas nunca se guardan juntos.</b> Tampoco se envían por WhatsApp ni por correo.</li><li><b>Cada persona usa su propio usuario.</b> Las cuentas compartidas impiden saber quién hizo qué.</li><li><b>Cada quien ve solo a los clientes que atiende.</b> Menos accesos, menos exposición.</li><li><b>Cuando alguien sale del despacho, sus accesos se retiran ese mismo día</b> y se cambian las contraseñas que conocía.</li><li><b>Si un cliente te manda su .key y su contraseña por chat o correo,</b> pásalos a la carpeta protegida, borra el mensaje y explícale por qué no debe enviarlos así. Si la contraseña viajó junto al archivo, valora con él si conviene renovar la e.firma.</li></ol>'],
+      ['Gestor de contraseñas y verificación en dos pasos', 'Un <b>gestor de contraseñas</b> es un programa que guarda todas tus claves en una "caja fuerte" cifrada; solo recuerdas una contraseña maestra. La <b>verificación en dos pasos (MFA)</b> pide, además de la contraseña, un código temporal en tu celular. Se activa en la <b>configuración de seguridad de cada cuenta</b>: correo, nube, banca y software contable, cuando el servicio la ofrece. Con ella, una contraseña robada ya no basta para entrar. Cuando el servicio lo permita, usa una <b>aplicación de códigos</b> en lugar de mensajes SMS, y guarda los <b>códigos de recuperación</b> en un lugar seguro: son la llave de repuesto si pierdes el celular. Empieza por el correo, porque desde el correo se recuperan las demás contraseñas.<p>Dos detalles que se olvidan: activa también la verificación en dos pasos de <b>WhatsApp</b> (en Ajustes, Cuenta), para que nadie pueda quitarte el número con un código de 6 dígitos; y que el <b>correo y el teléfono de recuperación</b> de las cuentas del despacho sean del despacho, no de una persona que algún día se irá.</p>'],
       ['Tu tarea', 'Primero resuelve un caso: el último día de un colaborador. Después completa el mapa de accesos de tu despacho. No escribas contraseñas ni datos de clientes: solo quién accede a qué y dónde se guardan las llaves.']
     ],
-    clave: ['El archivo .key y su contraseña nunca se guardan ni se envían juntos; la contraseña va en un gestor de contraseñas.', 'Un usuario por persona, y acceso solo a los clientes que atiende.', 'La verificación en dos pasos se activa en la configuración de seguridad de cada cuenta; empieza por el correo y la banca.', 'El día que alguien sale del despacho, se retiran sus accesos.'],
-    fuentes: ['cff', 'satPortal']
+    clave: ['Guarda las menos llaves posibles: pide solo la que el trámite exige, con autorización escrita del cliente.', 'El archivo .key y su contraseña nunca se guardan ni se envían juntos; la contraseña va en un gestor de contraseñas.', 'Un usuario por persona, y acceso solo a los clientes que atiende.', 'La verificación en dos pasos se activa en la configuración de seguridad de cada cuenta (también en WhatsApp); empieza por el correo y la banca.', 'El día que alguien sale del despacho, se retiran sus accesos.'],
+    fuentes: ['cff', 'satPortal', 'imssEfirma']
   },
   {
-    n: 3, titulo: '¿Qué pasa si mañana desaparecen todos mis archivos?', tema: 'Respaldos y recuperación de información', lugar: 'Autoaprendizaje', min: 8,
+    n: 3, titulo: '¿Qué pasa si mañana desaparecen todos mis archivos?', tema: 'Respaldos y recuperación de información', lugar: 'Autoaprendizaje', min: 10,
     ejercicio: '¿Respaldo o no?, información crítica y prueba de restauración',
     leccion: [
       ['Por qué le importa a tu despacho', 'Un disco que falla, un equipo robado, un archivo borrado por error o un ataque pueden dejarte sin las contabilidades de tus clientes en plena fecha de vencimiento. La pregunta útil no es "¿tengo respaldo?", sino "¿cuánto tardaría en volver a trabajar?".'],
-      ['Qué información es crítica', 'Contabilidades y pólizas, XML de CFDI, nóminas, expedientes de clientes, declaraciones presentadas y sus acuses, y la configuración del software contable. Si perderla detiene tu operación o te impide cumplir con un cliente, es crítica.'],
+      ['Qué información es crítica', 'Contabilidades y pólizas, XML de CFDI, nóminas, expedientes de clientes, declaraciones presentadas y sus acuses, la configuración del software contable y, si el despacho las guarda, las e.firmas y sellos de clientes dentro de su carpeta cifrada. Si perderla detiene tu operación o te impide cumplir con un cliente, es crítica.'],
+      ['Por cuánto tiempo', 'La contabilidad y su documentación se conservan, por regla general, <b>cinco años</b> desde que se presentó la declaración (artículo 30 del CFF), y los XML forman parte de ella. Tu respaldo debe poder devolverte esos cinco años, no solo los últimos meses.'],
       ['Sincronizar no es respaldar', 'Una carpeta sincronizada en la nube copia tus archivos, pero <b>también copia los cambios y los borrados</b>. Si un archivo se daña o se cifra en tu computadora, la copia dañada puede reemplazar a la buena. Un <b>respaldo</b> guarda versiones anteriores en un lugar separado, de modo que puedas regresar a como estaba el archivo ayer o la semana pasada.'],
-      ['Cómo se ve un buen respaldo', '<ul><li><b>Automático:</b> no depende de que alguien se acuerde.</li><li><b>Con una copia fuera del equipo y otra fuera de la oficina</b> (o desconectada), para que un mismo incidente no alcance todas las copias.</li><li><b>Con versiones:</b> permite recuperar el archivo de una fecha anterior.</li><li><b>Probado:</b> un respaldo que nunca se ha restaurado es solo una esperanza.</li></ul>Una forma fácil de recordarlo es la regla <b>3-2-1</b>: tres copias de lo importante, en dos medios distintos, y una fuera de la oficina o desconectada.'],
+      ['Cómo se ve un buen respaldo', '<ul><li><b>Automático:</b> no depende de que alguien se acuerde.</li><li><b>Con una copia fuera del equipo y otra fuera de la oficina</b> (o desconectada), para que un mismo incidente no alcance todas las copias.</li><li><b>Con versiones:</b> permite recuperar el archivo de una fecha anterior.</li><li><b>Protegido contra borrado:</b> el ransomware busca y cifra también los respaldos que están conectados a la red. La copia que sobrevive es la que está desconectada, o la que está en un servicio que no deja borrar ni cifrar versiones desde tu red.</li><li><b>Probado:</b> un respaldo que nunca se ha restaurado es solo una esperanza.</li></ul>Una forma fácil de recordarlo es la regla <b>3-2-1</b>: tres copias de lo importante, en dos medios distintos, y una fuera de la oficina o desconectada.'],
+      ['Si tu sistema contable está en la nube', 'Que el proveedor tenga su propio respaldo no reemplaza el tuyo. Pregúntale por escrito: <ol><li>¿Qué respalda y cuántos días conserva?</li><li>¿Cómo se pide una restauración y cuánto tarda?</li><li>¿Qué queda fuera? (papeles de trabajo, XML descargados, hojas de cálculo, archivos de nómina).</li></ol>Lo que quede fuera es lo que tienes que respaldar tú.'],
       ['Las dos preguntas que importan', '<ul><li><b>¿Cuánto trabajo puedo perder?</b> Si el respaldo es semanal y el problema ocurre el viernes, se pierde la semana. La frecuencia del respaldo decide cuánto habría que rehacer.</li><li><b>¿Cuánto tardo en volver a trabajar?</b> Tener la copia no basta: hay que saber quién la restaura, en qué equipo y cuánto tarda. Eso solo se sabe probándolo.</li></ul>'],
       ['Tu tarea', 'Clasifica seis situaciones reales, marca la información crítica de tu despacho y, en la reunión de entrega, haremos juntos una <b>prueba de restauración</b>: recuperar un archivo de prueba desde el respaldo y anotar cuánto tardó.']
     ],
-    clave: ['Sincronizar no es respaldar: la sincronización copia también los cambios y borrados; el respaldo guarda versiones anteriores.', 'Un buen respaldo es automático, con versiones y con una copia fuera de la oficina o desconectada (regla 3-2-1).', 'Un respaldo que nunca se ha restaurado no cuenta: se prueba recuperando un archivo cada cierto tiempo.'],
-    fuentes: ['nist']
+    clave: ['Sincronizar no es respaldar: la sincronización copia también los cambios y borrados; el respaldo guarda versiones anteriores.', 'Un buen respaldo es automático, con versiones y con una copia fuera de la oficina o desconectada (regla 3-2-1), para que el ransomware no la alcance.', 'La contabilidad y los XML se conservan cinco años: el respaldo debe poder devolverlos.', 'Un respaldo que nunca se ha restaurado no cuenta: se prueba recuperando un archivo cada cierto tiempo.'],
+    fuentes: ['nist', 'cff']
   },
   {
     n: 4, titulo: 'Mi despacho sufrió un ataque de ransomware: ¿qué hago?', tema: 'Ransomware y plan de respuesta', lugar: 'Sesión en vivo', min: 20,
     solo: 'En la sesión en vivo se decide en equipo. Si la haces por tu cuenta, responde como lo harías desde tu puesto; el plan del despacho lo captura quien designe el titular.',
-    guia: ['¿Quién de nosotros se daría cuenta primero y a quién le avisaría?', '¿Qué clientes tienen vencimiento esta semana y qué necesitaríamos para cumplirles?', '¿Dónde está el respaldo y quién sabe restaurarlo?', '¿Quién habla con los clientes afectados y qué les dice?', 'Acuerdo de salida: responsable, suplente y soporte técnico quedan escritos en el plan.'],
+    guia: ['¿Quién de nosotros se daría cuenta primero y a quién le avisaría?', '¿Qué clientes tienen vencimiento esta semana y qué necesitaríamos para cumplirles?', '¿Dónde está el respaldo y quién sabe restaurarlo?', '¿Quién habla con los clientes afectados y qué les dice?', '¿Qué haríamos si en vez de ransomware fuera un correo tomado, un WhatsApp robado o una laptop perdida?', 'Acuerdo de salida: responsable, suplente y soporte técnico quedan escritos en el plan.'],
     ejercicio: 'Simulacro con reloj y plan de respuesta de 1 página',
     leccion: [
       ['Por qué le importa a tu despacho', 'El ransomware es un programa malicioso que cifra (vuelve ilegibles) tus archivos y pide un pago para devolverlos. Para un despacho, lo que está en juego es la continuidad: cumplir con los vencimientos de tus clientes aunque un equipo quede fuera de servicio.'],
       ['Señales de infección', 'Archivos que no abren o cambian de extensión, una nota en pantalla que pide un pago, equipos muy lentos de repente, o carpetas compartidas que dejan de estar disponibles.'],
       ['Los primeros minutos', '<ol><li><b>Aísla:</b> desconecta el equipo de la red (cable y Wi-Fi) para que no alcance a otros equipos ni a las carpetas compartidas.</li><li><b>Avisa:</b> al responsable de incidentes del despacho y al soporte técnico. Reportar rápido reduce el daño.</li><li><b>No borres ni reinstales por tu cuenta:</b> puede perderse información útil para recuperar.</li><li><b>Anota:</b> qué pasó, a qué hora, qué equipo y qué se estaba haciendo.</li></ol>Los demás equipos se desconectan de la carpeta compartida y no abren archivos hasta que soporte técnico lo indique.'],
+      ['Los teléfonos, en papel', 'Si los equipos no sirven, un plan digital no se puede abrir. Ten impresos: el responsable y su suplente, el soporte técnico, el banco (para intentar frenar una transferencia), el proveedor del sistema contable y a quién se avisa entre los clientes. Una hoja con nombres y teléfonos ya cambia el resultado.'],
       ['Recuperar y comunicar', 'La operación se recupera desde un respaldo verificado, en un equipo limpio, empezando por los clientes con vencimientos más cercanos. Pagar un rescate no garantiza recuperar la información. Si datos personales de clientes pudieron verse afectados, la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (artículo 19) obliga a informarles de forma inmediata cuando la vulneración afecte de manera significativa sus derechos patrimoniales o morales. Conviene revisarlo con asesoría legal. Un aviso claro y oportuno cuida la confianza.'],
+      ['Otros incidentes que no son ransomware', 'No todo incidente cifra archivos. Los más comunes en un despacho, y qué hacer primero:<ul><li><b>Correo tomado:</b> cambia la contraseña desde otro equipo, cierra todas las sesiones, revisa las reglas de reenvío que no creaste, activa la verificación en dos pasos y avisa a los contactos a quienes escribió el atacante.</li><li><b>WhatsApp robado:</b> vuelve a registrar tu número, activa la verificación en dos pasos y avisa a tus clientes por otro medio.</li><li><b>Laptop o celular perdido:</b> bloquéalo y bórralo a distancia, cambia las contraseñas, haz la lista de lo que contenía y valora el aviso a los afectados.</li><li><b>e.firma o archivo .key filtrado:</b> avisa al cliente: puede pedir que quede sin efectos (Módulo 9).</li><li><b>Transferencia a una cuenta falsa:</b> llama al banco de inmediato para intentar frenarla o recuperarla, y guarda los correos y comprobantes.</li></ul>Todos se practican en la pestaña <b>Simulaciones</b>.'],
       ['Después del incidente', 'Cuando el despacho ya opera, falta cerrar: cambiar las contraseñas que se usaban en el equipo afectado, entender por dónde entró el problema, actualizar el plan y repasar con el equipo qué funcionó. Buscar culpables enseña a ocultar el siguiente error; buscar causas evita que se repita.'],
       ['Lo que te llevas', 'El simulacro lleva un reloj: cada decisión suma horas de interrupción. Al terminar, tu despacho tendrá su <b>plan de respuesta de una página</b>: quién decide, a quién se llama y en qué orden se recupera.']
     ],
-    clave: ['Primeros minutos: aísla, avisa, no borres, anota.', 'Se restaura en un equipo limpio y por orden de vencimientos.', 'El plan impreso y con teléfonos, a la mano: si los equipos no sirven, no podrás abrirlo.'],
+    clave: ['Primeros minutos: aísla, avisa, no borres, anota.', 'Se restaura en un equipo limpio y por orden de vencimientos.', 'El plan impreso y con teléfonos, a la mano: si los equipos no sirven, no podrás abrirlo.', 'No todo incidente es ransomware: correo tomado, WhatsApp robado, equipo perdido o transferencia falsa tienen cada uno su primer paso.'],
     fuentes: ['lfpdppp', 'nist']
   },
   {
@@ -1185,6 +1213,7 @@ const MODULOS = [
     leccion: [
       ['Por qué le importa a tu despacho', 'Decidir cuánto invertir en prevención es más fácil cuando sabes cuánto cuesta un día sin trabajar. Este módulo no usa cifras de terceros: usa <b>tus propios números</b>.'],
       ['Qué compone el costo', '<ul><li><b>Horas improductivas:</b> el personal sigue cobrando aunque no pueda trabajar.</li><li><b>Ingresos que no se generan</b> mientras el despacho está detenido.</li><li><b>Recuperación técnica:</b> soporte, reinstalación, restauración de respaldos.</li><li><b>Retrasos con clientes:</b> entregas fuera de tiempo y posibles recargos o actualizaciones por obligaciones presentadas tarde.</li><li><b>Pérdida de clientes:</b> difícil de medir, pero real. No se incluye en el cálculo; conviene comentarlo.</li></ul>'],
+      ['Costos que se suelen olvidar', 'Las horas extra del equipo para ponerse al corriente, el tiempo del socio dedicado a explicar y a decidir en lugar de atender clientes, reponer o reconfigurar equipos, y, si hubo una transferencia a una cuenta falsa, el dinero que no se logre recuperar. Si se te ocurre alguno que aplique a tu despacho, súmalo a la estimación en el campo de recuperación técnica.'],
       ['Cómo leer el resultado', 'El resultado es una <b>estimación con supuestos capturados por el despacho</b>, no un pronóstico. Sirve para comparar: si un día detenido cuesta X, ¿cuánto vale un respaldo probado o un equipo de reemplazo que reduzca la interrupción de tres días a uno?'],
       ['El valor de cada día', 'La calculadora también compara dos escenarios: los días que hoy tardarías en volver a operar y los días que tardarías con las medidas del plan. La diferencia es lo que vale la prevención para tu despacho, con tus números.']
     ],
@@ -1194,16 +1223,17 @@ const MODULOS = [
   {
     n: 6, titulo: '¿Puedo pegar la información de mis clientes en una IA?', tema: 'Riesgos de usar IA con información de clientes', lugar: 'Sesión en vivo', min: 12,
     solo: 'En la sesión en vivo se resuelve y se comenta en grupo. También puedes hacerlo por tu cuenta: cada caso explica su respuesta.',
-    guia: ['¿Para qué usamos hoy herramientas de IA en el despacho?', '¿Qué dato hemos pegado alguna vez que hoy clasificaríamos distinto?', 'En la práctica, ¿cómo anonimizamos un estado de cuenta antes de usarlo?', '¿Quién revisa lo que produce la IA antes de que llegue al cliente?', 'Acuerdo de salida: si identifica a un cliente, se anonimiza; si es una credencial, nunca; todo resultado se verifica.'],
+    guia: ['¿Para qué usamos hoy herramientas de IA en el despacho?', '¿Qué dato hemos pegado alguna vez que hoy clasificaríamos distinto?', 'En la práctica, ¿cómo anonimizamos un estado de cuenta antes de usarlo?', '¿Qué asistentes de IA vienen ya incluidos en los programas que usamos (correo, hojas de cálculo, mensajería) y qué leen?', '¿Quién revisa lo que produce la IA antes de que llegue al cliente?', 'Acuerdo de salida: si identifica a un cliente, se anonimiza; si es una credencial, nunca; todo resultado se verifica.'],
     ejercicio: 'Clasificador de casos y taller de anonimización',
     leccion: [
       ['Por qué le importa a tu despacho', 'Las herramientas de IA ahorran tiempo al redactar, resumir o explicar. El riesgo aparece cuando, por la prisa, se pega en ellas información que no es tuya: es de tus clientes y la resguardas bajo confidencialidad.'],
       ['Qué puede salir mal', '<ul><li><b>Lo que escribes puede almacenarse o usarse</b> por el proveedor, según sus términos y la configuración de la cuenta.</li><li><b>Exposición de datos:</b> RFC, CURP, XML, estados de cuenta y nóminas identifican a personas y empresas.</li><li><b>Respuestas inventadas o erróneas:</b> una IA puede dar un cálculo fiscal o citar una regla que no existe, con total seguridad.</li><li><b>Obligaciones legales:</b> la Ley Federal de Protección de Datos Personales en Posesión de los Particulares obliga a quien trata datos personales a protegerlos con medidas de seguridad administrativas, técnicas y físicas (artículo 18) y a guardar confidencialidad (artículo 20). Compartirlos con un tercero sin cuidado puede incumplirla.</li></ul>'],
       ['Buenas prácticas', '<ol><li><b>Anonimiza:</b> sustituye nombres, RFC, CURP, cuentas y folios por claves genéricas ("Cliente A") antes de pegar.</li><li><b>Usa cuentas con controles de privacidad</b> aprobadas por el despacho, no cuentas personales.</li><li><b>Revisa la configuración de datos:</b> si la herramienta guarda el historial o usa tus textos para mejorar el servicio, y cómo desactivarlo.</li><li><b>Verifica siempre</b> cálculos, fundamentos y fechas contra la fuente oficial.</li><li><b>Nunca escribas</b> contraseñas, la Contraseña del SAT (CIEC) ni datos de la e.firma.</li></ol>'],
       ['Cómo anonimizar en la práctica', '<ul><li><b>Se sustituyen por claves:</b> nombres y razones sociales ("Cliente A", "Empleada 1").</li><li><b>Se eliminan:</b> RFC, CURP, número de seguridad social, números de cuenta y CLABE, folios fiscales, domicilios, teléfonos y correos.</li><li><b>Pueden quedarse:</b> montos, conceptos, meses y la estructura del documento. Sin ellos la herramienta no puede ayudarte.</li><li><b>La tabla de equivalencias</b> (quién es "Cliente A") se queda en el despacho, nunca en la herramienta.</li></ul>'],
+      ['Cuando la IA ya viene dentro de tus programas', 'Muchos programas (correo, hojas de cálculo, mensajería, almacenamiento en la nube) ya incluyen un asistente de IA, y algunos pueden leer tus correos, carpetas o calendarios para ayudarte. Antes de activarlos, revisa qué información leen, quién la procesa y quién administra la cuenta. Que algo venga incluido en el programa no significa que esté aprobado para información de clientes.'],
       ['Cómo evaluar una herramienta', 'Sin recomendar marcas, cuatro preguntas ayudan: ¿qué hace el proveedor con lo que escribo?, ¿puedo impedir que lo use o lo conserve?, ¿quién en el despacho administra la cuenta?, ¿puedo borrar lo que subí?']
     ],
-    clave: ['Si identifica a un cliente o a una persona, se anonimiza antes de pegar.', 'Contraseñas y datos de la e.firma: nunca.', 'Todo resultado se verifica contra la fuente oficial antes de usarse.'],
+    clave: ['Si identifica a un cliente o a una persona, se anonimiza antes de pegar.', 'Contraseñas y datos de la e.firma: nunca.', 'Un asistente de IA que ya viene en tus programas también lee información: revisa qué lee antes de activarlo.', 'Todo resultado se verifica contra la fuente oficial antes de usarse.'],
     fuentes: ['lfpdppp']
   },
   {
@@ -1337,7 +1367,7 @@ const QUIZ_B = [
 const FORMAS = { A: QUIZ_A, B: QUIZ_B };
 const QUIZ = QUIZ_A;
 
-/* ---- Simulador: 13 mensajes de capacitación, por correo y WhatsApp (dominios ficticios .example, sin números telefónicos) ---- */
+/* ---- Simulador: 17 mensajes de capacitación, por correo y WhatsApp (dominios ficticios .example, sin números telefónicos) ---- */
 const SENALES = [
   'El remitente (dirección o número) no coincide con el de siempre',
   'Mete prisa o amenaza con consecuencias',
@@ -1345,10 +1375,12 @@ const SENALES = [
   'Trae un adjunto inesperado o con extensión peligrosa',
   'Pide contraseñas, códigos de verificación, e.firma o datos bancarios',
   'Pide un pago o un cambio de cuenta fuera del proceso normal',
-  'Pide no llamar, o que quede en secreto'
+  'Pide no llamar, o que quede en secreto',
+  'Se hace pasar por una autoridad o un banco y te manda a un enlace, QR o archivo',
+  'Te pide instalar un programa o dar acceso remoto a tu equipo'
 ];
 const CORREOS = [
-  { de: 'SAT Notificaciones', dir: 'avisos@sat-gob-mx.example', asunto: 'ÚLTIMO AVISO: irregularidad fiscal detectada', fraude: true, s: [0, 1, 2],
+  { de: 'SAT Notificaciones', dir: 'avisos@sat-gob-mx.example', asunto: 'ÚLTIMO AVISO: irregularidad fiscal detectada', fraude: true, s: [0, 1, 2, 7],
     cuerpo: 'Estimado contribuyente:\n\nSe detectó una irregularidad en su situación fiscal. Tiene 24 horas para aclararla o su RFC será suspendido.\n\nConsulte el detalle aquí:', link: ['Consultar mi situación fiscal', 'http://portal-sat.verificacion-rfc.example/acceso'],
     exp: 'Es fraude. El dominio del remitente imita al SAT pero no es un sitio oficial, y el SAT indica que no envía enlaces por correo. Además amenaza con un plazo de 24 horas y el enlace lleva a un sitio que no es el portal oficial. Lo correcto: no dar clic y revisar el Buzón Tributario entrando por tu cuenta.' },
   { de: 'Laura Méndez', dir: 'laura.mendez@ferreteria-elroble.example', asunto: 'XML de octubre', fraude: false, s: [],
@@ -1375,7 +1407,7 @@ const CORREOS = [
   { de: 'Avisos Banco Ejemplo', dir: 'avisos@bancoejemplo.example', asunto: 'Tu estado de cuenta de octubre está disponible', fraude: false, s: [],
     cuerpo: 'Tu estado de cuenta ya está disponible en la banca en línea.\n\nPor tu seguridad, este mensaje no contiene enlaces. Ingresa como siempre desde la aplicación o escribiendo la dirección del banco en tu navegador.',
     exp: 'Es legítimo. Es informativo, no trae enlaces ni adjuntos y no pide datos. Indica entrar por el canal habitual, que es justo la práctica segura.' },
-  { de: 'e.firma SAT', dir: 'renovacion@sat.tramites-en-linea.example', asunto: 'Su e.firma vence hoy: renueve en línea', fraude: true, s: [0, 1, 2, 4],
+  { de: 'e.firma SAT', dir: 'renovacion@sat.tramites-en-linea.example', asunto: 'Su e.firma vence hoy: renueve en línea', fraude: true, s: [0, 1, 2, 4, 7],
     cuerpo: 'Su e.firma vence hoy. Para evitar la cancelación de sus sellos, renuévela ahora cargando su archivo .key y su contraseña en el siguiente formulario:', link: ['Renovar e.firma', 'http://renovacion-efirma.example/cargar-key'],
     exp: 'Es fraude. El dominio no es un sitio oficial del SAT, que además indica que no pide contraseñas por correo. Presiona con un vencimiento "hoy", el enlace lleva a un sitio ajeno y pide el archivo .key con su contraseña. Con eso, un tercero podría firmar a nombre del contribuyente.' },
   { de: 'Laura Méndez', dir: 'laura.mendez@ferreteria-elroble.example', asunto: 'Urgente: constancia de situación fiscal para el banco', fraude: false, s: [],
@@ -1386,7 +1418,19 @@ const CORREOS = [
     exp: 'Es fraude, y es el más difícil: la dirección es la real de la clienta, porque alguien entró a su cuenta de correo y contestó un hilo que ya existía. La señal no está en el remitente, sino en lo que pide: un cambio de cuenta bancaria evitando la llamada. La regla no tiene excepciones: se confirma por teléfono, a un número que ya tenías.' },
   { de: 'Jorge Salas', dir: 'jsalas@taller-salas.example', asunto: 'Estado de cuenta que me pediste', fraude: false, s: [],
     cuerpo: 'Hola:\n\nTe mando el estado de cuenta de octubre que me pediste ayer por teléfono para la conciliación. Cualquier cosa me marcas al taller.\n\nJorge', adj: 'Estado_de_cuenta_octubre.pdf',
-    exp: 'Es legítimo. Viene de la dirección habitual del cliente, el adjunto es un PDF que el despacho había solicitado y hace referencia a una llamada real. Un adjunto esperado, de un remitente verificado, es normal.' }
+    exp: 'Es legítimo. Viene de la dirección habitual del cliente, el adjunto es un PDF que el despacho había solicitado y hace referencia a una llamada real. Un adjunto esperado, de un remitente verificado, es normal.' },
+  { de: 'IMSS Auditoría Patronal', dir: 'auditoria.patronal@imss.gob.mx', asunto: 'Notificación de inicio de auditoría · folio 2026-0412', fraude: true, s: [1, 2, 7],
+    cuerpo: 'Estimado patrón:\n\nSe le notifica el inicio de una auditoría a su registro patronal. Descargue la carta de inicio y responda en un plazo de 48 horas para evitar sanciones.', link: ['Descargar carta de inicio', 'http://notificacion-patronal.example/carta'],
+    exp: 'Es fraude, aunque la dirección parezca del IMSS. El propio IMSS alertó que circulan correos falsos de auditoría que pueden enviarse incluso desde el dominio @imss.gob.mx, y que la notificación de inicio se entrega en persona, con un documento firmado electrónicamente y un código QR. Aquí además hay prisa de 48 horas y un enlace a un sitio ajeno. Lo correcto: no dar clic, revisar el Buzón IMSS entrando tú y, ante la duda, ir a la Subdelegación.' },
+  { de: 'Jorge Salas', dir: 'jsalas@taller-salas.example', asunto: 'Aviso: voy a cambiar de banco', fraude: false, s: [],
+    cuerpo: 'Hola:\n\nEl mes que entra cambio de banco. No registren ninguna cuenta nueva por este medio: hoy en la tarde les marco al número de siempre para dictarla y confirmarla con ustedes. Los pagos de este mes siguen yendo a la cuenta actual.\n\nJorge',
+    exp: 'Es legítimo, y es cómo debe verse un aviso honesto de cambio de cuenta: no manda datos bancarios por correo, no mete prisa y propone confirmar por teléfono. Cuando llegue la llamada, igual se confirma que sea su número de siempre y que lo autorice una segunda persona del despacho.' },
+  { de: 'SAT Buzón Tributario', dir: 'buzon@sat-gobmx.example', asunto: 'Obligatorio: habilite su Buzón o será multado', fraude: true, s: [0, 1, 2, 7],
+    cuerpo: 'Estimado contribuyente:\n\nA partir del 1 de enero de 2027 no habilitar el Buzón Tributario genera una multa de hasta $11,540. Evítela hoy: habilítelo en el siguiente enlace con su RFC y su Contraseña.', link: ['Habilitar Buzón Tributario', 'http://habilita-buzon-sat.example/rfc'],
+    exp: 'Es fraude, y engaña justo porque la obligación es real: habilitar el Buzón Tributario es obligatorio y, desde el 1 de enero de 2027, no hacerlo puede costar de $3,850 a $11,540. Pero el SAT no manda enlaces por correo ni pide la Contraseña por esa vía, y el dominio no es oficial. El Buzón se habilita entrando tú al portal del SAT.' },
+  { canal: 'WhatsApp', de: 'Soporte sistema contable', dir: 'número que no está en tus contactos', fraude: true, s: [0, 1, 8],
+    cuerpo: 'Buen día. Le escribimos del soporte de su sistema contable. Detectamos un problema con la licencia del despacho y hoy mismo se suspende el servicio. Instale este programa para darnos acceso remoto y lo corregimos en 5 minutos.',
+    exp: 'Es fraude. Quien tenga acceso remoto a tu equipo ve y controla todo lo que esté abierto: correo, portales, banca y archivos de clientes. Un soporte real no te presiona con una suspensión inmediata ni te pide instalar un programa desde un mensaje de un número desconocido. Lo correcto: no instalar nada y llamar al proveedor al teléfono oficial que ya tenías.' }
 ];
 
 /* ---- Práctica: leer la dirección de un enlace (los dominios falsos son ficticios, .example) ---- */
@@ -1701,7 +1745,21 @@ const RETOS = [
   { m: 7, q: 'Un cliente pide usar IA para justificar gastos que no ocurrieron. ¿Qué hace el despacho?', o: ['Acepta si el cliente lo pide por escrito.', 'Acepta si el monto es pequeño.', 'Se niega: es simular operaciones.'], c: 2, e: 'Es un límite ético y legal, lo haga una persona o una herramienta.' },
   { m: 8, q: '¿Cuál es un buen uso de la IA en el despacho?', o: ['Decidir si un gasto de un cliente es deducible.', 'Redactar un recordatorio genérico a clientes.', 'Revisar el XML de un cliente tal como llegó.'], c: 1, e: 'Redactar textos genéricos sin datos es de los usos más seguros.' },
   { m: 8, q: 'Una IA cita un artículo de ley. ¿Qué haces antes de usarlo?', o: ['Lo abro en el texto oficial.', 'Le pregunto a otra IA si es correcto.', 'Lo uso si la explicación suena convincente.'], c: 0, e: 'Una cita que no abriste puede no existir o no decir eso.' },
-  { m: 8, q: 'Te llega un audio con la voz del titular que pide una transferencia urgente. ¿Qué haces?', o: ['Transfiero si la voz es idéntica.', 'Respondo el audio pidiendo que confirme.', 'Lo confirmo por otro canal o con la palabra clave.'], c: 2, e: 'Las voces se pueden imitar. Se confirma por un canal que tú eliges.' }
+  { m: 8, q: 'Te llega un audio con la voz del titular que pide una transferencia urgente. ¿Qué haces?', o: ['Transfiero si la voz es idéntica.', 'Respondo el audio pidiendo que confirme.', 'Lo confirmo por otro canal o con la palabra clave.'], c: 2, e: 'Las voces se pueden imitar. Se confirma por un canal que tú eliges.' },
+  { m: 1, q: 'Llega un correo desde una dirección @imss.gob.mx que anuncia el inicio de una auditoría y trae un enlace para descargar la carta. ¿Qué haces?', o: ['Descargo la carta: la dirección es del IMSS.', 'No uso el enlace: reviso el Buzón IMSS entrando por mi cuenta o voy a la Subdelegación.', 'Respondo el correo pidiendo que me manden la carta impresa.'], c: 1, e: 'El IMSS avisó que circulan correos falsos de auditoría, incluso con su dominio, y que la notificación se entrega en persona con un documento firmado y un código QR.' },
+  { m: 1, q: 'Un mensaje del "SAT" dice que habrá multa por no habilitar el Buzón Tributario y pide tu RFC y Contraseña en un enlace. ¿Qué haces?', o: ['Lo habilito ahí mismo, antes de que me multen.', 'No uso el enlace; entro yo al portal del SAT y reviso si mi Buzón y el de mis clientes están habilitados.', 'Lo ignoro: esa obligación no existe.'], c: 1, e: 'La obligación es real, y por eso sirve de gancho. Se atiende entrando tú al portal oficial, nunca por un enlace.' },
+  { m: 1, q: 'Además de llamar al proveedor, ¿qué más conviene antes de aplicar un cambio de CLABE?', o: ['Nada más: la llamada basta.', 'Que lo autorice una segunda persona y confirmar con el proveedor que recibió el primer pago.', 'Pagar solo la mitad para probar.'], c: 1, e: 'La llamada se complementa con una segunda autorización y con la confirmación del primer pago.' },
+  { m: 1, q: 'Te llaman "del soporte del sistema contable" y piden instalar un programa para darte acceso remoto. ¿Qué haces?', o: ['Lo instalo: saben el nombre del despacho.', 'Cuelgo y llamo al proveedor al teléfono oficial que ya tenía.', 'Les pido un número de ticket y luego lo instalo.'], c: 1, e: 'El nombre del despacho se averigua fácil y un número de ticket se inventa. El acceso remoto ve todo lo que tienes abierto.' },
+  { m: 2, q: 'Un cliente te manda por WhatsApp su archivo .key y su contraseña. ¿Qué haces?', o: ['Los dejo en el chat para tenerlos a la mano.', 'Los paso a la carpeta protegida, borro el mensaje y le explico por qué no debe enviarlos así.', 'Los reenvío al auxiliar que hará el trámite.'], c: 1, e: 'Lo que viaja por chat queda en el celular y en copias. Se protege y se corrige la práctica con el cliente.' },
+  { m: 2, q: 'Para un trámite de solo consulta, ¿qué conviene pedirle al cliente?', o: ['Su e.firma completa, por si se ofrece algo más.', 'Solo lo que el trámite exige, con su autorización por escrito.', 'Todas sus claves, para no volver a pedirlas.'], c: 1, e: 'Mientras menos llaves guardes, menos puedes perder o filtrar.' },
+  { m: 3, q: '¿Por cuánto tiempo conviene que el respaldo conserve la contabilidad y los XML?', o: ['Un año.', 'Por lo menos cinco años, que es lo que pide el CFF.', 'Mientras haya espacio en el disco.'], c: 1, e: 'El artículo 30 del CFF pide conservar la contabilidad, por regla general, cinco años.' },
+  { m: 3, q: '¿Por qué una copia desconectada o inmutable protege mejor contra el ransomware?', o: ['Porque ocupa menos espacio.', 'Porque el ransomware no puede cifrarla ni borrarla desde la red.', 'Porque se restaura más rápido.'], c: 1, e: 'El ransomware busca los respaldos conectados a la red para cifrarlos también.' },
+  { m: 4, q: 'El correo de un colaborador fue tomado. Después de cambiar su contraseña, ¿qué más se hace?', o: ['Nada más.', 'Revisar reglas de reenvío y sesiones abiertas, activar la verificación en dos pasos y avisar a quienes les escribió el atacante.', 'Borrar el correo y crear otro igual.'], c: 1, e: 'Un atacante suele dejar reglas de reenvío y sesiones abiertas para seguir viendo los mensajes.' },
+  { m: 4, q: 'Se pierde una laptop con nóminas de tres clientes. ¿Qué corresponde?', o: ['Esperar una semana por si aparece.', 'Avisar, bloquear y borrar a distancia, cambiar contraseñas y revisar con asesoría el aviso a los afectados.', 'Comprar otra y no decir nada para no preocupar.'], c: 1, e: 'Si la vulneración puede afectar de forma significativa a las personas, la LFPDPPP pide informarlas de inmediato.' },
+  { m: 9, q: 'Un cliente recibe facturas a su nombre que no emitió. ¿Qué haces primero?', o: ['Cancelarlas todas hoy mismo.', 'Descargarlas, revisar su buzón y evaluar si su e.firma o su sello pudieron comprometerse.', 'Esperar a ver si el SAT dice algo.'], c: 1, e: 'Las facturas son evidencia, y la causa puede ser una e.firma o un sello filtrados.' },
+  { m: 9, q: 'Te mandan un CFDI en PDF que se ve perfecto, con logotipo y QR. ¿Cómo sabes que es válido?', o: ['Porque trae logotipo y código QR.', 'Lo valido en la consulta de verificación del SAT con folio fiscal, RFC y total.', 'Porque lo envió un cliente conocido.'], c: 1, e: 'Un PDF se fabrica fácil. La validación se hace en la fuente oficial.' },
+  { m: 9, q: 'Un CFDI está vigente en el SAT. ¿Con eso basta para registrarlo?', o: ['Sí: si el SAT lo reconoce, no hay problema.', 'No: también hace falta evidencia de que la operación fue real, porque el CFDI debe amparar operaciones verdaderas.', 'Sí, si se pagó por transferencia.'], c: 1, e: 'La reforma de 2026 refuerza que el CFDI debe amparar operaciones existentes. Una transferencia no prueba por sí sola que el servicio ocurrió.' },
+  { m: 9, q: '¿Desde cuándo no habilitar el Buzón Tributario puede significar una multa?', o: ['Desde 2020.', 'Desde el 1 de enero de 2027.', 'Nunca: es solo una recomendación.'], c: 1, e: 'Habilitarlo es obligatorio desde 2020; la multa de $3,850 a $11,540 se aplicará desde el 1 de enero de 2027.' }
 ];
 // Biblioteca: cápsulas de 2 a 3 minutos. El equipo puede agregar una nueva cada mes copiando el formato.
 const CAPSULAS = [
@@ -1734,7 +1792,7 @@ const CAPSULAS = [
 /* ===== Contenido fiscal y de operación del servicio (comentarios de la presentación, nov 2026) =====
    Todo el contenido fiscal de este archivo debe revisarlo el contador antes del piloto. */
 
-FUENTES.cff = { t: 'Código Fiscal de la Federación, artículos 17-D, 17-H, 17-H Bis, 17-J, 17-K, 28, 30 y 69-B, Cámara de Diputados', u: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf' };
+FUENTES.cff = { t: 'Código Fiscal de la Federación, artículos 17-D, 17-H, 17-H Bis, 17-J, 17-K, 28, 29-A, 30, 49 Bis, 69-B, 86-C, 86-D y 113 Bis, Cámara de Diputados', u: 'https://www.diputados.gob.mx/LeyesBiblio/pdf/CFF.pdf' };
 FUENTES.imcp = { t: 'IMCP · Código de Ética Profesional 2026', u: 'https://imcp.org.mx/codigo-de-etica-profesional-2026/' };
 FUENTES.regDatos = { t: 'Reglamento de la LFPDPPP, artículo 65: lo mínimo que se informa al titular ante una vulneración', u: 'https://mley.mx/Reg_LFPDPPP/articulo/65/' };
 
@@ -1742,8 +1800,10 @@ FUENTES.regDatos = { t: 'Reglamento de la LFPDPPP, artículo 65: lo mínimo que 
 const NORMAS = {
   'CFF 17-D': { tipo: 'ley', t: 'CFF, art. 17-D', d: 'La e.firma sustituye a la firma autógrafa y produce los mismos efectos. Su uso es responsabilidad de su titular.' },
   'CFF 17-H': { tipo: 'ley', t: 'CFF, art. 17-H, fr. I', d: 'El titular puede pedir que su certificado quede sin efectos, por ejemplo si se perdió o se filtró.' },
-  'CFF 17-H Bis': { tipo: 'ley', t: 'CFF, art. 17-H Bis', d: 'El SAT puede restringir temporalmente el certificado de sello digital. Hay 40 días hábiles para presentar la aclaración; al día siguiente de presentarla se restablece su uso mientras se resuelve.' },
-  'CFF 17-K': { tipo: 'ley', t: 'CFF, art. 17-K', d: 'El buzón tributario es el medio por el que el SAT notifica y envía avisos al contribuyente.' },
+  'CFF 17-H Bis': { tipo: 'ley', t: 'CFF, art. 17-H Bis', d: 'El SAT puede restringir temporalmente el certificado de sello digital, entre otras causas por recibir CFDI de un proveedor con procedimiento 49 Bis concluido sin corregir en 30 días naturales. Hay 40 días hábiles para presentar la aclaración; al día siguiente de presentarla se restablece su uso mientras se resuelve.' },
+  'CFF 17-K': { tipo: 'ley', t: 'CFF, art. 17-K y 86-C/86-D', d: 'El buzón tributario es el medio por el que el SAT notifica al contribuyente. Habilitarlo y mantener actualizados los medios de contacto es obligatorio; la multa de $3,850 a $11,540 se aplicará desde el 1 de enero de 2027.' },
+  'CFF 29-A': { tipo: 'ley', t: 'CFF, art. 29-A', d: 'Los CFDI deben amparar operaciones existentes, verdaderas o actos jurídicos reales; si no, se consideran falsos para efectos fiscales (reforma vigente desde 2026).' },
+  'CFF 49 Bis': { tipo: 'ley', t: 'CFF, arts. 49 Bis y 113 Bis', d: 'La autoridad puede verificar que los CFDI amparen operaciones reales. Quien recibió CFDI de un proveedor emisor de facturas falsas y no corrige su situación en 30 días naturales puede perder el uso de su sello; el art. 113 Bis prevé prisión de dos a nueve años para quien emita, comercialice o dé efectos fiscales a CFDI falsos.' },
   'CFF 28': { tipo: 'ley', t: 'CFF, art. 28', d: 'La contabilidad incluye registros, papeles de trabajo, estados de cuenta y documentación comprobatoria, y se lleva en medios electrónicos.' },
   'CFF 30': { tipo: 'ley', t: 'CFF, art. 30', d: 'La contabilidad y su documentación se conservan, por regla general, cinco años desde que se presentó la declaración.' },
   'CFF 69-B': { tipo: 'ley', t: 'CFF, art. 69-B', d: 'Operaciones inexistentes: si un proveedor aparece en el listado definitivo, quien usó sus facturas tiene 30 días para acreditar la operación o corregir su situación.' },
@@ -1765,7 +1825,7 @@ const TIPO_NORMA = { ley: 'Obligación legal', etica: 'Ética profesional', prac
 /* ---- Diagnóstico: área 7 ---- */
 DOMINIOS.push({ n: 'Obligaciones fiscales digitales', nist: 'Gobernar (GV) y Responder (RS)' });
 DIAG.push(
-  { q: '¿Se revisa al menos cada semana el buzón tributario de los clientes (o los clientes reenvían sus avisos) para detectar a tiempo requerimientos o restricciones?', h: 'Buzón tributario de clientes sin revisión periódica', r: 'Un aviso de restricción o un requerimiento puede pasar días sin atenderse mientras corren los plazos.', g: 'alta', a0: 'Asignar a una persona la revisión semanal del buzón de cada cliente y anotar lo que encuentre.', a1: 'Llevar una agenda compartida de plazos por cliente, con recordatorios.' },
+  { q: '¿Se revisa al menos cada semana el buzón tributario de los clientes (o los clientes reenvían sus avisos), y se sabe de quién es el correo registrado en cada uno?', h: 'Buzón tributario de clientes sin revisión periódica', r: 'Un aviso de restricción o un requerimiento puede pasar días sin atenderse mientras corren los plazos. Además, no habilitar el buzón o dejar mal los medios de contacto será motivo de multa desde enero de 2027.', g: 'alta', a0: 'Asignar a una persona la revisión semanal del buzón de cada cliente, confirmar que estén habilitados con un correo y celular vigentes, y anotar lo que encuentre.', a1: 'Llevar una agenda compartida de plazos por cliente, con recordatorios.' },
   { q: '¿Se revisa a los proveedores de los clientes contra el listado del artículo 69-B (empresas que facturan operaciones simuladas) antes de registrar sus facturas?', h: 'Proveedores de clientes sin revisar contra el listado 69-B', r: 'Si un proveedor aparece en el listado definitivo, el cliente tiene un plazo corto para acreditar la operación o corregir; si no lo hace, el SAT puede restringir su sello.', g: 'alta', a0: 'Revisar cada mes el listado del SAT para los proveedores nuevos y los de mayor monto (anexo 7 del kit).', a1: 'Usar la consulta automática del software contable o del proveedor de facturación, si la ofrece.' },
   { q: '¿La contabilidad y los XML de cada cliente se conservan completos y recuperables por al menos cinco años?', h: 'Contabilidad y XML sin garantía de conservación por cinco años', r: 'Si se pierden, el cliente no puede comprobar deducciones o saldos ante una revisión del SAT.', g: 'alta', a0: 'Confirmar que la contabilidad y los XML de los últimos cinco ejercicios están en el respaldo y que se pueden abrir.', a1: 'Respaldo automático con versiones y conservación de al menos cinco años, con una copia fuera de la oficina.', d: 'RESP' },
   { q: '¿El sistema contable guarda una bitácora de quién capturó o modificó cada póliza, y alguien la revisa?', h: 'Sin bitácora de cambios en el sistema contable', r: 'Ante un error o una modificación indebida no se puede saber quién la hizo ni cuándo.', g: 'media', a0: 'Activar la bitácora o el registro de usuarios del sistema contable y revisarla en cada cierre.', a1: 'Usar un sistema contable con usuarios individuales y registro de cambios.' },
@@ -1779,6 +1839,15 @@ const FUND_D = [['NIST GV', 'LFPDPPP 18'], ['LFPDPPP 18', 'IMCP'], ['LFPDPPP 14-
   ['IMCP', 'NIST GV'], ['NIST ID'], ['LFPDPPP 18', 'IMCP'], ['IMCP'], ['IMCP'],
   ['CFF 17-K', 'CFF 17-H Bis'], ['CFF 69-B', 'CFF 17-H Bis'], ['CFF 28', 'CFF 30'], ['RCFF 34', 'NIST DE'], ['CFF 17-H Bis']];
 DIAG.forEach((x, i) => { x.f = FUND_D[i] || []; });
+/* ---- Diagnóstico: área 8 (fraudes dirigidos y canales de comunicación) ---- */
+DOMINIOS.push({ n: 'Fraudes dirigidos y canales de comunicación', nist: 'Proteger (PR) y Detectar (DE)' });
+DIAG.push(
+  { q: '¿Hay una palabra clave o un procedimiento acordado para confirmar solicitudes de dinero o de datos que llegan por voz, audio o video (por ejemplo, del titular)?', h: 'Solicitudes por voz o video sin forma de verificarlas', r: 'Con IA se puede imitar una voz o un rostro: una llamada o un audio convincente puede pedir una transferencia o un dato.', g: 'alta', a0: 'Acordar en persona una palabra o pregunta clave que solo conozca el equipo, y no compartirla por chat ni correo.', a1: 'Escribir el procedimiento de confirmación por un segundo canal y practicarlo en un simulacro.', f: ['NIST PR'] },
+  { q: '¿El WhatsApp que se usa con clientes tiene activada la verificación en dos pasos, y el personal sabe que nunca debe compartir un código de 6 dígitos?', h: 'WhatsApp de trabajo sin verificación en dos pasos', r: 'Con el código de 6 dígitos, otra persona toma la cuenta y escribe a los clientes haciéndose pasar por el despacho.', g: 'media', a0: 'Activar la verificación en dos pasos de WhatsApp (en Ajustes, Cuenta) y avisar al equipo de que el código no se comparte.', a1: 'Separar una línea y un teléfono del despacho para hablar con los clientes.', f: ['LFPDPPP 18', 'NIST PR'] },
+  { q: '¿El personal sabe que el SAT, el IMSS y los bancos no notifican ni piden datos con enlaces por correo o mensaje, y que se verifica entrando por su cuenta a cada portal?', h: 'Personal que puede caer en avisos falsos de autoridades', r: 'Un aviso falso de auditoría, multa o devolución puede llevar a entregar contraseñas, e.firmas o a instalar un programa malicioso.', g: 'alta', a0: 'Explicar al equipo cómo notifican de verdad el SAT (Buzón Tributario) y el IMSS (Buzón IMSS y entrega personal de las auditorías).', a1: 'Repetir el simulador de mensajes cada trimestre.', f: ['CFF 17-K', 'NIST PR'] },
+  { q: '¿El personal sabe qué hacer si alguien llama o escribe como "soporte técnico" (del sistema contable, del banco o del SAT) y pide instalar un programa o dar acceso remoto?', h: 'Sin regla ante falsos soportes técnicos', r: 'Quien obtiene acceso remoto ve y controla todo lo que está abierto: correo, portales, banca y archivos de clientes.', g: 'alta', a0: 'Regla: nadie instala un programa ni da acceso remoto por una llamada o un mensaje; se cuelga y se llama al proveedor por el teléfono oficial que ya se tenía.', a1: 'Tener impresa una lista de proveedores con sus teléfonos oficiales.', f: ['NIST PR'] },
+  { q: '¿Se valida en la fuente oficial cualquier comprobante antes de registrarlo o pagar (consulta de CFDI del SAT, banca en línea), en lugar de confiar en un PDF o una captura de pantalla?', h: 'Comprobantes aceptados por su apariencia', r: 'Un PDF o una captura se fabrican con facilidad, y un CFDI falso puede dejarle al cliente un problema fiscal serio.', g: 'media', a0: 'Validar en la consulta de verificación del SAT los CFDI de proveedores nuevos o de monto alto, y confirmar las transferencias en la banca en línea.', a1: 'Activar la validación automática de CFDI del software contable.', f: ['CFF 29-A', 'CFF 49 Bis'] }
+);
 Object.assign(RIESGOS_PROCESO.find(x => x.k === 'canal'), { f: ['LFPDPPP 18'] });
 RIESGOS_PROCESO.forEach(x => { if (!x.f) x.f = { cifrado: ['LFPDPPP 18'], acceso: ['LFPDPPP 18'], respaldo: ['CFF 30', 'NIST RC'], usb: ['LFPDPPP 18'], ia: ['LFPDPPP 18', 'IMCP'], papel: ['LFPDPPP 18'], eliminacion: ['NIST PR'] }[x.k] || []; });
 Object.assign(REGLAS_EQ.viejo, { f: ['NIST ID'] }); Object.assign(REGLAS_EQ.sinresp, { f: ['CFF 30', 'NIST RC'] }); Object.assign(REGLAS_EQ.sinprot, { f: ['NIST PR'] }); Object.assign(REGLAS_EQ.compartido, { f: ['LFPDPPP 18'] });
@@ -1798,6 +1867,7 @@ const EF_PREG = [
   { q: '¿Se lleva control de vencimientos y se avisa al cliente antes de que venza su e.firma o su sello?', h: 'Sin control de vencimientos de e.firmas y sellos', r: 'Un certificado vencido detiene declaraciones o facturación justo cuando se necesita.', g: 'baja', a0: 'Anotar el vencimiento de cada e.firma y sello y avisar al cliente con un mes de anticipación.', a1: 'Recordatorios automáticos en el calendario del despacho.', f: ['NIST ID'] },
   { q: 'Cuando alguien deja el despacho, ¿se revisa ese mismo día qué e.firmas y contraseñas conocía, y se actúa?', h: 'e.firmas expuestas cuando sale personal', r: 'Una persona que ya no trabaja en el despacho podría conservar copias de e.firmas y contraseñas de clientes.', g: 'alta', a0: 'Al salir alguien, revisar ese día qué e.firmas conocía. Si pudo copiar archivo y contraseña, avisar al cliente y pedir que la deje sin efectos y tramite una nueva.', a1: 'Bóveda con acceso individual que se retira en un solo paso.', f: ['CFF 17-H', 'LFPDPPP 20'] },
   { q: 'Al terminar la relación con un cliente, ¿se borran del despacho sus archivos de e.firma y sello, y se le deja constancia?', h: 'Archivos de clientes anteriores siguen en el despacho', r: 'Se acumulan e.firmas de clientes que ya no se atienden, expuestas sin necesidad.', g: 'media', a0: 'Al terminar el servicio, borrar los archivos y dejar constancia por escrito al cliente.', a1: 'Revisión anual de la bóveda para retirar lo que ya no se usa.', f: ['LFPDPPP 20'] },
+  { q: 'Para cada trámite, ¿se pide al cliente solo la llave que ese trámite exige (por ejemplo, la Contraseña para consultas), en lugar de su e.firma completa por costumbre?', h: 'Se piden e.firmas completas aunque el trámite no las exija', r: 'Cada e.firma que se guarda es una responsabilidad más y un archivo más que puede filtrarse.', g: 'media', a0: 'Definir con el contador qué trámites se hacen con Contraseña y cuáles exigen e.firma, y pedir solo lo necesario, con autorización escrita.', a1: 'Pedir que el propio cliente firme los trámites que lo permitan.', f: ['CFF 17-D', 'LFPDPPP 18'] },
   { q: '¿El despacho sabe cómo pedir que una e.firma quede sin efectos si se pierde o se filtra?', h: 'Sin procedimiento ante la pérdida o filtración de una e.firma', r: 'Mientras se averigua qué hacer, quien tenga la e.firma puede seguir usándola.', g: 'alta', a0: 'Adoptar el procedimiento del anexo 5 del kit y tenerlo impreso.', a1: 'Practicarlo con el personal en el Módulo 9.', f: ['CFF 17-H'] }
 ];
 
@@ -1817,6 +1887,10 @@ const TI_PREG = [
   { q: '¿El personal trabaja con usuarios sin permisos de administrador en sus computadoras?', h: 'Personal con permisos de administrador', r: 'Un programa malicioso que abre el usuario se instala con permisos completos.', g: 'media', a0: 'Dejar una cuenta de administrador por equipo que no se usa para el trabajo diario.', a1: 'Administración central de los equipos.', d: 'GEST', f: ['NIST PR'] },
   { q: '¿El correo del despacho tiene activados los filtros contra fraude y suplantación de su proveedor?', h: 'Correo sin filtros contra suplantación', r: 'Llegan más correos falsos que se hacen pasar por el SAT, bancos o clientes.', g: 'media', a0: 'Activar los filtros de fraude y suplantación que incluye el proveedor de correo.', a1: 'Configurar el dominio del despacho con los registros que validan al remitente (SPF, DKIM y DMARC).', f: ['NIST PR'] },
   { q: '¿El módem o router tiene una contraseña de administración distinta a la de fábrica y está actualizado?', h: 'Módem o router con la configuración de fábrica', r: 'Las contraseñas de fábrica y los equipos sin actualizar facilitan entrar a la red del despacho.', g: 'media', a0: 'Cambiar la contraseña de administración del módem y revisar que tenga la versión más reciente.', a1: 'Router de uso empresarial con actualizaciones.', f: ['NIST PR'] },
+  { q: '¿Se revisan las reglas de reenvío automático y los inicios de sesión del correo del despacho?', h: 'Correo sin revisión de reglas de reenvío ni de sesiones', r: 'Quien entra a un correo suele dejar una regla que reenvía o esconde mensajes para seguir viéndolos sin ser notado.', g: 'alta', a0: 'Revisar hoy en la configuración del correo si hay reglas de reenvío que nadie creó, y cerrar las sesiones desconocidas.', a1: 'Activar alertas del proveedor de correo ante reglas nuevas o inicios de sesión inusuales.', f: ['NIST DE'] },
+  { q: '¿Los respaldos están protegidos contra borrado o cifrado desde la red (copia desconectada o que no se puede modificar)?', h: 'Respaldos que un ransomware puede cifrar o borrar', r: 'El ransomware busca los respaldos conectados a la red para cifrarlos también, y entonces no queda a dónde regresar.', g: 'alta', a0: 'Mantener al menos una copia desconectada de la red después de cada respaldo.', a1: 'Servicio de respaldo con versiones que no se puedan borrar ni cifrar desde los equipos.', d: 'RESP', f: ['NIST RC'] },
+  { q: '¿Los celulares y laptops con correo o WhatsApp de clientes tienen bloqueo, cifrado y borrado remoto activados?', h: 'Equipos portátiles sin bloqueo, cifrado ni borrado remoto', r: 'Si se pierde o se roba uno, quien lo encuentre puede ver nóminas, correos y archivos de clientes.', g: 'media', a0: 'Activar PIN o huella, el cifrado incluido en el sistema y la función de localizar y borrar a distancia.', a1: 'Administrar los celulares y laptops del despacho desde un solo lugar.', d: 'GEST', f: ['LFPDPPP 18'] },
+  { q: '¿El correo y el teléfono de recuperación de las cuentas del despacho son del despacho, y no de una persona?', h: 'Cuentas del despacho que se recuperan con datos personales de alguien', r: 'Si esa persona se va o pierde el acceso, el despacho no puede recuperar sus cuentas, y quien controle ese correo puede tomarlas.', g: 'media', a0: 'Cambiar los correos y teléfonos de recuperación a los del despacho y guardarlos en el gestor de contraseñas.', a1: 'Administrar las cuentas con una cuenta de administración del despacho y un suplente.', f: ['NIST PR'] },
   { q: '¿Todos los programas instalados tienen licencia y soporte vigente?', h: 'Programas sin licencia o sin soporte', r: 'No reciben actualizaciones de seguridad y pueden traer programas maliciosos.', g: 'media', a0: 'Hacer la lista de programas instalados y retirar los que no tengan licencia o soporte.', a1: 'Licencias por suscripción, con actualizaciones incluidas.', f: ['NIST PR'] }
 ];
 const TI_REGLAS = {
@@ -1827,19 +1901,20 @@ const TI_REGLAS = {
 
 /* ---- Módulo 9 ---- */
 MODULOS.push({
-  n: 9, titulo: 'Sellos, e.firma y facturas apócrifas: el riesgo fiscal de un incidente', tema: 'e.firma, sellos digitales y listado 69-B', lugar: 'Autoaprendizaje · se muestra en la sesión en vivo', min: 14,
+  n: 9, titulo: 'Sellos, e.firma y facturas falsas: el riesgo fiscal de un incidente', tema: 'e.firma, sellos digitales, CFDI falsos y Buzón Tributario', lugar: 'Autoaprendizaje · se muestra en la sesión en vivo', min: 17,
   solo: 'Es complementario. El simulador también se puede recorrer en grupo durante la sesión en vivo, con la pantalla compartida.',
   ejercicio: 'Simulador «Un día sin sello»',
-  guia: ['¿Dónde están hoy las e.firmas de los clientes y quién puede abrirlas?', '¿Qué haría el despacho mañana si un cliente no puede facturar?', '¿Quién revisa los buzones tributarios y cada cuánto?'],
+  guia: ['¿Dónde están hoy las e.firmas de los clientes y quién puede abrirlas?', '¿Qué haría el despacho mañana si un cliente no puede facturar?', '¿Quién revisa los buzones tributarios y cada cuánto, y de quién es el correo registrado en cada uno?', '¿Cómo comprobamos hoy que una factura de un proveedor nuevo es real, más allá de que el PDF se vea bien?'],
   leccion: [
-    ['Por qué le importa a tu despacho', 'El despacho guarda las llaves fiscales de sus clientes: e.firmas, sellos digitales y contraseñas. Si una se filtra, alguien puede presentar trámites o emitir facturas a nombre del cliente. Y si el SAT restringe el sello de un cliente, ese cliente no puede facturar. Un incidente de seguridad se vuelve, muy rápido, un problema fiscal.'],
-    ['e.firma, sello y Contraseña: qué abre cada uno', '<ul><li><b>e.firma:</b> sustituye a la firma autógrafa (art. 17-D del CFF). Con ella se presentan trámites y declaraciones y se pueden tramitar sellos digitales. Su uso es responsabilidad de su titular.</li><li><b>Certificado de sello digital (CSD):</b> sirve para emitir facturas.</li><li><b>Contraseña (antes CIEC):</b> da acceso al portal del SAT.</li></ul><p>Cambiar la contraseña de una e.firma no sirve si alguien ya copió el archivo con su contraseña anterior. Si se pierde o se filtra, el titular puede pedir que quede sin efectos (art. 17-H, fr. I del CFF) y tramitar una nueva.</p>'],
-    ['Cuando el SAT restringe un sello', '<p>El artículo 17-H Bis del CFF permite al SAT restringir temporalmente un sello por causas como no presentar declaraciones, no ser localizado, que los ingresos declarados no coincidan con las facturas, recibir facturas de un proveedor del listado 69-B sin corregir, o tener mal los medios de contacto del buzón tributario.</p><ul><li>Hay <b>40 días hábiles</b> para presentar la aclaración.</li><li>Al día siguiente de presentarla se restablece el uso del sello mientras el SAT resuelve.</li><li>Si no se presenta en el plazo, o no se corrige, el certificado queda sin efectos.</li></ul><p>La notificación llega al buzón tributario. Revisarlo cada semana es lo que da tiempo de reaccionar.</p>'],
-    ['Facturas apócrifas: el listado 69-B', '<p>El SAT publica a quienes presume que facturan operaciones inexistentes y, después, el listado definitivo. Si un proveedor de tu cliente aparece en el listado definitivo, tu cliente tiene <b>30 días</b> para demostrar que la operación sí ocurrió o corregir su situación. Si no lo hace, su sello puede restringirse.</p><p>Por eso conviene revisar a los proveedores nuevos y a los de mayor monto contra el listado del SAT antes de registrar sus facturas.</p>'],
-    ['Lo que el despacho sí controla', '<ol><li>e.firmas y sellos en una carpeta cifrada, con acceso solo para quien hace los trámites.</li><li>Contraseñas en un gestor, separadas de los archivos.</li><li>Registro de quién usó cada e.firma y para qué.</li><li>Ese mismo día, revisar qué conocía quien deja el despacho.</li><li>Revisar los buzones tributarios cada semana.</li><li>Tener impreso el procedimiento del kit para cuando algo se pierda.</li></ol>']
+    ['Por qué le importa a tu despacho', 'El despacho guarda las llaves fiscales de sus clientes: e.firmas, sellos digitales y contraseñas. Si una se filtra, alguien puede presentar trámites o emitir facturas a nombre del cliente. Y si el SAT restringe el sello de un cliente, ese cliente no puede facturar. Un incidente de seguridad se vuelve, muy rápido, un problema fiscal. Desde 2026, además, las reglas sobre facturas falsas son más duras.'],
+    ['e.firma, sello y Contraseña: qué abre cada uno', '<ul><li><b>e.firma:</b> sustituye a la firma autógrafa (art. 17-D del CFF). Con ella se presentan trámites y declaraciones y se pueden tramitar sellos digitales. Su uso es responsabilidad de su titular. También se usa ante el IMSS.</li><li><b>Certificado de sello digital (CSD):</b> sirve para emitir facturas.</li><li><b>Contraseña (antes CIEC):</b> da acceso al portal del SAT.</li></ul><p>Cambiar la contraseña de una e.firma no sirve si alguien ya copió el archivo con su contraseña anterior. Si se pierde o se filtra, el titular puede pedir que quede sin efectos (art. 17-H, fr. I del CFF) y tramitar una nueva.</p>'],
+    ['Cuando el SAT restringe un sello', '<p>El artículo 17-H Bis del CFF permite al SAT restringir temporalmente un sello por causas como no presentar declaraciones, no ser localizado, que los ingresos declarados no coincidan con las facturas, recibir facturas de un proveedor del listado 69-B sin corregir, o tener mal los medios de contacto del buzón tributario. La reforma de 2026 agregó otra: recibir facturas de un proveedor al que el SAT ya le concluyó el procedimiento del artículo 49 Bis (por emitir facturas falsas) y no corregir la situación dentro de 30 días naturales.</p><ul><li>Hay <b>40 días hábiles</b> para presentar la aclaración.</li><li>Al día siguiente de presentarla se restablece el uso del sello mientras el SAT resuelve.</li><li>Si no se presenta en el plazo, o no se corrige, el certificado queda sin efectos.</li></ul><p>La notificación llega al buzón tributario. Revisarlo cada semana es lo que da tiempo de reaccionar.</p>'],
+    ['Facturas falsas: lo que cambió en 2026', '<p>La reforma al CFF publicada el 7 de noviembre de 2025 entró en vigor en 2026 y cambia el panorama:</p><ul><li><b>El CFDI debe amparar operaciones reales</b> (art. 29-A): operaciones existentes, verdaderas o actos jurídicos reales. Si no, se considera falso para efectos fiscales.</li><li><b>La autoridad puede verificar que la operación ocurrió</b> (art. 49 Bis), no solo que el comprobante exista.</li><li><b>Las consecuencias alcanzan a quien recibe y usa el CFDI:</b> si el proveedor resulta emisor de facturas falsas y quien las recibió no corrige su situación en 30 días naturales, puede perder el uso de su sello. Y el nuevo artículo 113 Bis prevé prisión de dos a nueve años para quien emita, comercialice o dé efectos fiscales a CFDI falsos.</li></ul><p>Esto sigue siendo distinto del listado 69-B: si un proveedor de tu cliente aparece en el listado definitivo, tu cliente tiene <b>30 días</b> para demostrar que la operación sí ocurrió o corregir su situación.</p><p><b>Qué cambia para un despacho:</b> que el PDF se vea bien o que el CFDI aparezca vigente ya no es suficiente. Conviene (1) validar el CFDI en la consulta de verificación del SAT, (2) revisar a los proveedores nuevos y de monto alto contra el listado del SAT, (3) guardar la <b>evidencia de que la operación ocurrió</b> (contrato, entregables, correos, comprobante de pago) y (4) no registrar una factura dudosa solo porque el cliente la pide. Cómo aplica cada caso lo decide tu contador: aquí se explica el riesgo, no se da asesoría legal.</p>'],
+    ['Buzón Tributario: obligación y también gancho de fraude', '<p>Habilitar el Buzón Tributario es obligatorio desde 2020 para quienes están inscritos en el RFC (salvo excepciones). Hay que registrar un correo y un celular de contacto y mantenerlos actualizados. A partir del <b>1 de enero de 2027</b>, no habilitarlo o no mantener actualizados los medios de contacto es una infracción con multa de <b>$3,850 a $11,540</b> (arts. 86-C y 86-D del CFF).</p><ul><li>Conviene que el despacho sepa <b>de quién es el correo registrado</b> en el buzón de cada cliente y que alguien lo revise cada semana.</li><li>Las notificaciones del IMSS llegan por su propio Buzón IMSS, y el IMSS también usa avisos ahí para alertar sobre movimientos atípicos de altas de trabajadores.</li><li>Justo por ser obligatorio, circulan mensajes falsos que piden "habilitarlo" desde un enlace. Se habilita siempre entrando tú al portal.</li></ul>'],
+    ['Lo que el despacho sí controla', '<ol><li>e.firmas y sellos en una carpeta cifrada, con acceso solo para quien hace los trámites, y las menos posibles.</li><li>Contraseñas en un gestor, separadas de los archivos.</li><li>Registro de quién usó cada e.firma y para qué.</li><li>Ese mismo día, revisar qué conocía quien deja el despacho.</li><li>Revisar los buzones tributarios (y el Buzón IMSS) cada semana.</li><li>Validar los CFDI y guardar la evidencia de que la operación ocurrió.</li><li>Tener impreso el procedimiento del kit para cuando algo se pierda.</li></ol>']
   ],
-  clave: ['La e.firma vale como la firma del cliente: se guarda cifrada, con acceso mínimo y separada de su contraseña.', 'Si se pierde o se filtra, se pide que quede sin efectos; cambiarle la contraseña no basta.', 'Ante una restricción del sello hay 40 días hábiles para aclarar; el buzón tributario se revisa cada semana.'],
-  fuentes: ['cff', 'satPortal']
+  clave: ['La e.firma vale como la firma del cliente: se guarda cifrada, con acceso mínimo y separada de su contraseña. Mejor si se guardan las menos posibles.', 'Si se pierde o se filtra, se pide que quede sin efectos; cambiarle la contraseña no basta.', 'Ante una restricción del sello hay 40 días hábiles para aclarar; el buzón tributario se revisa cada semana.', 'Desde 2026 el CFDI debe amparar una operación real: se valida en el SAT y se guarda la evidencia de que ocurrió.', 'Habilitar el Buzón Tributario es obligatorio y la multa aplica desde el 1 de enero de 2027; se habilita entrando tú al portal, nunca desde un enlace.'],
+  fuentes: ['cff', 'cffReforma', 'satBuzon', 'satPortal', 'imssEfirma']
 });
 
 /* Simulador «Un día sin sello»: [texto, correcto, retroalimentación, días que el cliente no factura] */
@@ -1882,7 +1957,7 @@ RETOS.push(
 /* ---- Qué te ayudamos a cumplir (estado según las respuestas del despacho) ---- */
 const CUMPLE = [
   { t: 'Resguardo de e.firmas y sellos de clientes', n: ['CFF 17-D', 'CFF 17-H'], d: [11], ef: true, como: 'Sección «e.firmas y sellos», Módulo 9 y anexo 5 del kit' },
-  { t: 'Atención a restricciones de sellos y al listado 69-B', n: ['CFF 17-H Bis', 'CFF 69-B', 'CFF 17-K'], d: [31, 32, 35], como: 'Módulo 9 y anexos 5 y 7 del kit' },
+  { t: 'Atención a restricciones de sellos, al listado 69-B y a las facturas falsas', n: ['CFF 17-H Bis', 'CFF 69-B', 'CFF 29-A', 'CFF 49 Bis', 'CFF 17-K'], d: [31, 32, 35, 40], como: 'Módulo 9 y anexos 5 y 7 del kit' },
   { t: 'Conservación de la contabilidad y los XML por cinco años', n: ['CFF 28', 'CFF 30'], d: [21, 22, 33], como: 'Módulo 3, prueba de restauración y anexo 3 del kit' },
   { t: 'Medidas de seguridad para los datos personales', n: ['LFPDPPP 18'], d: [2, 6, 13, 14, 15, 19], como: 'Diagnóstico, capacitación y plan de 30 días' },
   { t: 'Aviso a los afectados si hay una vulneración', n: ['LFPDPPP 19'], d: [4], como: 'Plan de respuesta (anexo 1) y plantilla de aviso (anexo 6)' },
@@ -2336,6 +2411,7 @@ const ILUS = {
     <g transform="rotate(-18 60 42)"><path d="M52 14 a8 8 0 0 1 16 0 v16 h-16z" fill="${COL.violeta}" ${_s}/><rect x="56" y="30" width="8" height="9" fill="${COL.ambar}" ${_s}/><rect x="43" y="39" width="34" height="11" rx="2" fill="${COL.pino}" ${_s}/><rect x="45" y="50" width="30" height="5" fill="${COL.violeta}" ${_s}/></g>
     <path d="M226 40 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z M240 72 l2 4 l4 2 l-4 2 l-2 4 l-2 -4 l-4 -2 l4 -2z" fill="${COL.ambar}"/>`, 'hero-il'),
   /* Iconos de las tareas del dueño (48 × 48) */
+  sim: _svg('0 0 48 48', `<path d="M24 5 L40 11 V24 C40 33 33 40 24 43 C15 40 8 33 8 24 V11 Z" fill="${COL.papel}" ${_s}/><path d="M24 15 V26 M24 31 V32" fill="none" ${_s}/>`, 'ic'),
   diag: _svg('0 0 48 48', `<rect x="10" y="8" width="28" height="34" rx="4" fill="${COL.papel}" ${_s}/><rect x="17" y="5" width="14" height="7" rx="2" fill="${COL.pino}" ${_s}/><path d="M16 22 l3 3 l5 -6 M16 32 l3 3 l5 -6 M28 23 h5 M28 33 h5" fill="none" ${_s}/>`, 'ic'),
   efirmas: _svg('0 0 48 48', `<circle cx="17" cy="20" r="9" fill="${COL.ambar}" ${_s}/><path d="M23 26 l15 14 m-5 -5 l-3 3 m-2 -6 l-3 3" fill="none" ${_s}/><circle cx="17" cy="20" r="3" fill="${COL.papel}"/>`, 'ic'),
   ti: _svg('0 0 48 48', `<rect x="9" y="11" width="30" height="20" rx="3" fill="${COL.menta}" ${_s}/><path d="M5 37 h38 l-4 -6 h-30z" fill="${COL.papel}" ${_s}/><path d="M20 21 l3 3 l6 -7" fill="none" stroke="${COL.pino}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`, 'ic'),
@@ -2424,12 +2500,13 @@ function decorarTitulo(r) {
 
 /* ===== Pantallas ===== */
 const NAV = {
-  despacho: [['inicio', 'Inicio'], ['capacitacion', 'Capacitación'], ['aprender', 'Seguir aprendiendo'], ['diagnostico', 'Diagnóstico'], ['reporte', 'Mi reporte'], ['encuesta', 'Encuesta']],
-  consultor: [['despachos', 'Despachos'], ['resultados', 'Resultados'], ['proceso', 'Proceso clave'], ['inventario', 'Inventario'], ['oportunidades', 'Oportunidades'], ['propuesta', 'Propuesta'], ['tablero', 'Tablero'], ['datos', 'Datos']]
+  despacho: [['inicio', 'Inicio'], ['capacitacion', 'Capacitación'], ['simulaciones', 'Simulaciones'], ['aprender', 'Seguir aprendiendo'], ['diagnostico', 'Diagnóstico'], ['reporte', 'Mi reporte'], ['encuesta', 'Encuesta']],
+  consultor: [['despachos', 'Despachos'], ['resultados', 'Resultados'], ['proceso', 'Proceso clave'], ['inventario', 'Inventario'], ['oportunidades', 'Oportunidades'], ['propuesta', 'Propuesta'], ['tablero', 'Tablero'], ['datos', 'Datos'], ['simulaciones', 'Simulaciones']]
 };
 function ruta() {
   const h = (location.hash || '').replace('#', '');
   if (h === 'efirmas' || h === 'ti') { if (S.ui.modo !== 'despacho') { S.ui.modo = 'despacho'; save(); } return 'diagnostico'; }
+  if (h === 'simulaciones') return h; // pública: no cambia el modo (despacho o equipo)
   for (const m of ['despacho', 'consultor']) if (NAV[m].some(x => x[0] === h)) {
     if (m === 'consultor' && !accesoOk()) { S.ui.modo = 'despacho'; save(); setTimeout(pedirAcceso, 0); return 'inicio'; }
     if (S.ui.modo !== m) { S.ui.modo = m; save(); } return h;
@@ -2453,7 +2530,7 @@ const gpill = g => pill('Gravedad ' + g, 'g-' + g);
 const sem = (s, p) => `<span class="sem sem-${s}"><i></i>${SEM_TXT[s]}${p == null ? '' : ' · ' + Math.round(p) + '%'}</span>`;
 const pd = v => (v === '' || v == null) ? `<span class="tag-pd">${POR_DEFINIR}</span>` : esc(v);
 const blanco = v => (v === '' || v == null) ? '<span class="linea">por capturar</span>' : esc(v);
-const fuentesHTML = ks => ks.length ? `<div class="fuentes"><b>Fuentes</b><ul>${ks.map(k => `<li>${esc(FUENTES[k].t)}. <a href="${FUENTES[k].u}" target="_blank" rel="noopener">${FUENTES[k].u}</a></li>`).join('')}</ul><small>Contenido contrastado con estas fuentes el 12 de noviembre de 2026.</small></div>` : '';
+const fuentesHTML = ks => ks.length ? `<div class="fuentes"><b>Fuentes</b><ul>${ks.map(k => `<li>${esc(FUENTES[k].t)}. <a href="${FUENTES[k].u}" target="_blank" rel="noopener">${FUENTES[k].u}</a></li>`).join('')}</ul><small>Contenido contrastado con estas fuentes entre el 12 de noviembre y el 1 de diciembre de 2026.</small></div>` : '';
 const sinDespacho = () => `<div class="card aviso"><h2>Primero elige tu despacho</h2><p>Ve a <a href="#inicio">Inicio</a> y escribe el código que te dio el Equipo DELTA.</p></div>`;
 
 /* --- Marco --- */
@@ -2480,13 +2557,14 @@ function navEstado(id) {
   const d = D(); if (!d) return '';
   if (id === 'capacitacion') { const p = P(); if (!p) return ''; const n = MINIMA.filter(x => pasoHecho(p, x)).length; return `<span class="st ${n === MINIMA.length ? 'ok' : ''}" title="Pasos de la ruta mínima">${n}/${MINIMA.length}</span>`; }
   if (id === 'diagnostico') { const n = contestadas(diag(d.id).resp), ok = diagListo(d.id) && efListo(d.id); return n ? `<span class="st ${ok ? 'ok' : ''}" title="Diagnóstico: madurez${ok ? ', e.firmas y sellos' : ''}">${ok ? '✓' : n + '/' + DIAG.length}</span>` : ''; }
+  if (id === 'simulaciones') { const p = P(); const n = p ? simsHechas(p) : 0; return n ? `<span class="st ${n === SIMS_TODAS.length ? 'ok' : ''}" title="Simulaciones hechas">${n}/${SIMS_TODAS.length}</span>` : ''; }
   if (id === 'encuesta') return (S.encuesta[d.id] || {}).ts ? '<span class="st ok">✓</span>' : '';
   return '';
 }
 function marco(r) {
   const ds = Object.values(S.despachos), d = D(), p = P(), cons = S.ui.modo === 'consultor';
   return `<header class="top"><div class="wrap topin">
-    <button class="saltar" data-a="saltar">Saltar al contenido</button><a class="brand" href="#${NAV[S.ui.modo][0][0]}" aria-label="Ciber Resiliencia como Servicio, inicio"><span class="logo">${LOGO}</span><span class="brand-tx"><b><span class="b-l">Ciber Resiliencia como Servicio</span><span class="b-s">Ciber Resiliencia</span></b><em>Despachos contables · Equipo DELTA</em></span></a>
+    <button class="saltar" data-a="saltar">Saltar al contenido</button><a class="brand" href="#${NAV[S.ui.modo][0][0]}"><span class="logo">${LOGO}</span><span class="brand-tx"><b><span class="b-l">Ciber Resiliencia como Servicio</span><span class="b-s">Ciber Resiliencia</span></b><em>Despachos contables · Equipo DELTA</em></span></a>
     <div class="ctl">${cons
       ? `<span class="modo-c">Equipo DELTA</span><select id="sel-despacho" data-c="did" aria-label="Despacho activo"><option value="">${ds.length ? 'Elige un despacho' : 'Sin despachos'}</option>${ds.map(x => `<option value="${esc(x.id)}"${x.id === S.ui.did ? ' selected' : ''}>${esc(x.nombre)}</option>`).join('')}</select><button class="btn sm" data-a="modo" data-v="despacho">Ver como despacho</button>`
       : `${p ? chipPuntos(p) : ''}${d ? `<span class="quien"><b>${esc(d.nombre)}</b>${p ? ' · ' + esc(p.alias) : ''}</span>` : ''}`}
@@ -2506,7 +2584,7 @@ const sobreServicio = () => `<details class="sobre"><summary>Sobre el servicio: 
   <div class="grid2">
     <div class="card"><h2>Qué recibe tu despacho</h2><ul class="lista">
       <li><b>Capacitación práctica</b> para dueños y colaboradores, con evaluación antes y después.</li>
-      <li><b>Diagnóstico de madurez</b> en seis áreas y revisión del proceso de documentos fiscales.</li>
+      <li><b>Diagnóstico de madurez</b> en ocho áreas y revisión del proceso de documentos fiscales.</li>
       <li><b>Reporte para el dueño o socio</b>, en términos de riesgo, costo y continuidad, con un plan de 30 días con responsables y fechas.</li>
       <li><b>Kit del despacho:</b> plan de respuesta, controles prioritarios, procedimiento de recuperación y política de uso de IA.</li></ul>
       <p class="nota">Sin costo durante el piloto académico.</p></div>
@@ -2514,7 +2592,7 @@ const sobreServicio = () => `<details class="sobre"><summary>Sobre el servicio: 
       <tr><th>Antes de la sesión</th><td>≈ 27 min por persona</td><td>Autoevaluación, quiz inicial y Módulo 1 con el simulador de mensajes fraudulentos, cada quien por su cuenta</td></tr>
       <tr><th>Sesión en vivo</th><td>60 min, por videollamada</td><td>Phishing y fraude fiscal, simulacro de ransomware y uso de IA, en equipo</td></tr>
       <tr><th>Después de la sesión</th><td>≈ 12 min por persona</td><td>Módulo 8: ejemplos de buen y mal uso de la IA</td></tr>
-      <tr><th>Antes de la reunión de entrega</th><td>≈ 11 min por persona</td><td>Repaso de lo esencial y quiz final. El dueño o socio contesta además el diagnóstico en tres partes y la calculadora (≈ 35 min; la parte de TI la puede contestar su soporte técnico)</td></tr>
+      <tr><th>Antes de la reunión de entrega</th><td>≈ 11 min por persona</td><td>Repaso de lo esencial y quiz final. El dueño o socio contesta además el diagnóstico en tres partes y la calculadora (≈ 40 min; la parte de TI la puede contestar su soporte técnico)</td></tr>
       <tr><th>Reunión de entrega</th><td>45 min, por videollamada</td><td>Con el dueño o socio: reporte, plan de 30 días, prueba de restauración y encuesta</td></tr>
       <tr><th>Complementario</th><td>≈ 40 min, opcional</td><td>Módulos 2, 3, 7 y 9 (sellos, e.firma y facturas apócrifas), a su ritmo durante la semana</td></tr></tbody></table><p class="nota">Todo se hace a distancia. No hace falta instalar nada. Lo obligatorio por persona suma unos 48 minutos, más la sesión en vivo. Después siguen los retos de repaso y la biblioteca, en Seguir aprendiendo.</p></div>
   </div>
@@ -2525,12 +2603,14 @@ V.inicio = () => {
   const d = D(), p = P();
   if (!d) return `<section class="franja">${heroBienvenida(LEMA, 'Cada tema parte de lo que le importa a tu despacho: tus clientes, tus ingresos, tu reputación y tus obligaciones fiscales. No necesitas conocimientos técnicos.')}
     <div class="card unir"><h2>Para empezar, escribe el código de tu despacho</h2><p>Viene en el mensaje del Equipo DELTA. Tiene esta forma: D-AB12. Si abriste la app desde el enlace del mensaje, este paso no aparece.</p><div class="row"><input id="in-codigo" placeholder="D-____" autocomplete="off" aria-label="Código del despacho" style="max-width:200px"><button class="btn p" data-a="unir">Entrar</button></div></div></section>
+    ${simCard()}
     ${sobreServicio()}`;
-  if (!p) return `<section class="franja">${heroBienvenida('Bienvenida y bienvenido a la capacitación de ' + esc(d.nombre), 'Unos 50 minutos por tu cuenta, en pasos cortos, más unos 30 en la sesión en vivo. Cada paso suma puntos y algunos te dan sellos para tu libreta.')}${vAlias(d)}</section>${dueno(d)}${sobreServicio()}`;
+  if (!p) return `<section class="franja">${heroBienvenida('Bienvenida y bienvenido a la capacitación de ' + esc(d.nombre), 'Unos 50 minutos por tu cuenta, en pasos cortos, más unos 30 en la sesión en vivo. Cada paso suma puntos y algunos te dan sellos para tu libreta.')}${vAlias(d)}</section>${simCard()}${dueno(d)}${sobreServicio()}`;
   const hechos = MINIMA.filter(x => pasoHecho(p, x)).length, total = MINIMA.length, sig = siguiente(p), compH = COMPL.filter(x => pasoHecho(p, x)).length;
   const minRest = MINIMA.filter(x => !pasoHecho(p, x)).reduce((a, x) => a + pasoMin(x), 0);
   return `<section class="franja">${heroParticipante(d, p)}
     ${sigueBloque(p)}</section>
+    ${simCard(p)}
     ${libretaResumen(p)}
     <h2 class="sep">Tu ruta <small>ruta mínima ${hechos} de ${total} · complementario ${compH} de ${COMPL.length}</small></h2>
     <div class="etapas">${RUTA.map(([et, xs0, comp]) => { const xs = PASOS_RUTA.filter(x => x.et === et), n = xs.filter(x => pasoHecho(p, x)).length; return `<div class="etapa ${comp ? 'comp' : ''}"><h3>${comp ? 'Complementario' : et}<span>${n}/${xs.length}</span></h3>${comp ? '<p class="mini">A tu ritmo, durante la semana. Profundiza; no es requisito.</p>' : ''}${xs.map(x => { const ok = pasoHecho(p, x); return `<button class="paso-r ${ok ? 'ok' : x === sig ? 'ya' : ''}" data-a="paso" data-v="${x.t}:${x.v}"${x.v === 'quizFinal' && !p.quizInicial ? ' disabled title="Primero el quiz inicial"' : ''}><i></i><span>${pasoTxt(x)}<em>${pasoMin(x)} min</em></span></button>`; }).join('')}</div>`; }).join('')}</div>
@@ -2546,10 +2626,10 @@ function dueno(d) {
   const n = contestadas(diag(d.id).resp), e = S.encuesta[d.id] || {}, k = kit(d.id), cm = compromisos(d.id).length, ne = contestadas(efirma(d.id).resp), nt = contestadas(tiDe(d.id).resp);
   const ics = { diagnostico: 'diag', efirmas: 'efirmas', ti: 'ti', capacitacion: 'calc', reporte: 'reporte', encuesta: 'encuesta' };
   const b = (h, num, t, s, m, ok, extra) => `<a class="big ${ok ? 'ok' : ''}" href="#${h}"${extra || ''}><span class="big-ic">${ILUS[ics[h]]}</span><b><span class="nn">${num}</span> ${t}</b><span>${s}</span><span class="meta-b ${ok ? 'ok' : ''}">${m}</span></a>`;
-  return `<div><h2>Para el dueño o socio</h2><p class="nota" style="margin:4px 0 12px">Lo contesta una sola persona por despacho, en este orden. Los cuatro primeros, <b>antes</b> de la reunión de entrega (unos 35 minutos); los dos últimos, <b>en</b> la reunión. Al terminar cada uno, la app te muestra un código para enviarlo al Equipo DELTA.</p><div class="dueno">
-    ${b('diagnostico', 1, 'Diagnóstico de madurez', DIAG.length + ' preguntas sobre cómo opera hoy el despacho. Unos 17 min.', diagListo(d.id) ? '✓ Completo' : n ? n + ' de ' + DIAG.length + ' contestadas →' : 'Empezar →', diagListo(d.id))}
-    ${b('efirmas', 2, 'e.firmas y sellos de clientes', 'Cómo se guardan y quién puede abrirlas. Sin RFC ni nombres. Unos 5 min.', efListo(d.id) ? '✓ Completo' : ne ? ne + ' de ' + EF_PREG.length + ' →' : 'Empezar →', efListo(d.id))}
-    ${b('ti', 3, 'Tecnología (TI)', 'Lo contesta quien da soporte técnico; si es externo, ahí está el enlace para enviárselo. Unos 6 min.', tiListo(d.id) ? '✓ Completo' : nt ? nt + ' de ' + TI_PREG.length + ' →' : 'Empezar o enviar →', tiListo(d.id))}
+  return `<div><h2>Para el dueño o socio</h2><p class="nota" style="margin:4px 0 12px">Lo contesta una sola persona por despacho, en este orden. Los cuatro primeros, <b>antes</b> de la reunión de entrega (unos 40 minutos); los dos últimos, <b>en</b> la reunión. Al terminar cada uno, la app te muestra un código para enviarlo al Equipo DELTA.</p><div class="dueno">
+    ${b('diagnostico', 1, 'Diagnóstico de madurez', DIAG.length + ' preguntas sobre cómo opera hoy el despacho. Unos 20 min.', diagListo(d.id) ? '✓ Completo' : n ? n + ' de ' + DIAG.length + ' contestadas →' : 'Empezar →', diagListo(d.id))}
+    ${b('efirmas', 2, 'e.firmas y sellos de clientes', 'Cómo se guardan y quién puede abrirlas. Sin RFC ni nombres. Unos 6 min.', efListo(d.id) ? '✓ Completo' : ne ? ne + ' de ' + EF_PREG.length + ' →' : 'Empezar →', efListo(d.id))}
+    ${b('ti', 3, 'Tecnología (TI)', 'Lo contesta quien da soporte técnico; si es externo, ahí está el enlace para enviárselo. Unos 9 min.', tiListo(d.id) ? '✓ Completo' : nt ? nt + ' de ' + TI_PREG.length + ' →' : 'Empezar o enviar →', tiListo(d.id))}
     ${b('capacitacion', 4, 'Calculadora de costo', 'Cuánto le costaría al despacho un día sin operar. 8 min, con sus propios números.', calcListo(k.calculadora) ? '✓ Capturada' : 'Capturar →', calcListo(k.calculadora), ' data-a="calc"')}
     ${b('reporte', 5, 'Mi reporte y plan de 30 días', 'En la reunión: hallazgos, qué te ayudamos a cumplir, plan con responsables y fechas, y kit.', cm ? '✓ ' + cm + ' acciones en el plan' : n ? 'Ver reporte →' : 'Se arma con el diagnóstico', !!cm)}
     ${b('encuesta', 6, 'Encuesta', 'Tres minutos, al cerrar la reunión de entrega.', e.ts ? '✓ Enviada' : 'Contestar →', !!e.ts)}</div></div>`;
@@ -3164,7 +3244,7 @@ V.diagnostico = () => {
   if (tab === 'efirmas') return head + vEfirmas(d);
   if (tab === 'ti') return head + vTI(d);
   const dg = diag(d.id), b = 'diagnostico.' + d.id + '.resp';
-  return head + `<p class="nota">${DIAG.length} preguntas en ${DOMINIOS.length} áreas, unos 17 minutos. La contesta el dueño o socio.</p>
+  return head + `<p class="nota">${DIAG.length} preguntas en ${DOMINIOS.length} áreas, unos 20 minutos. La contesta el dueño o socio.</p>
     <div class="diagbar" id="upd-diagprog">${UPD.diagprog()}</div>
     ${DOMINIOS.map((dom, di) => `<div class="card dominio"><h2>${di + 1}. ${dom.n}</h2><p class="nist">Función del NIST CSF 2.0: ${dom.nist} <small>(correspondencia orientativa del Equipo DELTA)</small></p>
       ${DIAG.slice(di * 5, di * 5 + 5).map((q, k) => { const i = di * 5 + k; return `<div class="dq"><p id="dq${i}">${i + 1}. ${q.q} ${fundHTML(q.f)}</p>${r3(`${b}.${i}`, 'dq' + i, dg.resp[i], 'diagres diagprog')}</div>`; }).join('')}</div>`).join('')}
@@ -3174,7 +3254,7 @@ const r3 = (path, name, v, upd) => `<div class="r3" role="radiogroup" aria-label
 
 function vEfirmas(d) {
   const e = efirma(d.id), b = 'efirma.' + d.id;
-  return `<div class="card"><h2>Resguardo de e.firmas y sellos de clientes</h2><p>Unos 5 minutos. Lo contesta el dueño o socio. <b>No escribas RFC, nombres ni contraseñas</b>: solo cuántas hay y cómo se guardan.</p>
+  return `<div class="card"><h2>Resguardo de e.firmas y sellos de clientes</h2><p>Unos 6 minutos. Lo contesta el dueño o socio. <b>No escribas RFC, nombres ni contraseñas</b>: solo cuántas hay y cómo se guardan.</p>
       <p class="nota">Por qué importa: la e.firma vale como la firma autógrafa de tu cliente (art. 17-D del CFF). Quien tenga el archivo y su contraseña puede presentar trámites y tramitar sellos a su nombre.</p>
       <div class="grid3">${EF_CONTEOS.map(c => fld(c.q, sel(`${b}.c.${c.k}`, c.o, { upd: 'efres' }))).join('')}</div></div>
     <div class="card dominio"><h2>Cómo se guardan y se usan</h2>${EF_PREG.map((q, i) => `<div class="dq"><p id="ef${i}">${i + 1}. ${q.q} ${fundHTML(q.f)}</p>${r3(`${b}.resp.${i}`, 'ef' + i, e.resp[i], 'efres')}</div>`).join('')}</div>
@@ -3184,7 +3264,7 @@ function vEfirmas(d) {
 }
 function vTI(d) {
   const t = tiDe(d.id), b = 'ti.' + d.id, link = enlaceDespacho(d.id) + '#ti';
-  return `<div class="card"><h2>Tecnología del despacho</h2><p>Unos 6 minutos. Lo contesta <b>quien da soporte técnico</b> al despacho, sea del equipo o externo. Sirve para recomendar la tecnología adecuada al tamaño del despacho y para pedir cotizaciones.</p>
+  return `<div class="card"><h2>Tecnología del despacho</h2><p>Unos 9 minutos. Lo contesta <b>quien da soporte técnico</b> al despacho, sea del equipo o externo. Sirve para recomendar la tecnología adecuada al tamaño del despacho y para pedir cotizaciones.</p>
       <div class="f"><label>Si lo contesta alguien externo, envíale este enlace</label><div class="enlace"><input readonly value="${esc(link)}" aria-label="Enlace para soporte técnico"><button class="btn sm" data-a="copiar" data-v="${esc(link)}">Copiar enlace</button></div><small>Abre directo esta parte, sin alias. Al terminar, la app le muestra un código para enviarlo al Equipo DELTA.</small></div></div>
     <div class="card"><h2>Datos generales</h2><div class="grid2">${TI_DATOS.map(x => x.multi ? `<div class="f"><label>${x.q}</label><div class="chips">${x.multi.map(o => chk(`${b}.so.${o}`, o, { upd: 'tires' })).join('')}</div></div>` : fld(x.q, x.num ? inp(`${b}.datos.${x.k}`, { type: 'number', min: 0, upd: 'tires' }) : sel(`${b}.datos.${x.k}`, x.o, { upd: 'tires' }))).join('')}</div></div>
     <div class="card dominio"><h2>Red, accesos y programas</h2>${TI_PREG.map((q, i) => `<div class="dq"><p id="ti${i}">${i + 1}. ${q.q}</p>${r3(`${b}.resp.${i}`, 'ti' + i, t.resp[i], 'tires')}</div>`).join('')}</div>
@@ -3313,6 +3393,243 @@ function propuestaHTML(did) {
     <p class="mini">Propuesta de un proyecto académico. La tecnología la cotiza y vende el partner; el Equipo DELTA no ofrece productos ni precios a nombre de Dell.</p></div>`;
 }
 const propResumen = did => { const pp = S.propuesta[did]; if (!pp || !pp.decision) return ''; const ds = PAQUETES.filter(p => pp.incluir && pp.incluir[p.k] && pp.decision[p.k]).map(p => p.t.split(' ')[0] + ': ' + pp.decision[p.k]); return ds.join(' · '); };
+
+/* ===== Simulaciones de ataques: sección fija, siempre visible, fuera de la ruta de módulos =====
+   Escenarios ficticios (personas, empresas y direcciones inventadas). Cada paso: [texto, ¿es la adecuada?, retroalimentación].
+   Los escenarios de ransomware («Un día sin reloj») y de sello reutilizan los de los Módulos 4 y 9. */
+const SIMS = [
+  { id: 'clabe', t: 'El cambio de cuenta con prisa', tipo: 'Fraude por correo', min: 5, mod: 1,
+    d: 'Un cliente, desde su correo de siempre, pide pagar $85,000 a una cuenta nueva y que no lo llamen.',
+    intro: 'Escenario ficticio. Jueves, 4:40 de la tarde, día de pagos a proveedores. Eres auxiliar en el despacho. Llega un correo desde la dirección de siempre de la dueña de una ferretería, tu cliente: "Cambiamos de banco. Paga hoy los $85,000 a Aceros del Norte a la cuenta nueva que te paso abajo. Estoy en una junta, no me llames, contéstame por aquí."',
+    pasos: [
+      { q: '1. ¿Qué es lo primero que notas?', o: [
+        ['Que el correo viene de su dirección de siempre, así que es confiable.', false, 'Una dirección real no garantiza nada: pudieron entrar a su cuenta de correo. Lo que importa es lo que pide.'],
+        ['Que pide un cambio de cuenta, con prisa y sin llamadas. Esa combinación es la señal, aunque el remitente sea el de siempre.', true, 'Correcto. Cambio de cuenta, prisa y "no me llames" es el patrón clásico. No acusas a nadie: aplicas la regla.'],
+        ['Que el monto es alto y conviene pagarlo cuanto antes para no quedar mal.', false, 'La prisa por quedar bien es justo lo que busca el fraude. Un monto alto pide más cuidado, no menos.']] },
+      { q: '2. ¿Cómo lo confirmas?', o: [
+        ['Respondo el correo pidiendo que confirme la cuenta y el beneficiario.', false, 'Si su correo fue tomado, quien te conteste es el defraudador y te lo confirmará todo. Se confirma por otro canal.'],
+        ['Llamo a la dueña a un número que ya tenía registrado (no al del correo) y le pido que me confirme el cambio.', true, 'Correcto. Un segundo canal y un número que ya tenías. Si no contesta, el pago espera.'],
+        ['Hago una transferencia de $1,000 a la cuenta nueva y espero a que ella lo confirme.', false, 'Una transferencia de prueba también mueve dinero a una cuenta sin verificar, y la confirmación llegaría por el mismo canal sospechoso.']] },
+      { q: '3. Llamas y la dueña dice: "Yo no mandé ese correo". ¿Qué haces ahora?', o: [
+        ['Ignoro el correo y sigo con mis pagos: ya sé que es falso.', false, 'Falta avisar: su correo parece estar tomado y el defraudador puede seguir escribiendo a otros contactos.'],
+        ['Aviso de inmediato al responsable, conservo el correo y le sugiero a la clienta cambiar la contraseña de su correo y activar la verificación en dos pasos.', true, 'Correcto. Se reporta, se conserva la evidencia y se ayuda a cerrar la puerta por donde entraron.'],
+        ['Borro el correo para que nadie más lo abra por error.', false, 'Borrarlo destruye la evidencia y no avisa a nadie. Se conserva y se reporta.']] },
+      { q: '4. Un compañero comenta: "Con otro cliente nos pasó parecido el mes pasado, pagamos y luego se arregló". ¿Qué propones?', o: [
+        ['Nada: si se arregló, no vale la pena revisarlo.', false, 'Que se haya arreglado no significa que no hubiera un problema. Revisarlo evita que se repita.'],
+        ['Revisar con el responsable los pagos recientes a cuentas nuevas y dejar por escrito la regla: llamada a número registrado, segunda persona que autoriza y confirmación del primer pago.', true, 'Correcto. Una regla escrita y conocida por todos funciona hasta en un jueves de prisa.'],
+        ['Pedir a los clientes que ya no avisen cambios de cuenta por correo.', false, 'Ayuda, pero no basta: lo que protege es el procedimiento de verificación del despacho. Los clientes pueden seguir avisando; tú confirmas.']] }
+    ],
+    lleva: ['Cambio de cuenta, prisa y "no me llames": se verifica.', 'Segundo canal, un número que ya tenías, una segunda persona que autoriza y confirmación del primer pago.', 'Reporta aunque no hayas pagado.'] },
+
+  { id: 'voz', t: 'El audio del titular', tipo: 'Voz generada con IA', min: 5, mod: 8,
+    d: 'Un audio con la voz exacta del contador titular pide una transferencia urgente y secreta.',
+    intro: 'Escenario ficticio. Viernes, 6:10 de la tarde; casi todos se fueron. Te llega un audio por WhatsApp con la voz del contador titular: "Estoy en el aeropuerto y no puedo hablar. Haz una transferencia de $120,000 a este proveedor; te mando los datos ahorita. Es para cerrar un contrato hoy. No le digas a nadie, luego te explico." Suena exactamente como él.',
+    pasos: [
+      { q: '1. ¿Qué haces con el audio?', o: [
+        ['Hago la transferencia: la voz es la suya y el titular es quien manda.', false, 'Hoy se puede imitar una voz con unos segundos de grabación. Sonar igual no prueba nada.'],
+        ['Lo trato como una solicitud de pago urgente, secreta y por un canal inusual: no pago hasta confirmarla.', true, 'Correcto. Dinero, urgencia y secreto son la señal, aunque la voz sea idéntica.'],
+        ['Le respondo por el mismo chat para que me confirme que es él.', false, 'Si el número o la cuenta están tomados, quien responda será el atacante. Se confirma por un canal que tú eliges.']] },
+      { q: '2. ¿Cómo lo confirmas?', o: [
+        ['Le llamo a su número de siempre y, si contesta, le pido la palabra clave del despacho. Si no contesta, el pago espera.', true, 'Correcto. Un canal distinto y una clave que el atacante no tiene. Un pago que espera una hora casi nunca cuesta nada; uno falso, sí.'],
+        ['Le pido por audio que me cuente algo que solo él sabría, como el nombre de su mascota.', false, 'Esos datos suelen estar en redes sociales o en chats anteriores. Una palabra clave acordada con el equipo no se averigua.'],
+        ['Le pido a una herramienta de IA que analice si el audio es auténtico y hago lo que diga.', false, 'Ninguna herramienta te da certeza sobre una voz. La verificación es del proceso, no de un detector.']] },
+      { q: '3. Llamas al titular a su número de siempre y contesta desde una sala de espera: "Yo no mandé ningún audio". ¿Qué sigue?', o: [
+        ['Bloqueo el número que lo mandó y sigo con mi día.', false, 'El atacante puede volver con otro número y con otras personas del despacho. Falta avisar y guardar evidencia.'],
+        ['Aviso al responsable y al titular, guardo el audio y el número que lo mandó, y aviso al equipo para que nadie atienda mensajes parecidos.', true, 'Correcto. El mismo audio pudo mandarse a más personas. Avisar rápido las protege.'],
+        ['Aviso de inmediato a todos los clientes que alguien suplanta al titular.', false, 'Primero se evalúa el alcance con el responsable. Avisar a clientes se decide con hechos, no por alarma.']] },
+      { q: '4. Días después se propone acordar una palabra clave. ¿Cómo debe manejarse?', o: [
+        ['Se manda al grupo de WhatsApp del despacho para que todos la tengan.', false, 'Si viaja por chat, quien entre a esas cuentas la conoce.'],
+        ['Se acuerda en persona, no se escribe en chats ni correos y se cambia cuando alguien sale del despacho.', true, 'Correcto. Una clave solo funciona si solo la conoce el equipo.'],
+        ['Se usa el nombre de la empresa, que es fácil de recordar.', false, 'Lo fácil de recordar es fácil de adivinar. Tiene que ser algo que nadie de fuera pueda deducir.']] }
+    ],
+    lleva: ['Una voz no prueba nada: se confirma por otro canal.', 'Palabra clave acordada en persona, nunca por chat.', 'Guarda la evidencia y avisa al equipo.'] },
+
+  { id: 'wa', t: 'Te robaron el WhatsApp', tipo: 'WhatsApp', min: 6, mod: 1,
+    d: 'Un desconocido pide que le reenvíes un código de 6 dígitos "que llegó por error".',
+    intro: 'Escenario ficticio. Un martes por la mañana te escribe por WhatsApp un número desconocido: "Hola, una disculpa, te mandé por error un código de 6 dígitos por SMS. ¿Me lo reenvías? Me urge, es para recuperar mi cuenta." Acabas de recibir un SMS con un código de WhatsApp.',
+    pasos: [
+      { q: '1. ¿Qué haces con el código?', o: [
+        ['Se lo reenvío: es un favor sin consecuencias.', false, 'Ese código es el de tu propia cuenta. Con él pueden registrar tu WhatsApp en otro teléfono.'],
+        ['No lo comparto: es el código para registrar mi propio WhatsApp en otro teléfono.', true, 'Correcto. Un código de verificación no se comparte con nadie, por ningún motivo.'],
+        ['Le mando solo los primeros tres dígitos para ayudarle.', false, 'Compartir parte del código sigue siendo compartirlo, y le facilita adivinar el resto.']] },
+      { q: '2. Imagina que sí lo reenviaste. Minutos después tu WhatsApp se cierra y dice que tu número está registrado en otro dispositivo. ¿Qué haces?', o: [
+        ['Espero unas horas por si se arregla solo.', false, 'Cada hora le da tiempo al atacante de escribirles a tus clientes en tu nombre.'],
+        ['Vuelvo a registrar mi número en mi teléfono: pido el código por SMS y lo escribo yo. Eso saca al otro dispositivo.', true, 'Correcto. Si el atacante puso su propio PIN de dos pasos, puede obligarte a esperar días: en ese caso se avisa a los clientes por otros medios y se pide ayuda al soporte de WhatsApp.'],
+        ['Abandono ese número y abro uno nuevo para trabajar.', false, 'Dejarías en manos del atacante la cuenta que conocen tus clientes, y los chats y grupos con ellos.']] },
+      { q: '3. Ya recuperaste la cuenta. ¿Qué haces para que no se repita?', o: [
+        ['Activo la verificación en dos pasos (Ajustes, Cuenta) con un PIN que no sea obvio y reviso los dispositivos vinculados.', true, 'Correcto. Con la verificación en dos pasos, el código de SMS por sí solo ya no alcanza para tomar tu cuenta.'],
+        ['Nada: el problema ya pasó.', false, 'El mismo truco puede repetirse en cuanto alguien más pida otro código.'],
+        ['Cambio mi foto de perfil para que mis contactos sepan que ya soy yo.', false, 'Eso no protege la cuenta. Lo que la protege es el PIN de dos pasos.']] },
+      { q: '4. ¿Qué haces con tus contactos y clientes?', o: [
+        ['Les aviso por otro medio, como una llamada o un correo, que alguien pudo escribirles haciéndose pasar por mí y que no atiendan pedidos de dinero ni de códigos de esas horas.', true, 'Correcto. Un aviso claro y por otro canal frena que alguien más caiga.'],
+        ['No les digo nada para no preocuparlos.', false, 'Si alguien le pidió dinero a un cliente en tu nombre, él necesita saberlo.'],
+        ['Mando un mensaje a todos mis contactos por el mismo WhatsApp sin revisar antes qué pasó.', false, 'Primero revisa qué se escribió en tu nombre. Así sabes a quién avisar con prioridad y qué decirle.']] },
+      { q: '5. Revisas el chat y ves que, mientras tuvo tu cuenta, el atacante le pidió a un cliente una transferencia "urgente". ¿Qué haces?', o: [
+        ['Llamo al cliente de inmediato, le aclaro que fue un fraude, le recomiendo avisar a su banco si ya movió dinero y aviso al responsable del despacho.', true, 'Correcto. Las primeras horas son las que permiten intentar frenar una transferencia.'],
+        ['Espero a que el cliente me llame si pasó algo.', false, 'Puede haber pagado ya. Tú sabes que hubo fraude; él no.'],
+        ['Borro la conversación para que no se vea.', false, 'Esa conversación es evidencia para el banco y para el despacho. Se conserva.']] }
+    ],
+    lleva: ['El código de 6 dígitos no se comparte con nadie.', 'Verificación en dos pasos en WhatsApp.', 'Si te la roban, avisa a tus contactos por otro canal.'] },
+
+  { id: 'aut', t: 'Dos avisos de autoridad: ¿cuál es real?', tipo: 'Falsa autoridad', min: 6, mod: 1,
+    d: 'Un correo del "IMSS" y un WhatsApp del "SAT" llegan el mismo lunes. Una obligación es real y la otra no.',
+    nota: 'Escenario fiscal: confirma con tu contador cómo aplican las obligaciones a cada cliente.',
+    intro: 'Escenario ficticio. Un lunes de diciembre llegan, con una hora de diferencia: (a) un correo desde la dirección auditoria.patronal@imss.gob.mx que dice "Se le notifica el inicio de una auditoría; descargue la carta y responda en 48 horas"; y (b) un WhatsApp "del SAT" que dice: "Desde enero de 2027 habrá multa por no habilitar el Buzón Tributario. Entre aquí y escriba su RFC y su Contraseña."',
+    pasos: [
+      { q: '1. ¿Qué haces con el correo del IMSS?', o: [
+        ['Descargo la carta: la dirección es del IMSS.', false, 'El IMSS alertó que circulan correos falsos de auditoría que pueden enviarse incluso desde el dominio @imss.gob.mx.'],
+        ['No doy clic. El IMSS notifica el inicio de auditorías en persona, con un documento firmado electrónicamente y un código QR. Reviso mi Buzón IMSS entrando yo, o voy a la Subdelegación.', true, 'Correcto. Se verifica por el camino oficial, nunca por el enlace del mensaje.'],
+        ['Contesto el correo pidiendo que me manden la carta impresa.', false, 'Contestar te pone en contacto directo con quien lo mandó.']] },
+      { q: '2. ¿Qué haces con el WhatsApp del "SAT"?', o: [
+        ['Entro al enlace para habilitar el Buzón antes de que me multen.', false, 'El SAT no manda enlaces ni pide tu Contraseña por mensaje. Ahí se la darías al defraudador.'],
+        ['Lo ignoro por completo: esa multa no existe.', false, 'La multa sí existe: habilitar el Buzón Tributario es obligatorio y desde el 1 de enero de 2027 no hacerlo puede costar de $3,850 a $11,540. Por eso el engaño funciona.'],
+        ['No uso el enlace. Entro yo al portal del SAT, escribiendo la dirección, y reviso si el Buzón del despacho y el de mis clientes están habilitados.', true, 'Correcto. La obligación es real, y se atiende por el canal oficial.']] },
+      { q: '3. En el portal descubres que el Buzón Tributario de un cliente no está habilitado. ¿Qué haces?', o: [
+        ['Lo habilito yo mismo con mi correo personal como contacto, para enterarme de todo.', false, 'Los medios de contacto deben ser del cliente o, si él lo autoriza por escrito, del despacho. Nunca un correo personal de alguien.'],
+        ['Aviso al cliente y lo habilitamos con un correo y un celular vigentes de contacto: los suyos, o los del despacho si lo autoriza por escrito.', true, 'Correcto. Con el Buzón habilitado y con contactos al día, el cliente recibe los avisos a tiempo y evita la multa.'],
+        ['Espero a 2027, porque todavía no multan.', false, 'La obligación existe desde 2020 y los avisos del SAT ya llegan ahí. La multa solo es la consecuencia que empieza en 2027.']] },
+      { q: '4. ¿Cómo dejas la revisión de los buzones?', o: [
+        ['Una persona responsable revisa cada semana el Buzón de cada cliente, anota lo que encuentra y da seguimiento a los plazos.', true, 'Correcto. Un aviso de restricción o un requerimiento tiene plazos que corren desde que llega al buzón.'],
+        ['Cuando el cliente avise que le llegó algo.', false, 'El cliente casi nunca lo revisa. Los plazos corren igual.'],
+        ['Solo antes de las fechas de las declaraciones.', false, 'Un aviso puede llegar cualquier día. Mientras no se lea, el plazo ya corre.']] }
+    ],
+    lleva: ['El SAT y el IMSS no avisan con enlaces por correo ni por WhatsApp.', 'Una obligación real también sirve de gancho: verifica entrando tú.', 'Buzón habilitado, con contactos vigentes y revisado cada semana.'] },
+
+  { id: 'laptop', t: 'Se perdió la laptop con las nóminas', tipo: 'Pérdida de equipo', min: 6, mod: 4,
+    d: 'Un auxiliar olvidó su laptop en un taxi: nóminas de tres clientes y una e.firma dentro.',
+    nota: 'La obligación de avisar a los afectados depende del caso: se decide con asesoría legal.',
+    intro: 'Escenario ficticio. Un auxiliar llama a las 8:15 de la mañana: se le quedó su laptop del despacho en un taxi. Tiene las nóminas de tres clientes, una carpeta con los archivos de e.firma de un cliente y el correo del despacho abierto. No sabe si el disco está cifrado.',
+    pasos: [
+      { q: '1. En la primera hora, ¿qué haces?', o: [
+        ['Esperar hasta mañana por si el taxista la devuelve.', false, 'Cada hora sin actuar es una hora más con la información al alcance de quien la tenga.'],
+        ['Avisar al responsable, intentar bloquear y borrar la laptop a distancia, cerrar las sesiones del correo y cambiar su contraseña desde otro equipo.', true, 'Correcto. Se corta el acceso primero y se ve después qué se puede recuperar.'],
+        ['Comprar una laptop nueva y seguir trabajando; ya se verá lo de la otra.', false, 'Seguir sin cortar el acceso deja abierta la información y la sesión del correo.']] },
+      { q: '2. ¿Qué necesitas saber para dimensionar el problema?', o: [
+        ['Qué datos había y si el disco estaba cifrado: nóminas de qué clientes y con qué datos (nombres, CURP, números de seguridad social, cuentas), si había archivos de e.firma y qué sesiones estaban abiertas.', true, 'Correcto. Sin esa lista no se puede decidir a quién avisar ni qué cambiar.'],
+        ['Nada más: una laptop es solo un equipo.', false, 'Lo que vale es lo que contenía.'],
+        ['Solo el modelo y su costo, para reportarla al seguro.', false, 'El seguro cubre el equipo, no la información expuesta.']] },
+      { q: '3. Había una carpeta con los archivos .key y .cer de un cliente, y la contraseña estaba en una hoja de cálculo en la misma laptop. ¿Qué hacen?', o: [
+        ['Nada: la laptop tenía contraseña de Windows.', false, 'La contraseña de inicio no cifra el disco: quien saque el disco puede leer los archivos.'],
+        ['Avisan al cliente para que valore dejar sin efectos esa e.firma y tramitar una nueva, y cambian las demás contraseñas que estaban en la hoja.', true, 'Correcto. El titular puede pedir que su certificado quede sin efectos (art. 17-H del CFF), y las contraseñas que estaban a la vista se cambian.'],
+        ['Cambian solo la contraseña de la e.firma.', false, 'Si alguien copió el archivo con su contraseña anterior, cambiarla no lo detiene.']] },
+      { q: '4. ¿Qué se les dice a los clientes de las nóminas?', o: [
+        ['Nada hasta saber con certeza si alguien accedió a la información.', false, 'Si la vulneración puede afectar de forma significativa los derechos de las personas, la ley pide informarlas de inmediato (LFPDPPP, art. 19). Esperar certeza puede ser tarde.'],
+        ['Un aviso con hechos: qué pasó, qué datos pudieron verse, qué se hizo y qué conviene que hagan los trabajadores. Se revisa con asesoría legal.', true, 'Correcto. Hechos, sin dramatizar, y con una recomendación concreta.'],
+        ['Un mensaje que diga que todo está bajo control, sin detalles.', false, 'Sin hechos, el cliente no puede protegerse ni proteger a sus trabajadores.']] },
+      { q: '5. Una semana después, ¿qué cambia en el despacho?', o: [
+        ['Se exige cifrado del disco y bloqueo en todas las laptops, no se guardan e.firmas ni contraseñas en equipos portátiles y se registra qué información sale del despacho.', true, 'Correcto. Se elimina el riesgo de fondo, no solo se castiga el descuido.'],
+        ['Se sanciona al auxiliar para que haya más cuidado.', false, 'Castigar enseña a ocultar el siguiente error. Lo que protege es avisar rápido y que el equipo no guarde lo que no debe.'],
+        ['Nada: fue mala suerte.', false, 'Sin cambios, la próxima pérdida expondrá lo mismo.']] }
+    ],
+    lleva: ['Bloqueo, cifrado y borrado remoto en todo equipo portátil.', 'Haz la lista de lo que contenía antes de decidir a quién avisar.', 'Un aviso con hechos cuida la confianza.'] },
+
+  { id: 'remoto', t: 'El "soporte técnico" que llamó', tipo: 'Falso soporte', min: 5, mod: 1,
+    d: 'Alguien dice ser del sistema contable y pide instalar un programa de acceso remoto.',
+    intro: 'Escenario ficticio. Miércoles, 11 de la mañana. Te llama una persona amable: "Soy del soporte de su sistema contable. Detectamos un problema con la licencia del despacho; si no lo corregimos hoy se suspende. Instale este programa para darme acceso remoto y lo arreglo en 5 minutos." Sabe el nombre del despacho.',
+    pasos: [
+      { q: '1. ¿Qué haces?', o: [
+        ['Instalo el programa: sabe el nombre del despacho, así que debe ser real.', false, 'El nombre del despacho se averigua fácilmente. No prueba nada.'],
+        ['Digo que lo verificaré: cuelgo y llamo al proveedor del sistema al teléfono oficial que ya tenía, no al que me dieron.', true, 'Correcto. Eres tú quien inicia la llamada, por un número que ya conocías.'],
+        ['Le pido su nombre y un número de ticket; si me los da, instalo.', false, 'Cualquier dato se inventa en el momento.']] },
+      { q: '2. Insiste: "Si cuelga, hoy mismo se suspende el sistema y perderán los datos". ¿Qué haces?', o: [
+        ['Cedo: no puedo arriesgar el cierre del mes.', false, 'La amenaza de un plazo inmediato es justo la señal de que algo no es real.'],
+        ['Mantengo la regla: la prisa y la amenaza son la señal. Cuelgo, llamo al proveedor por su número oficial y aviso al responsable.', true, 'Correcto. Los proveedores reales no cortan el servicio en minutos por una llamada.'],
+        ['Le doy acceso solo para "mirar", sin instalar nada permanente.', false, 'No existe "solo mirar": el acceso remoto ve todo lo que tienes abierto, incluidos correo, portales y banca.']] },
+      { q: '3. Imagina que ya instalaste el programa y esa persona está viendo y moviendo tu pantalla. ¿Qué haces en ese instante?', o: [
+        ['Desconecto el equipo de internet y de la red (cable y Wi-Fi) y aviso al responsable.', true, 'Correcto. Cortar la conexión es lo único que la detiene en el momento.'],
+        ['Cierro el programa e intento seguir trabajando.', false, 'Cerrar la ventana no quita lo instalado ni lo que ya copió.'],
+        ['Le pregunto qué está haciendo, para colaborar.', false, 'Mientras platicas, sigue dentro de tu equipo.']] },
+      { q: '4. ¿Qué se revisa después?', o: [
+        ['Se cambian, desde otro equipo, las contraseñas de lo que estaba abierto o guardado (correo, banca, portales, gestor), soporte revisa qué quedó instalado y se avisa a los clientes cuyas e.firmas o datos estaban accesibles.', true, 'Correcto. Se asume que vio todo lo que estaba al alcance de ese equipo.'],
+        ['Nada: solo estuvo tres minutos.', false, 'Tres minutos bastan para copiar archivos o instalar un acceso permanente.'],
+        ['Se reinstala el programa de acceso remoto para dejarlo "oficial".', false, 'Eso le deja la puerta abierta a quien ya entró.']] },
+      { q: '5. ¿Qué regla queda en el despacho?', o: [
+        ['Nadie instala programas ni da acceso remoto por una llamada o un mensaje; si hace falta soporte, lo inicia el despacho llamando al proveedor oficial.', true, 'Correcto. Una regla simple que cualquiera puede aplicar sin pedir permiso.'],
+        ['Solo el titular puede atender llamadas de soporte.', false, 'Pone todo el riesgo en una persona y no resuelve el problema: él también puede ser engañado.'],
+        ['Pedirle a los proveedores que ya no llamen nunca.', false, 'No controlas quién llama. Lo que controlas es qué haces cuando llaman.']] }
+    ],
+    lleva: ['Nadie instala un programa ni da acceso remoto por una llamada.', 'Cuelga y llama tú al teléfono oficial que ya tenías.', 'Si ya pasó: desconecta, cambia contraseñas desde otro equipo y avisa.'] },
+
+  { id: 'cfdi', t: 'El CFDI que se veía perfecto', tipo: 'Factura falsa', min: 6, mod: 9,
+    d: 'Un cliente quiere registrar una factura de $240,000 de un proveedor nuevo, sin entregables.',
+    nota: 'Escenario fiscal: el criterio de cada caso lo define el contador del despacho.',
+    intro: 'Escenario ficticio. Un cliente (una constructora) te manda el PDF de una factura de $240,000 de un proveedor nuevo por "servicios de consultoría". Se ve impecable: logotipo, código QR, folios. El cliente quiere deducirla y pagarla hoy.',
+    pasos: [
+      { q: '1. Antes de registrarla, ¿qué haces?', o: [
+        ['La registro: trae logotipo, QR y todos los datos.', false, 'Un PDF con buena apariencia se fabrica con facilidad.'],
+        ['Valido el CFDI en la consulta de verificación del SAT con el folio fiscal, el RFC del emisor y del receptor y el total, y confirmo que esté vigente.', true, 'Correcto. Se valida en la fuente, no a simple vista.'],
+        ['Le pregunto al cliente si el proveedor le cayó bien.', false, 'La simpatía no valida un comprobante.']] },
+      { q: '2. El CFDI sí aparece vigente. ¿Es suficiente?', o: [
+        ['Sí: si el SAT lo reconoce, no hay problema.', false, 'Que el CFDI exista no demuestra que el servicio ocurrió. Desde la reforma de 2026, el CFDI debe amparar operaciones reales (art. 29-A del CFF).'],
+        ['No: también conviene tener evidencia de que la operación fue real, como contrato, entregables, correos, comprobante de pago y quién prestó el servicio.', true, 'Correcto. La evidencia de la operación es lo que se pide cuando la autoridad verifica.'],
+        ['Sí, siempre que se pague por transferencia.', false, 'Una transferencia prueba un pago, no que el servicio se haya prestado.']] },
+      { q: '3. El proveedor es nuevo, su domicilio es una oficina virtual y no hay ningún entregable. Consultas el listado del artículo 69-B y no aparece. ¿Qué concluyes?', o: [
+        ['Que todo está bien: no está en la lista.', false, 'No estar en el listado no prueba que la operación sea real. El listado solo incluye a quienes el SAT ya identificó.'],
+        ['Que el riesgo sigue. Documento lo que falta, le explico al cliente el riesgo y decido con el contador si se registra.', true, 'Correcto. Sin evidencia de la operación, el riesgo es del cliente y del despacho.'],
+        ['Que debo registrarla de todos modos, porque el cliente lo pide.', false, 'Dar efectos fiscales a un CFDI sin respaldo puede traer consecuencias para quien lo hace, incluido el despacho.']] },
+      { q: '4. El cliente presiona: "Todo mundo lo hace". ¿Qué le dices?', o: [
+        ['Que es su decisión y que de todos modos la firmas.', false, 'La firma del contador no traslada el riesgo: lo comparte.'],
+        ['Que con la reforma de 2026, dar efectos fiscales a un CFDI falso puede traer la restricción del sello y, según el caso, consecuencias penales; por eso sin evidencia no lo registras hasta revisarlo con el contador.', true, 'Correcto. Explicas el riesgo con hechos, sin sermón, y propones el camino seguro.'],
+        ['Dejas de atenderlo sin dar explicaciones.', false, 'Sin explicación se pierde al cliente y no se resuelve nada. El camino es explicar y proponer.']] }
+    ],
+    lleva: ['El CFDI se valida en la fuente, no por su apariencia.', 'Vigente no es lo mismo que real: se guarda evidencia de la operación.', 'Ante la duda, se revisa con el contador antes de registrar.'] }
+];
+
+/* Escenarios que se reutilizan de los módulos 4 y 9 */
+const SIMS_MOD = [
+  { id: 'rs', t: 'Ransomware en víspera de vencimientos', tipo: 'Ransomware', min: 8, mod: 4, d: 'Un archivo adjunto cifra la carpeta compartida un día antes de las declaraciones mensuales.', ext: 'rs' },
+  { id: 'sello', t: 'Un día sin sello', tipo: 'e.firma y sellos', min: 6, mod: 9, d: 'El sello de un cliente está restringido y su e.firma pudo haberse filtrado.', ext: 'sello' }
+];
+const SIMS_TODAS = SIMS.concat(SIMS_MOD);
+const simKey = s => s.ext ? s.ext : 's_' + s.id;
+SIMS.forEach(s => { ITEMS['s_' + s.id] = s.pasos.map(x => ({ q: x.q, o: x.o.map(y => y[0]), c: x.o.findIndex(y => y[1]), fb: k => x.o[k][2] })); });
+
+/* Cuántos pasos acertó la persona en una simulación (último intento) */
+function simAvance(p, s) {
+  const k = simKey(s), it = ITEMS[k] || [], r = (p && p.ej && p.ej[k] && p.ej[k].r) || [];
+  const resp = r.filter(v => v != null).length;
+  return { n: it.length, resp, ok: it.filter((x, i) => r[i] != null && r[i] === x.c).length, hecha: it.length > 0 && resp === it.length };
+}
+const simsHechas = p => SIMS_TODAS.filter(s => simAvance(p, s).hecha).length;
+
+/* Pantalla: lista de simulaciones */
+V.simulaciones = () => {
+  if (T.sim) { const s = SIMS_TODAS.find(x => x.id === T.sim); if (s) return vSim(s); T.sim = null; }
+  const p = P();
+  const fila = s => { const a = simAvance(p, s); return `<button class="mod sim ${a.hecha ? 'hecho' : ''}" data-a="sim" data-v="${s.id}"><span class="mod-b"><span class="mod-n">${esc(s.tipo)} · ${s.min} min</span><b>${s.t}</b><em>${s.d}</em><span class="tags">${a.hecha ? pill(a.ok + ' de ' + a.n + ' decisiones acertadas', a.ok === a.n ? 'ok' : '') : a.resp ? pill('En curso: ' + a.resp + ' de ' + a.n) : ''}${s.mod ? pill('Tema del Módulo ' + s.mod) : ''}</span></span><span class="sim-go">${a.hecha ? 'Repetir' : a.resp ? 'Seguir' : 'Practicar'}</span></button>`; };
+  return `<h1>Simulaciones de ataques</h1>
+    <p class="lead">Practica qué hacer cuando ocurre, no solo cómo reconocerlo. Cada simulación es un caso de despacho con decisiones, y al final de cada decisión ves por qué conviene o no. Son <b>escenarios ficticios</b>: nada se envía a tu despacho ni a nadie.</p>
+    <p class="nota">Se pueden hacer solos o en grupo, con la pantalla compartida, durante la sesión en vivo. ${p ? `Llevas <b>${simsHechas(p)} de ${SIMS_TODAS.length}</b>.` : 'Si entras con tu alias, la app guarda tus resultados; sin alias también puedes practicar.'}</p>
+    <div class="mods sims">${SIMS_TODAS.map(fila).join('')}</div>`;
+};
+
+function simFin(s) {
+  return st => {
+    const n = ITEMS[simKey(s)].length;
+    if (s.ext === 'rs') { const extra = st.h - RS_MEJOR; return `<div class="grid3 res"><div class="tile ${st.ok === n ? 'ok' : ''}"><span>Decisiones acertadas</span><b>${st.ok} de ${n}</b></div><div class="tile"><span>Tu reloj: interrupción</span><b>${hTxt(st.h)}</b></div><div class="tile"><span>El mejor camino</span><b>${hTxt(RS_MEJOR)}</b></div></div><p>${extra > 0 ? `Tus decisiones sumaron <b>${hTxt(extra)}</b> de interrupción adicional.` : 'Seguiste el camino más corto: la interrupción que queda es la de restaurar.'} Las horas son ilustrativas: sirven para comparar decisiones, no son un pronóstico.</p>${simPie(s, 'En el Módulo 4 armas además el plan de respuesta de una página de tu despacho.')}`; }
+    if (s.ext === 'sello') { const extra = st.h - SELLO_MEJOR; return `<div class="grid3 res"><div class="tile ${st.ok === n ? 'ok' : ''}"><span>Decisiones acertadas</span><b>${st.ok} de ${n}</b></div><div class="tile"><span>Días que tu cliente no pudo facturar</span><b>${diasTxt(st.h)}</b></div><div class="tile"><span>El mejor camino</span><b>${diasTxt(SELLO_MEJOR)}</b></div></div><p>${extra > 0 ? `Tus decisiones sumaron <b>${diasTxt(extra)}</b> sin facturación para el cliente.` : 'Seguiste el camino más corto.'} Los días son ilustrativos.</p>${simPie(s, 'El procedimiento completo está en el Módulo 9 y en el anexo 5 del kit.')}`; }
+    const r = st.ok / n;
+    return `<div class="grid3 res"><div class="tile ${st.ok === n ? 'ok' : ''}"><span>Decisiones acertadas</span><b>${st.ok} de ${n}</b></div></div>
+      <p>${r === 1 ? 'Resolviste el caso sin errores.' : r >= .6 ? 'Buen resultado: repasa las decisiones que fallaste, porque cada una se explica al responder.' : 'Este caso es difícil justo porque se parece a la vida real. Repítelo: la segunda vez se queda.'}</p>
+      <div class="clave"><b>Lo que te llevas</b><ul>${s.lleva.map(x => `<li>${x}</li>`).join('')}</ul></div>${s.nota ? `<p class="nota">${s.nota}</p>` : ''}${simPie(s)}`;
+  };
+}
+function simPie(s, extra) {
+  return `${extra ? `<p class="nota">${extra}</p>` : ''}<div class="row end"><button class="btn" data-a="simsalir">Ver todas las simulaciones</button><button class="btn" data-a="strein">Repetir</button>${s.mod ? `<button class="btn p" data-a="simmod" data-v="${s.mod}">Ir al Módulo ${s.mod}</button>` : ''}</div>`;
+}
+function vSim(s) {
+  const k = simKey(s), fin = simFin(s), intro = s.ext === 'rs' ? RANSOM.intro : s.ext === 'sello' ? SELLO.intro : s.intro;
+  const extra = s.ext === 'rs' ? { extra: z => `<p class="reloj" title="Horas de interrupción acumuladas">Reloj: <b>${hTxt(z.h)}</b> de interrupción</p>` } : s.ext === 'sello' ? { extra: z => `<p class="reloj" title="Días sin facturar acumulados">Sin facturar: <b>${diasTxt(z.h)}</b></p>` } : {};
+  return `<p><button class="lnk" data-a="simsalir">← Todas las simulaciones</button></p>
+    <header class="mod-head"><div><p class="eyebrow">${esc(s.tipo)} · ${s.min} min</p><h1>${s.t}</h1><p class="nota">Escenario ficticio de capacitación. ${P() ? 'Tus decisiones se guardan con tu alias.' : 'Sin alias no se guardan resultados.'}</p></div></header>
+    <div class="card ejercicio"><p class="escenario">${intro}</p>${pasos(k, ITEMS[k], fin, Object.assign({ bien: 'Buena decisión.', mal: 'Hay una opción mejor.' }, extra))}</div>`;
+}
+
+/* Entrada visible desde Inicio (con o sin alias) */
+function simCard(p) {
+  const n = p ? simsHechas(p) : 0;
+  return `<a class="sim-banda" href="#simulaciones"><span class="sim-ic" aria-hidden="true">${ILUS.sim || ''}</span><span class="sim-tx"><b>Simulaciones de ataques</b><span>${SIMS_TODAS.length} casos para practicar qué hacer cuando pasa: fraude por correo, voz clonada, WhatsApp robado, ransomware y más. No necesitas alias.</span></span><span class="sim-go">${n ? n + ' de ' + SIMS_TODAS.length + ' · seguir' : 'Practicar'}</span></a>`;
+}
 
 /* ===== Resultados para el Equipo DELTA: reporte colectivo del despacho y reporte individual por alias ===== */
 const pctTxt = (a, n) => n ? Math.round(a / n * 100) + '%' : '—';
@@ -3465,7 +3782,7 @@ const _rEj = (p, k) => (p.ej && p.ej[k] && p.ej[k].r) || [];
 const _aciertos = (p, k) => _rEj(p, k).filter((v, i) => v != null && ITEMS[k] && ITEMS[k][i] && v === ITEMS[k][i].c).length;
 const SELLOS = [
   { id: 'folio', t: 'Primer folio', g: 'folio', d: 'Contestaste el quiz inicial.', ok: p => !!p.quizInicial },
-  { id: 'ojo', t: 'Ojo de auditor', g: 'ojo', d: 'Clasificaste bien 11 o más mensajes en el simulador del Módulo 1.', ok: (p, st) => st.ph.ok >= 11 },
+  { id: 'ojo', t: 'Ojo de auditor', g: 'ojo', d: 'Clasificaste bien 15 o más de los ' + CORREOS.length + ' mensajes en el simulador del Módulo 1.', ok: (p, st) => st.ph.ok >= 15 },
   { id: 'calma', t: 'Sangre fría', g: 'reloj', d: 'Tomaste casi todas las decisiones correctas en el simulacro de ransomware.', ok: (p, st) => st.rs.completo && st.rs.ok >= ITEMS.rs.length - 1 },
   { id: 'tachon', t: 'Tachón perfecto', g: 'tachon', d: 'Anonimizaste todos los datos sensibles sin tachar de más.', ok: (p, st) => !!st.an && st.an.ok === st.an.n && st.an.sobra === 0 },
   { id: 'criterio', t: 'IA con criterio', g: 'chat', d: 'Acertaste 8 o más casos de "así sí o así no" con la IA.', ok: (p, st) => st.ej8.ok >= 8 },
@@ -3717,7 +4034,10 @@ const ACC = {
     render();
   },
   strein: () => { T.st = null; render(); },
-  rescate: () => { T.mod = T.quiz = T.ph = T.st = T.conf = T.repaso = T.reto = T.vista = null; location.hash = 'inicio'; render(); },
+  sim: v => { T.sim = v; T.st = null; render(); arriba(); },
+  simsalir: () => { T.sim = null; T.st = null; render(); arriba(); },
+  simmod: v => { T.sim = null; T.st = null; ACC.mod(v); if (location.hash !== '#capacitacion') location.hash = 'capacitacion'; },
+  rescate: () => { T.sim = null; T.mod = T.quiz = T.ph = T.st = T.conf = T.repaso = T.reto = T.vista = null; location.hash = 'inicio'; render(); },
   selrev: v => { const z = T[v]; z.rev = true; regEj(v, null, Object.assign({}, z.m)); render(); },
   selre: v => { T[v] = null; render(); },
   vista: v => { T.vista = v || null; T.capr = null; if (!v) { T.reto = null; T.st = null; } render(); arriba(); },
@@ -3814,7 +4134,7 @@ document.addEventListener('change', e => {
   }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'in-codigo') ACC.unir(); if (e.key === 'Enter' && e.target.id === 'in-alias') ACC.alias(); if (e.key === 'Enter' && e.target.id === 'in-acceso') ACC.acceso(); if (e.key === 'Escape' && document.getElementById('modal').className === 'on') ACC.mcerrar(); });
-window.addEventListener('hashchange', () => { T.confirm = null; if (location.hash !== '#aprender') { T.vista = null; } render(); arriba(); });
+window.addEventListener('hashchange', () => { T.confirm = null; if (location.hash !== '#simulaciones') T.sim = null; if (location.hash !== '#aprender') { T.vista = null; } render(); arriba(); });
 window.addEventListener('afterprint', () => { document.getElementById('print-area').innerHTML = ''; });
 (function entrarPorEnlace() {
   const m = (location.search || '').match(/[?&]d=(D-[A-Z0-9]{4})\b/i); if (!m) return;

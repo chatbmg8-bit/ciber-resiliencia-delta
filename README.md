@@ -33,7 +33,7 @@ Los datos que ya capturó cada persona no se borran al actualizar.
 
 ## Carpeta `fuente`
 
-El código por partes (`content.js` contenido, `core.js` cálculos, `views.js` pantallas, `aprendizaje.js` Módulo 8 y Seguir aprendiendo, `fiscal_contenido.js` contenido fiscal (normas, e.firmas, TI, Módulo 9, propuesta), `fiscal.js` sus pantallas, `resultados.js` reportes del equipo, `main.js` acciones, `style.css` estilos). `python3 build.py` los une en `dist/index.html`. Solo hace falta para editar a fondo; para usar la app basta `index.html`.
+El código por partes (`content.js` contenido, `core.js` cálculos, `views.js` pantallas, `aprendizaje.js` Módulo 8 y Seguir aprendiendo, `fiscal_contenido.js` contenido fiscal (normas, e.firmas, TI, Módulo 9, propuesta), `fiscal.js` sus pantallas, `simulaciones.js` sección fija de simulaciones de ataques, `resultados.js` reportes del equipo, `main.js` acciones, `style.css` estilos). `python3 build.py` los une en `dist/index.html`. Solo hace falta para editar a fondo; para usar la app basta `index.html`.
 
 ## Instalable y sin conexión
 

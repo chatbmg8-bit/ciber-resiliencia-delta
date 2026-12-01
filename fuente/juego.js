@@ -3,7 +3,7 @@ const _rEj = (p, k) => (p.ej && p.ej[k] && p.ej[k].r) || [];
 const _aciertos = (p, k) => _rEj(p, k).filter((v, i) => v != null && ITEMS[k] && ITEMS[k][i] && v === ITEMS[k][i].c).length;
 const SELLOS = [
   { id: 'folio', t: 'Primer folio', g: 'folio', d: 'Contestaste el quiz inicial.', ok: p => !!p.quizInicial },
-  { id: 'ojo', t: 'Ojo de auditor', g: 'ojo', d: 'Clasificaste bien 11 o más mensajes en el simulador del Módulo 1.', ok: (p, st) => st.ph.ok >= 11 },
+  { id: 'ojo', t: 'Ojo de auditor', g: 'ojo', d: 'Clasificaste bien 15 o más de los ' + CORREOS.length + ' mensajes en el simulador del Módulo 1.', ok: (p, st) => st.ph.ok >= 15 },
   { id: 'calma', t: 'Sangre fría', g: 'reloj', d: 'Tomaste casi todas las decisiones correctas en el simulacro de ransomware.', ok: (p, st) => st.rs.completo && st.rs.ok >= ITEMS.rs.length - 1 },
   { id: 'tachon', t: 'Tachón perfecto', g: 'tachon', d: 'Anonimizaste todos los datos sensibles sin tachar de más.', ok: (p, st) => !!st.an && st.an.ok === st.an.n && st.an.sobra === 0 },
   { id: 'criterio', t: 'IA con criterio', g: 'chat', d: 'Acertaste 8 o más casos de "así sí o así no" con la IA.', ok: (p, st) => st.ej8.ok >= 8 },

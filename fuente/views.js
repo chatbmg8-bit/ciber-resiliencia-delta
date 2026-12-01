@@ -1,11 +1,12 @@
 /* ===== Pantallas ===== */
 const NAV = {
-  despacho: [['inicio', 'Inicio'], ['capacitacion', 'Capacitación'], ['aprender', 'Seguir aprendiendo'], ['diagnostico', 'Diagnóstico'], ['reporte', 'Mi reporte'], ['encuesta', 'Encuesta']],
-  consultor: [['despachos', 'Despachos'], ['resultados', 'Resultados'], ['proceso', 'Proceso clave'], ['inventario', 'Inventario'], ['oportunidades', 'Oportunidades'], ['propuesta', 'Propuesta'], ['tablero', 'Tablero'], ['datos', 'Datos']]
+  despacho: [['inicio', 'Inicio'], ['capacitacion', 'Capacitación'], ['simulaciones', 'Simulaciones'], ['aprender', 'Seguir aprendiendo'], ['diagnostico', 'Diagnóstico'], ['reporte', 'Mi reporte'], ['encuesta', 'Encuesta']],
+  consultor: [['despachos', 'Despachos'], ['resultados', 'Resultados'], ['proceso', 'Proceso clave'], ['inventario', 'Inventario'], ['oportunidades', 'Oportunidades'], ['propuesta', 'Propuesta'], ['tablero', 'Tablero'], ['datos', 'Datos'], ['simulaciones', 'Simulaciones']]
 };
 function ruta() {
   const h = (location.hash || '').replace('#', '');
   if (h === 'efirmas' || h === 'ti') { if (S.ui.modo !== 'despacho') { S.ui.modo = 'despacho'; save(); } return 'diagnostico'; }
+  if (h === 'simulaciones') return h; // pública: no cambia el modo (despacho o equipo)
   for (const m of ['despacho', 'consultor']) if (NAV[m].some(x => x[0] === h)) {
     if (m === 'consultor' && !accesoOk()) { S.ui.modo = 'despacho'; save(); setTimeout(pedirAcceso, 0); return 'inicio'; }
     if (S.ui.modo !== m) { S.ui.modo = m; save(); } return h;
@@ -29,7 +30,7 @@ const gpill = g => pill('Gravedad ' + g, 'g-' + g);
 const sem = (s, p) => `<span class="sem sem-${s}"><i></i>${SEM_TXT[s]}${p == null ? '' : ' · ' + Math.round(p) + '%'}</span>`;
 const pd = v => (v === '' || v == null) ? `<span class="tag-pd">${POR_DEFINIR}</span>` : esc(v);
 const blanco = v => (v === '' || v == null) ? '<span class="linea">por capturar</span>' : esc(v);
-const fuentesHTML = ks => ks.length ? `<div class="fuentes"><b>Fuentes</b><ul>${ks.map(k => `<li>${esc(FUENTES[k].t)}. <a href="${FUENTES[k].u}" target="_blank" rel="noopener">${FUENTES[k].u}</a></li>`).join('')}</ul><small>Contenido contrastado con estas fuentes el 12 de noviembre de 2026.</small></div>` : '';
+const fuentesHTML = ks => ks.length ? `<div class="fuentes"><b>Fuentes</b><ul>${ks.map(k => `<li>${esc(FUENTES[k].t)}. <a href="${FUENTES[k].u}" target="_blank" rel="noopener">${FUENTES[k].u}</a></li>`).join('')}</ul><small>Contenido contrastado con estas fuentes entre el 12 de noviembre y el 1 de diciembre de 2026.</small></div>` : '';
 const sinDespacho = () => `<div class="card aviso"><h2>Primero elige tu despacho</h2><p>Ve a <a href="#inicio">Inicio</a> y escribe el código que te dio el Equipo DELTA.</p></div>`;
 
 /* --- Marco --- */
@@ -56,13 +57,14 @@ function navEstado(id) {
   const d = D(); if (!d) return '';
   if (id === 'capacitacion') { const p = P(); if (!p) return ''; const n = MINIMA.filter(x => pasoHecho(p, x)).length; return `<span class="st ${n === MINIMA.length ? 'ok' : ''}" title="Pasos de la ruta mínima">${n}/${MINIMA.length}</span>`; }
   if (id === 'diagnostico') { const n = contestadas(diag(d.id).resp), ok = diagListo(d.id) && efListo(d.id); return n ? `<span class="st ${ok ? 'ok' : ''}" title="Diagnóstico: madurez${ok ? ', e.firmas y sellos' : ''}">${ok ? '✓' : n + '/' + DIAG.length}</span>` : ''; }
+  if (id === 'simulaciones') { const p = P(); const n = p ? simsHechas(p) : 0; return n ? `<span class="st ${n === SIMS_TODAS.length ? 'ok' : ''}" title="Simulaciones hechas">${n}/${SIMS_TODAS.length}</span>` : ''; }
   if (id === 'encuesta') return (S.encuesta[d.id] || {}).ts ? '<span class="st ok">✓</span>' : '';
   return '';
 }
 function marco(r) {
   const ds = Object.values(S.despachos), d = D(), p = P(), cons = S.ui.modo === 'consultor';
   return `<header class="top"><div class="wrap topin">
-    <button class="saltar" data-a="saltar">Saltar al contenido</button><a class="brand" href="#${NAV[S.ui.modo][0][0]}" aria-label="Ciber Resiliencia como Servicio, inicio"><span class="logo">${LOGO}</span><span class="brand-tx"><b><span class="b-l">Ciber Resiliencia como Servicio</span><span class="b-s">Ciber Resiliencia</span></b><em>Despachos contables · Equipo DELTA</em></span></a>
+    <button class="saltar" data-a="saltar">Saltar al contenido</button><a class="brand" href="#${NAV[S.ui.modo][0][0]}"><span class="logo">${LOGO}</span><span class="brand-tx"><b><span class="b-l">Ciber Resiliencia como Servicio</span><span class="b-s">Ciber Resiliencia</span></b><em>Despachos contables · Equipo DELTA</em></span></a>
     <div class="ctl">${cons
       ? `<span class="modo-c">Equipo DELTA</span><select id="sel-despacho" data-c="did" aria-label="Despacho activo"><option value="">${ds.length ? 'Elige un despacho' : 'Sin despachos'}</option>${ds.map(x => `<option value="${esc(x.id)}"${x.id === S.ui.did ? ' selected' : ''}>${esc(x.nombre)}</option>`).join('')}</select><button class="btn sm" data-a="modo" data-v="despacho">Ver como despacho</button>`
       : `${p ? chipPuntos(p) : ''}${d ? `<span class="quien"><b>${esc(d.nombre)}</b>${p ? ' · ' + esc(p.alias) : ''}</span>` : ''}`}
@@ -82,7 +84,7 @@ const sobreServicio = () => `<details class="sobre"><summary>Sobre el servicio: 
   <div class="grid2">
     <div class="card"><h2>Qué recibe tu despacho</h2><ul class="lista">
       <li><b>Capacitación práctica</b> para dueños y colaboradores, con evaluación antes y después.</li>
-      <li><b>Diagnóstico de madurez</b> en seis áreas y revisión del proceso de documentos fiscales.</li>
+      <li><b>Diagnóstico de madurez</b> en ocho áreas y revisión del proceso de documentos fiscales.</li>
       <li><b>Reporte para el dueño o socio</b>, en términos de riesgo, costo y continuidad, con un plan de 30 días con responsables y fechas.</li>
       <li><b>Kit del despacho:</b> plan de respuesta, controles prioritarios, procedimiento de recuperación y política de uso de IA.</li></ul>
       <p class="nota">Sin costo durante el piloto académico.</p></div>
@@ -90,7 +92,7 @@ const sobreServicio = () => `<details class="sobre"><summary>Sobre el servicio: 
       <tr><th>Antes de la sesión</th><td>≈ 27 min por persona</td><td>Autoevaluación, quiz inicial y Módulo 1 con el simulador de mensajes fraudulentos, cada quien por su cuenta</td></tr>
       <tr><th>Sesión en vivo</th><td>60 min, por videollamada</td><td>Phishing y fraude fiscal, simulacro de ransomware y uso de IA, en equipo</td></tr>
       <tr><th>Después de la sesión</th><td>≈ 12 min por persona</td><td>Módulo 8: ejemplos de buen y mal uso de la IA</td></tr>
-      <tr><th>Antes de la reunión de entrega</th><td>≈ 11 min por persona</td><td>Repaso de lo esencial y quiz final. El dueño o socio contesta además el diagnóstico en tres partes y la calculadora (≈ 35 min; la parte de TI la puede contestar su soporte técnico)</td></tr>
+      <tr><th>Antes de la reunión de entrega</th><td>≈ 11 min por persona</td><td>Repaso de lo esencial y quiz final. El dueño o socio contesta además el diagnóstico en tres partes y la calculadora (≈ 40 min; la parte de TI la puede contestar su soporte técnico)</td></tr>
       <tr><th>Reunión de entrega</th><td>45 min, por videollamada</td><td>Con el dueño o socio: reporte, plan de 30 días, prueba de restauración y encuesta</td></tr>
       <tr><th>Complementario</th><td>≈ 40 min, opcional</td><td>Módulos 2, 3, 7 y 9 (sellos, e.firma y facturas apócrifas), a su ritmo durante la semana</td></tr></tbody></table><p class="nota">Todo se hace a distancia. No hace falta instalar nada. Lo obligatorio por persona suma unos 48 minutos, más la sesión en vivo. Después siguen los retos de repaso y la biblioteca, en Seguir aprendiendo.</p></div>
   </div>
@@ -101,12 +103,14 @@ V.inicio = () => {
   const d = D(), p = P();
   if (!d) return `<section class="franja">${heroBienvenida(LEMA, 'Cada tema parte de lo que le importa a tu despacho: tus clientes, tus ingresos, tu reputación y tus obligaciones fiscales. No necesitas conocimientos técnicos.')}
     <div class="card unir"><h2>Para empezar, escribe el código de tu despacho</h2><p>Viene en el mensaje del Equipo DELTA. Tiene esta forma: D-AB12. Si abriste la app desde el enlace del mensaje, este paso no aparece.</p><div class="row"><input id="in-codigo" placeholder="D-____" autocomplete="off" aria-label="Código del despacho" style="max-width:200px"><button class="btn p" data-a="unir">Entrar</button></div></div></section>
+    ${simCard()}
     ${sobreServicio()}`;
-  if (!p) return `<section class="franja">${heroBienvenida('Bienvenida y bienvenido a la capacitación de ' + esc(d.nombre), 'Unos 50 minutos por tu cuenta, en pasos cortos, más unos 30 en la sesión en vivo. Cada paso suma puntos y algunos te dan sellos para tu libreta.')}${vAlias(d)}</section>${dueno(d)}${sobreServicio()}`;
+  if (!p) return `<section class="franja">${heroBienvenida('Bienvenida y bienvenido a la capacitación de ' + esc(d.nombre), 'Unos 50 minutos por tu cuenta, en pasos cortos, más unos 30 en la sesión en vivo. Cada paso suma puntos y algunos te dan sellos para tu libreta.')}${vAlias(d)}</section>${simCard()}${dueno(d)}${sobreServicio()}`;
   const hechos = MINIMA.filter(x => pasoHecho(p, x)).length, total = MINIMA.length, sig = siguiente(p), compH = COMPL.filter(x => pasoHecho(p, x)).length;
   const minRest = MINIMA.filter(x => !pasoHecho(p, x)).reduce((a, x) => a + pasoMin(x), 0);
   return `<section class="franja">${heroParticipante(d, p)}
     ${sigueBloque(p)}</section>
+    ${simCard(p)}
     ${libretaResumen(p)}
     <h2 class="sep">Tu ruta <small>ruta mínima ${hechos} de ${total} · complementario ${compH} de ${COMPL.length}</small></h2>
     <div class="etapas">${RUTA.map(([et, xs0, comp]) => { const xs = PASOS_RUTA.filter(x => x.et === et), n = xs.filter(x => pasoHecho(p, x)).length; return `<div class="etapa ${comp ? 'comp' : ''}"><h3>${comp ? 'Complementario' : et}<span>${n}/${xs.length}</span></h3>${comp ? '<p class="mini">A tu ritmo, durante la semana. Profundiza; no es requisito.</p>' : ''}${xs.map(x => { const ok = pasoHecho(p, x); return `<button class="paso-r ${ok ? 'ok' : x === sig ? 'ya' : ''}" data-a="paso" data-v="${x.t}:${x.v}"${x.v === 'quizFinal' && !p.quizInicial ? ' disabled title="Primero el quiz inicial"' : ''}><i></i><span>${pasoTxt(x)}<em>${pasoMin(x)} min</em></span></button>`; }).join('')}</div>`; }).join('')}</div>
@@ -122,10 +126,10 @@ function dueno(d) {
   const n = contestadas(diag(d.id).resp), e = S.encuesta[d.id] || {}, k = kit(d.id), cm = compromisos(d.id).length, ne = contestadas(efirma(d.id).resp), nt = contestadas(tiDe(d.id).resp);
   const ics = { diagnostico: 'diag', efirmas: 'efirmas', ti: 'ti', capacitacion: 'calc', reporte: 'reporte', encuesta: 'encuesta' };
   const b = (h, num, t, s, m, ok, extra) => `<a class="big ${ok ? 'ok' : ''}" href="#${h}"${extra || ''}><span class="big-ic">${ILUS[ics[h]]}</span><b><span class="nn">${num}</span> ${t}</b><span>${s}</span><span class="meta-b ${ok ? 'ok' : ''}">${m}</span></a>`;
-  return `<div><h2>Para el dueño o socio</h2><p class="nota" style="margin:4px 0 12px">Lo contesta una sola persona por despacho, en este orden. Los cuatro primeros, <b>antes</b> de la reunión de entrega (unos 35 minutos); los dos últimos, <b>en</b> la reunión. Al terminar cada uno, la app te muestra un código para enviarlo al Equipo DELTA.</p><div class="dueno">
-    ${b('diagnostico', 1, 'Diagnóstico de madurez', DIAG.length + ' preguntas sobre cómo opera hoy el despacho. Unos 17 min.', diagListo(d.id) ? '✓ Completo' : n ? n + ' de ' + DIAG.length + ' contestadas →' : 'Empezar →', diagListo(d.id))}
-    ${b('efirmas', 2, 'e.firmas y sellos de clientes', 'Cómo se guardan y quién puede abrirlas. Sin RFC ni nombres. Unos 5 min.', efListo(d.id) ? '✓ Completo' : ne ? ne + ' de ' + EF_PREG.length + ' →' : 'Empezar →', efListo(d.id))}
-    ${b('ti', 3, 'Tecnología (TI)', 'Lo contesta quien da soporte técnico; si es externo, ahí está el enlace para enviárselo. Unos 6 min.', tiListo(d.id) ? '✓ Completo' : nt ? nt + ' de ' + TI_PREG.length + ' →' : 'Empezar o enviar →', tiListo(d.id))}
+  return `<div><h2>Para el dueño o socio</h2><p class="nota" style="margin:4px 0 12px">Lo contesta una sola persona por despacho, en este orden. Los cuatro primeros, <b>antes</b> de la reunión de entrega (unos 40 minutos); los dos últimos, <b>en</b> la reunión. Al terminar cada uno, la app te muestra un código para enviarlo al Equipo DELTA.</p><div class="dueno">
+    ${b('diagnostico', 1, 'Diagnóstico de madurez', DIAG.length + ' preguntas sobre cómo opera hoy el despacho. Unos 20 min.', diagListo(d.id) ? '✓ Completo' : n ? n + ' de ' + DIAG.length + ' contestadas →' : 'Empezar →', diagListo(d.id))}
+    ${b('efirmas', 2, 'e.firmas y sellos de clientes', 'Cómo se guardan y quién puede abrirlas. Sin RFC ni nombres. Unos 6 min.', efListo(d.id) ? '✓ Completo' : ne ? ne + ' de ' + EF_PREG.length + ' →' : 'Empezar →', efListo(d.id))}
+    ${b('ti', 3, 'Tecnología (TI)', 'Lo contesta quien da soporte técnico; si es externo, ahí está el enlace para enviárselo. Unos 9 min.', tiListo(d.id) ? '✓ Completo' : nt ? nt + ' de ' + TI_PREG.length + ' →' : 'Empezar o enviar →', tiListo(d.id))}
     ${b('capacitacion', 4, 'Calculadora de costo', 'Cuánto le costaría al despacho un día sin operar. 8 min, con sus propios números.', calcListo(k.calculadora) ? '✓ Capturada' : 'Capturar →', calcListo(k.calculadora), ' data-a="calc"')}
     ${b('reporte', 5, 'Mi reporte y plan de 30 días', 'En la reunión: hallazgos, qué te ayudamos a cumplir, plan con responsables y fechas, y kit.', cm ? '✓ ' + cm + ' acciones en el plan' : n ? 'Ver reporte →' : 'Se arma con el diagnóstico', !!cm)}
     ${b('encuesta', 6, 'Encuesta', 'Tres minutos, al cerrar la reunión de entrega.', e.ts ? '✓ Enviada' : 'Contestar →', !!e.ts)}</div></div>`;

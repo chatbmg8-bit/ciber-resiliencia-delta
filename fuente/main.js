@@ -171,7 +171,10 @@ const ACC = {
     render();
   },
   strein: () => { T.st = null; render(); },
-  rescate: () => { T.mod = T.quiz = T.ph = T.st = T.conf = T.repaso = T.reto = T.vista = null; location.hash = 'inicio'; render(); },
+  sim: v => { T.sim = v; T.st = null; render(); arriba(); },
+  simsalir: () => { T.sim = null; T.st = null; render(); arriba(); },
+  simmod: v => { T.sim = null; T.st = null; ACC.mod(v); if (location.hash !== '#capacitacion') location.hash = 'capacitacion'; },
+  rescate: () => { T.sim = null; T.mod = T.quiz = T.ph = T.st = T.conf = T.repaso = T.reto = T.vista = null; location.hash = 'inicio'; render(); },
   selrev: v => { const z = T[v]; z.rev = true; regEj(v, null, Object.assign({}, z.m)); render(); },
   selre: v => { T[v] = null; render(); },
   vista: v => { T.vista = v || null; T.capr = null; if (!v) { T.reto = null; T.st = null; } render(); arriba(); },
@@ -268,7 +271,7 @@ document.addEventListener('change', e => {
   }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'in-codigo') ACC.unir(); if (e.key === 'Enter' && e.target.id === 'in-alias') ACC.alias(); if (e.key === 'Enter' && e.target.id === 'in-acceso') ACC.acceso(); if (e.key === 'Escape' && document.getElementById('modal').className === 'on') ACC.mcerrar(); });
-window.addEventListener('hashchange', () => { T.confirm = null; if (location.hash !== '#aprender') { T.vista = null; } render(); arriba(); });
+window.addEventListener('hashchange', () => { T.confirm = null; if (location.hash !== '#simulaciones') T.sim = null; if (location.hash !== '#aprender') { T.vista = null; } render(); arriba(); });
 window.addEventListener('afterprint', () => { document.getElementById('print-area').innerHTML = ''; });
 (function entrarPorEnlace() {
   const m = (location.search || '').match(/[?&]d=(D-[A-Z0-9]{4})\b/i); if (!m) return;
