@@ -80,43 +80,86 @@ const vAlias = d => { const ps = participantesDe(d.id); return `<div class="card
   <div class="row"><input id="in-alias" placeholder="Alias" maxlength="30" aria-label="Alias" autocomplete="off"><button class="btn p" data-a="alias">Empezar</button></div>
   <details class="rec"><summary>¿Cambiaste de dispositivo o se borró tu avance?</summary><p class="mini">Pega aquí un mensaje de resultados que hayas enviado al Equipo DELTA (empieza con DELTA1). Tu avance vuelve y continúas con tu alias.</p><textarea id="in-rec" rows="3" placeholder="Pega aquí tu mensaje de resultados"></textarea><div class="row end"><button class="btn sm" data-a="recuperar">Recuperar mi avance</button></div></details>
   ${ps.length ? `<p class="mini">¿Ya empezaste en este dispositivo? Continúa con tu alias:</p><div class="row">${ps.map(x => `<button class="chip" data-a="pid" data-v="${x.id}">${esc(x.alias)}</button>`).join('')}</div>` : ''}</div>`; };
-const sobreServicio = () => `<details class="sobre"><summary>Sobre el servicio: qué recibe el despacho y cuánto tiempo toma</summary>
-  <div class="grid2">
-    <div class="card"><h2>Qué recibe tu despacho</h2><ul class="lista">
+const sobreServicio = () => `<section class="servicio" id="servicio" aria-labelledby="h-servicio">
+  <h2 id="h-servicio" tabindex="-1">Sobre el servicio</h2>
+  <p class="lead">Esto es lo que recibe tu despacho y lo que te pedimos a cambio: tiempo. Todo se hace a distancia y sin instalar nada. <b>Sin costo durante el piloto académico.</b></p>
+  <div class="svc-t" role="list">
+    <div role="listitem"><b>≈ 50 min</b><span>por persona, a su ritmo, antes de la reunión de entrega</span></div>
+    <div role="listitem"><b>60 min</b><span>sesión en vivo por videollamada; ahí se hacen los módulos 4 y 6</span></div>
+    <div role="listitem"><b>≈ 40 min</b><span>del dueño o socio: diagnóstico, e.firmas, TI y calculadora</span></div>
+    <div role="listitem"><b>45 min</b><span>reunión de entrega con el dueño o socio</span></div></div>
+  <div class="card"><h2>Qué recibe tu despacho</h2><ul class="lista">
       <li><b>Capacitación práctica</b> para dueños y colaboradores, con evaluación antes y después.</li>
       <li><b>Diagnóstico de madurez</b> en ocho áreas y revisión del proceso de documentos fiscales.</li>
       <li><b>Reporte para el dueño o socio</b>, en términos de riesgo, costo y continuidad, con un plan de 30 días con responsables y fechas.</li>
-      <li><b>Kit del despacho:</b> plan de respuesta, controles prioritarios, procedimiento de recuperación y política de uso de IA.</li></ul>
-      <p class="nota">Sin costo durante el piloto académico.</p></div>
-    <div class="card"><h2>Cuánto tiempo toma</h2><table class="t"><tbody>
+      <li><b>Kit del despacho:</b> plan de respuesta, controles prioritarios, procedimiento de recuperación y política de uso de IA.</li></ul></div>
+  <details><summary>Ver el tiempo etapa por etapa</summary>
+    <div class="scroll"><table class="t"><tbody>
       <tr><th>Antes de la sesión</th><td>≈ 27 min por persona</td><td>Autoevaluación, quiz inicial y Módulo 1 con el simulador de mensajes fraudulentos, cada quien por su cuenta</td></tr>
       <tr><th>Sesión en vivo</th><td>60 min, por videollamada</td><td>Phishing y fraude fiscal, simulacro de ransomware y uso de IA, en equipo</td></tr>
       <tr><th>Después de la sesión</th><td>≈ 12 min por persona</td><td>Módulo 8: ejemplos de buen y mal uso de la IA</td></tr>
       <tr><th>Antes de la reunión de entrega</th><td>≈ 11 min por persona</td><td>Repaso de lo esencial y quiz final. El dueño o socio contesta además el diagnóstico en tres partes y la calculadora (≈ 40 min; la parte de TI la puede contestar su soporte técnico)</td></tr>
       <tr><th>Reunión de entrega</th><td>45 min, por videollamada</td><td>Con el dueño o socio: reporte, plan de 30 días, prueba de restauración y encuesta</td></tr>
-      <tr><th>Complementario</th><td>≈ 40 min, opcional</td><td>Módulos 2, 3, 7 y 9 (sellos, e.firma y facturas apócrifas), a su ritmo durante la semana</td></tr></tbody></table><p class="nota">Todo se hace a distancia. No hace falta instalar nada. Lo obligatorio por persona suma unos 48 minutos, más la sesión en vivo. Después siguen los retos de repaso y la biblioteca, en Seguir aprendiendo.</p></div>
-  </div>
-  <div class="card"><h2>Lo que incluye la suscripción</h2><p>Después del piloto, el programa completo se imparte en tres sesiones y sigue las seis funciones del NIST Cybersecurity Framework 2.0: gobernar, identificar, proteger, detectar, responder y recuperar.</p>
+      <tr><th>Complementario</th><td>≈ 45 min, opcional</td><td>Módulos 2, 3, 7 y 9 (sellos, e.firma y facturas apócrifas), a su ritmo durante la semana</td></tr></tbody></table></div><p class="nota">Todo se hace a distancia. No hace falta instalar nada. Lo obligatorio por persona suma unos 50 minutos, más la sesión en vivo. Después siguen los retos de repaso y la biblioteca, en Seguir aprendiendo.</p></details>
+  <details><summary>Lo que incluiría la suscripción después del piloto</summary>
+    <div><p>Después del piloto, el programa completo se imparte en tres sesiones y sigue las seis funciones del NIST Cybersecurity Framework 2.0: gobernar, identificar, proteger, detectar, responder y recuperar.</p>
     <div class="scroll"><table class="t"><thead><tr><th>Sesión</th><th>Duración</th><th>Temas</th></tr></thead><tbody>${PROGRAMA_SUSCRIPCION.map(x => `<tr><th>${x[0]}</th><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('')}</tbody></table></div>
-    ${fuentesHTML(['nist'])}</div></details>`;
+    ${fuentesHTML(['nist'])}</div></details></section>`;
 V.inicio = () => {
   const d = D(), p = P();
   if (!d) return `<section class="franja">${heroBienvenida(LEMA, 'Cada tema parte de lo que le importa a tu despacho: tus clientes, tus ingresos, tu reputación y tus obligaciones fiscales. No necesitas conocimientos técnicos.')}
     <div class="card unir"><h2>Para empezar, escribe el código de tu despacho</h2><p>Viene en el mensaje del Equipo DELTA. Tiene esta forma: D-AB12. Si abriste la app desde el enlace del mensaje, este paso no aparece.</p><div class="row"><input id="in-codigo" placeholder="D-____" autocomplete="off" aria-label="Código del despacho" style="max-width:200px"><button class="btn p" data-a="unir">Entrar</button></div></div></section>
+    ${caminoHTML(null)}
     ${simCard()}
     ${sobreServicio()}`;
-  if (!p) return `<section class="franja">${heroBienvenida('Bienvenida y bienvenido a la capacitación de ' + esc(d.nombre), 'Unos 50 minutos por tu cuenta, en pasos cortos, más unos 30 en la sesión en vivo. Cada paso suma puntos y algunos te dan sellos para tu libreta.')}${vAlias(d)}</section>${simCard()}${dueno(d)}${sobreServicio()}`;
+  if (!p) return `<section class="franja">${heroBienvenida('Te damos la bienvenida a la capacitación de ' + esc(d.nombre), 'Unos 50 minutos por tu cuenta, en pasos cortos, más unos 30 en la sesión en vivo. Cada paso suma puntos y algunos te dan sellos para tu libreta.')}${vAlias(d)}</section>${caminoHTML(null)}${simCard()}${sobreServicio()}${dueno(d)}`;
   const hechos = MINIMA.filter(x => pasoHecho(p, x)).length, total = MINIMA.length, sig = siguiente(p), compH = COMPL.filter(x => pasoHecho(p, x)).length;
   const minRest = MINIMA.filter(x => !pasoHecho(p, x)).reduce((a, x) => a + pasoMin(x), 0);
   return `<section class="franja">${heroParticipante(d, p)}
     ${sigueBloque(p)}</section>
+    ${caminoHTML(p)}
     ${simCard(p)}
     ${libretaResumen(p)}
-    <h2 class="sep">Tu ruta <small>ruta mínima ${hechos} de ${total} · complementario ${compH} de ${COMPL.length}</small></h2>
+    <h2 class="sep">Tus pasos, uno por uno <small>ruta mínima ${hechos} de ${total} · complementario ${compH} de ${COMPL.length}</small></h2>
     <div class="etapas">${RUTA.map(([et, xs0, comp]) => { const xs = PASOS_RUTA.filter(x => x.et === et), n = xs.filter(x => pasoHecho(p, x)).length; return `<div class="etapa ${comp ? 'comp' : ''}"><h3>${comp ? 'Complementario' : et}<span>${n}/${xs.length}</span></h3>${comp ? '<p class="mini">A tu ritmo, durante la semana. Profundiza; no es requisito.</p>' : ''}${xs.map(x => { const ok = pasoHecho(p, x); return `<button class="paso-r ${ok ? 'ok' : x === sig ? 'ya' : ''}" data-a="paso" data-v="${x.t}:${x.v}"${x.v === 'quizFinal' && !p.quizInicial ? ' disabled title="Primero el quiz inicial"' : ''}><i></i><span>${pasoTxt(x)}<em>${pasoMin(x)} min</em></span></button>`; }).join('')}</div>`; }).join('')}</div>
     ${p.quizInicial ? `<div class="card paso"><div><h2>Envía tus resultados</h2><p>Se guardan solo en este dispositivo. La app te los pide al terminar el quiz inicial y el final; también puedes copiarlos aquí cuando quieras. No incluyen datos de clientes.</p></div><button class="btn" data-a="codigo">Copiar mis resultados</button></div>` : ''}
-    ${dueno(d)}${sobreServicio()}`;
+    ${sobreServicio()}${dueno(d)}`;
 };
+/* --- Camino gráfico: de «Inicio» a «Meta», con la posición de la persona --- */
+const CAM_SUB = { 'Antes de la sesión': 'Quiz inicial y Módulo 1', 'Sesión en vivo': 'Módulos 4 y 6, en equipo · 60 min', 'Después de la sesión': 'Módulo 8: la IA, así sí y así no', 'Antes de la reunión de entrega': 'Repaso y quiz final' };
+function caminoHTML(p) {
+  const et = RUTA.filter(r => !r[2]).map(([n]) => { const xs = PASOS_RUTA.filter(x => x.et === n); const h = p ? xs.filter(x => pasoHecho(p, x)).length : 0; return { n, xs, h, min: xs.reduce((a, x) => a + pasoMin(x), 0), ok: !!p && h === xs.length }; });
+  const act = p ? et.findIndex(e => !e.ok) : -1;
+  const fin = !!p && act === -1;
+  const N = et.length + 2;
+  const nodos = [{ t: 'Inicio', s: p ? 'Ya tienes tu alias' : 'Aquí empiezas: pon tu alias', est: p ? 'ok' : 'aqui', ic: 'ini' }]
+    .concat(et.map((e, i) => {
+      const sig = e.xs.find(x => !pasoHecho(p || {}, x)) || e.xs[0];
+      const bloq = !p || (sig.v === 'quizFinal' && !p.quizInicial);
+      return { t: e.n, s: CAM_SUB[e.n] + (e.n === 'Sesión en vivo' ? '' : ' · ≈ ' + e.min + ' min'), prog: p ? e.h + ' de ' + e.xs.length : '', est: e.ok ? 'ok' : i === act ? 'aqui' : '', n: i + 1, v: bloq ? '' : sig.t + ':' + sig.v };
+    }))
+    .concat([{ t: 'Meta: tu constancia', s: 'Y, para el dueño o socio, el reporte con plan de 30 días', est: fin ? 'ok' : '', ic: 'meta' }]);
+  const pts = { d: [], m: [] };
+  for (let i = 0; i < N; i++) { pts.d.push([70 + i * 172, i % 2 ? 105 : 205]); pts.m.push([i % 2 ? 250 : 80, 40 + i * 98]); }
+  const ruta = (a, v) => 'M' + a[0].join(' ') + a.slice(1).map((q, i) => { const z = a[i]; return v ? ` C${z[0]} ${(z[1] + q[1]) / 2} ${q[0]} ${(z[1] + q[1]) / 2} ${q[0]} ${q[1]}` : ` C${(z[0] + q[0]) / 2} ${z[1]} ${(z[0] + q[0]) / 2} ${q[1]} ${q[0]} ${q[1]}`; }).join('');
+  const llegada = p ? (fin ? N - 1 : act + 1) : 0, pct = Math.round(llegada / (N - 1) * 100);
+  const svg = (id, w, h, d) => `<svg class="cam-svg cam-${id}" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"><path d="${d}" pathLength="100" class="cam-via"/><path d="${d}" pathLength="100" class="cam-eje"/>${pct ? `<path d="${d}" pathLength="100" class="cam-hecho" stroke-dasharray="${pct} 200"/>` : ''}</svg>`;
+  const ico = n => n.est === 'ok' ? '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5 8.5 14.5 15.5 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    : n.ic === 'ini' ? '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="4" fill="currentColor"/></svg>'
+    : n.ic === 'meta' ? '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 17V3.5M5 4.5h10l-2.4 3.2L15 11H5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    : `<b>${n.n}</b>`;
+  const li = nodos.map((n, i) => {
+    const pd = pts.d[i], pm = pts.m[i], lado = i % 2 ? 'r' : 'l';
+    const est = n.est || 'pend', et2 = n.n ? 'Etapa ' + n.n + ': ' : '';
+    const nombre = `${et2}${n.t}. ${n.prog ? n.prog + ' pasos hechos. ' : ''}${n.est === 'ok' ? 'Completada.' : n.est === 'aqui' ? 'Estás aquí.' : 'Pendiente.'}`;
+    const circ = n.v ? `<button class="cam-c" data-a="paso" data-v="${n.v}" aria-label="${esc(nombre)} Ir al paso."${n.est === 'aqui' ? ' aria-current="step"' : ''}>${ico(n)}</button>` : `<span class="cam-c" role="img" aria-label="${esc(nombre)}">${ico(n)}</span>`;
+    return `<li class="cam-n ${est} ${lado}" style="--dx:${(pd[0] / 10).toFixed(1)}%;--dy:${(pd[1] / 3.2).toFixed(1)}%;--mx:${(pm[0] / 3.6).toFixed(1)}%;--my:${(pm[1] / 5.8).toFixed(1)}%">${circ}<span class="cam-t">${n.est === 'aqui' ? '<span class="cam-aqui">Estás aquí</span>' : ''}<b>${n.t}</b><span>${n.s}</span>${n.prog ? `<em>${n.prog}</em>` : ''}</span></li>`;
+  }).join('');
+  const comp = p ? COMPL.filter(x => pasoHecho(p, x)).length : 0;
+  return `<section class="camino" aria-labelledby="h-camino"><h2 id="h-camino" class="sep">Tu camino <small>${p ? (fin ? 'Llegaste a la meta' : 'Etapa ' + (act + 1) + ' de ' + et.length) : 'Cuatro etapas, unos 50 minutos por tu cuenta'}</small></h2>
+    <div class="cam-lienzo">${svg('d', 1000, 320, ruta(pts.d, false))}${svg('m', 360, 580, ruta(pts.m, true))}<ol class="cam-ol">${li}</ol></div>
+    <p class="cam-pie">${p ? `Aparte, a tu ritmo: los módulos 2, 3, 7 y 9 (${comp} de ${COMPL.length}).` : 'Al llegar a la meta tienes tu constancia de participación.'} <button class="lnk" data-a="irservicio">¿Qué recibe el despacho? Ver el servicio</button></p></section>`;
+}
 function sigueBloque(p) {
   const sig = siguiente(p), algo = PASOS_RUTA.some(x => pasoHecho(p, x)), minOk = MINIMA.every(x => pasoHecho(p, x));
   if (!sig) return `<div class="sigue fin"><div><h2>Terminaste toda la capacitación</h2><p>Sigue en <b>Seguir aprendiendo</b>: retos de repaso a los 7, 30 y 90 días, cápsulas nuevas y tu constancia de participación.</p></div><a class="btn p" href="#aprender">Seguir aprendiendo</a></div>`;
@@ -149,6 +192,7 @@ V.capacitacion = () => {
   const qi = p.quizInicial, qf = p.quizFinal;
   return `<h1>Capacitación</h1>
     <p class="activo">Participante: <b>${esc(p.alias)}</b> · <button class="lnk" data-a="pid" data-v="">Cambiar</button> · <a href="#inicio">Ver mi ruta</a></p>
+    <p class="lead">Al terminar sabrás reconocer un fraude antes de actuar, qué verificar antes de mover dinero o abrir un archivo, cómo usar la IA sin exponer información de tus clientes y qué hacer en la primera hora de un incidente. Cada módulo es corto y termina con un ejercicio práctico; el quiz inicial y el final miden cuánto avanzaste.</p>
     ${sigueBloque(p)}
     <div class="grid3 res">
       <div class="tile"><span>Evaluación inicial</span><b>${qi ? r1(qi.pct) + '%' : '—'}</b></div>

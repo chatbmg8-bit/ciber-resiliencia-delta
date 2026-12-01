@@ -171,6 +171,7 @@ const ACC = {
     render();
   },
   strein: () => { T.st = null; render(); },
+  irservicio: () => { const e = document.getElementById('servicio'); if (!e) return; const red = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; e.scrollIntoView({ behavior: red ? 'auto' : 'smooth', block: 'start' }); const h = document.getElementById('h-servicio'); if (h) h.focus({ preventScroll: true }); },
   sim: v => { T.sim = v; T.st = null; render(); arriba(); },
   simsalir: () => { T.sim = null; T.st = null; render(); arriba(); },
   simmod: v => { T.sim = null; T.st = null; ACC.mod(v); if (location.hash !== '#capacitacion') location.hash = 'capacitacion'; },
