@@ -51,4 +51,6 @@ El texto fiscal (Módulo 9, sección e.firmas y sellos, anexos 5 a 7 del kit y f
 
 - `fuente/ilustraciones.js`: ilustraciones propias en SVG (portada, 9 módulos, tareas del dueño) y los sellos.
 - `fuente/juego.js`: puntos, 11 sellos (insignias) y la celebración al ganar uno. Todo se calcula con lo que ya guarda la app; solo se agrega la lista de sellos ya vistos por persona.
-- `fuente/titulos.woff2`: tipografía de títulos (Bricolage Grotesque, licencia SIL OFL), incrustada en el HTML para que funcione sin internet.
+- `fuente/tecno.css`: identidad tecnológica "Centro de control" (índigo para actuar, cian para datos e insignias, fondo cuadriculado, esquinas de visor, sellos hexagonales). Tema claro.
+- `fuente/archivo.woff2` y `fuente/mono.woff2`: tipografías Archivo y JetBrains Mono (licencia SIL OFL), incrustadas en el HTML para que funcione sin internet.
+- `python3 fuente/build.py` arma la identidad tecnológica (por defecto, `a`). `python3 fuente/build.py b` arma la variante "Circuito" y `python3 fuente/build.py l` la anterior "Libreta de sellos" (usa `fuente/titulos.woff2`, Bricolage Grotesque).

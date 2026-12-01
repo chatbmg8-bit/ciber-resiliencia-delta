@@ -1,8 +1,15 @@
-/* ===== Ilustraciones propias (SVG) · estilo: trazo grafito, rellenos planos, tinta violeta para sellos ===== */
-const COL = { tinta: '#18211e', pino: '#1d6b57', menta: '#cfe8dd', papel: '#fffdf7', violeta: '#5a3ea6', lila: '#e6defa', ambar: '#e3a21a', crema: '#fbe9bd', rojo: '#c43d2f', rosa: '#fde3df', renglon: '#9fd0bd' };
-const _s = `stroke="${COL.tinta}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
+/* Paletas de ilustración. TEMA: 'a' Centro de control (índigo + cian) · 'b' Circuito (verde azulado + violeta) · 'l' libreta (anterior) */
+const TEMA = (typeof window !== 'undefined' && window.TEMA) || 'a';
+const PALETAS = {
+  l: { tinta: '#18211e', pino: '#1d6b57', menta: '#cfe8dd', papel: '#fffdf7', violeta: '#5a3ea6', lila: '#e6defa', ambar: '#e3a21a', crema: '#fbe9bd', rojo: '#c43d2f', rosa: '#fde3df', renglon: '#9fd0bd', fondo: '#cfe8dd' },
+  a: { tinta: '#0d1530', pino: '#3d3bd4', menta: '#d9dafc', papel: '#ffffff', violeta: '#0b8aa0', lila: '#cdeef4', ambar: '#f0a31b', crema: '#e9ecf6', rojo: '#d6455d', rosa: '#fde3e8', renglon: '#a9b0f2', fondo: '#e7e9fb' },
+  b: { tinta: '#0c1a18', pino: '#0f7668', menta: '#cdeee6', papel: '#ffffff', violeta: '#6a4bd8', lila: '#e4dcfb', ambar: '#e9a21f', crema: '#e3f1ee', rojo: '#d1453b', rosa: '#fde4e1', renglon: '#8fd3c4', fondo: '#dff2ed' }
+};
+const COL = PALETAS[TEMA] || PALETAS.a;
+const _s = `stroke="${COL.tinta}" stroke-width="${TEMA === 'l' ? 2.5 : 2.1}" stroke-linejoin="round" stroke-linecap="round"`;
 const _svg = (vb, body, cls) => `<svg class="ilus ${cls || ''}" viewBox="${vb}" aria-hidden="true" focusable="false">${body}</svg>`;
-const _blob = (f) => `<path d="M18 70 Q16 22 72 22 Q140 16 143 64 Q146 106 84 104 Q20 108 18 70Z" fill="${f}"/>`;
+const _blob = (f) => TEMA === 'l' ? `<path d="M18 70 Q16 22 72 22 Q140 16 143 64 Q146 106 84 104 Q20 108 18 70Z" fill="${f}"/>`
+  : `<rect x="14" y="14" width="132" height="94" rx="16" fill="${f}"/><path d="M14 40 H146 M14 66 H146 M14 92 H146 M46 14 V108 M80 14 V108 M114 14 V108" stroke="#ffffff" stroke-width="1.2" opacity=".75"/><path d="M14 30 V14 H30 M130 14 H146 V30 M146 92 V108 H130 M30 108 H14 V92" fill="none" stroke="${COL.pino}" stroke-width="2.4" stroke-linecap="round"/>`;
 
 const ILUS = {
   m1: _svg('0 0 160 120', `${_blob(COL.menta)}
@@ -79,6 +86,17 @@ const GLIFOS = {
 };
 let _selloN = 0;
 function selloSVG(s, ok, giro) {
+  if (TEMA === 'l') return selloTinta(s, ok, giro);
+  const id = 'ins' + (++_selloN), c = ok ? COL.pino : '#aab2c5', c2 = ok ? COL.violeta : '#aab2c5';
+  const hex = (r) => [0, 1, 2, 3, 4, 5].map(i => { const a = Math.PI / 3 * i - Math.PI / 2; return (60 + r * Math.cos(a)).toFixed(1) + ' ' + (60 + r * Math.sin(a)).toFixed(1); }).join(' L');
+  return `<svg class="sello-svg ins ${ok ? 'ok' : 'no'}" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    ${ok ? `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${COL.pino}"/><stop offset="1" stop-color="${COL.violeta}"/></linearGradient></defs>` : ''}
+    <path d="M${hex(54)}Z" fill="${ok ? `url(#${id})` : '#ffffff'}" stroke="${ok ? 'none' : c}" stroke-width="2"${ok ? '' : ' stroke-dasharray="5 4"'}/>
+    <path d="M${hex(45)}Z" fill="none" stroke="${ok ? 'rgba(255,255,255,.55)' : c}" stroke-width="1.4"/>
+    <g transform="translate(39 39) scale(1.75)" fill="none" stroke="${ok ? '#ffffff' : c}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${GLIFOS[s.g]}"/></g>
+  </svg>`;
+}
+function selloTinta(s, ok, giro) {
   const id = 'arc' + (++_selloN), c = ok ? COL.violeta : '#b9c0bc';
   return `<svg class="sello-svg ${ok ? 'ok' : 'no'}" viewBox="0 0 120 120" aria-hidden="true" focusable="false"${ok && giro ? ` style="transform:rotate(${giro}deg)"` : ''}>
     <defs><path id="${id}" d="M60 60 m-41 0 a41 41 0 1 1 82 0"/></defs>
@@ -90,6 +108,22 @@ function selloSVG(s, ok, giro) {
     </g></svg>`;
 }
 const DEFS_TINTA = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="tinta" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="ruido"/><feDisplacementMap in="SourceGraphic" in2="ruido" scale="2.2" result="borde"/><feColorMatrix in="ruido" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.05" result="huecos"/><feComposite in="borde" in2="huecos" operator="in"/></filter></defs></svg>`;
+
+/* Portada tecnológica: panel de monitoreo con escudo y red de equipos */
+if (TEMA !== 'l') ILUS.hero = _svg('0 0 260 190', `
+  <rect x="10" y="12" width="240" height="166" rx="18" fill="${COL.fondo}"/>
+  <path d="M10 54 H250 M10 96 H250 M10 138 H250 M58 12 V178 M106 12 V178 M154 12 V178 M202 12 V178" stroke="#ffffff" stroke-width="1.3" opacity=".8"/>
+  <g fill="none" stroke="${COL.pino}" stroke-width="2" stroke-dasharray="3 5" opacity=".7"><path d="M52 150 L96 118"/><path d="M208 150 L164 118"/><path d="M130 40 V58"/></g>
+  <rect x="58" y="44" width="144" height="98" rx="10" fill="${COL.papel}" ${_s}/>
+  <path d="M58 60 H202" ${_s}/><circle cx="69" cy="52" r="2.6" fill="${COL.rojo}"/><circle cx="78" cy="52" r="2.6" fill="${COL.ambar}"/><circle cx="87" cy="52" r="2.6" fill="${COL.violeta}"/>
+  <path d="M74 126 V108 M86 126 V98 M98 126 V112 M110 126 V90" stroke="${COL.renglon}" stroke-width="6" stroke-linecap="round"/>
+  <path d="M72 84 l12 -8 l12 5 l14 -12" fill="none" stroke="${COL.violeta}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M158 70 l22 9 v17 c0 14 -10 24 -22 29 c-12 -5 -22 -15 -22 -29 v-17z" fill="${COL.pino}" ${_s}/>
+  <path d="M148 97 l7 7 l13 -14" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="30" y="146" width="44" height="28" rx="6" fill="${COL.papel}" ${_s}/><path d="M38 156 h20 M38 164 h12" stroke="${COL.renglon}" stroke-width="3" stroke-linecap="round"/>
+  <rect x="186" y="146" width="44" height="28" rx="6" fill="${COL.papel}" ${_s}/><rect x="198" y="153" width="20" height="14" rx="3" fill="${COL.lila}" ${_s}/>
+  <rect x="116" y="18" width="28" height="22" rx="5" fill="${COL.ambar}" ${_s}/><path d="M124 18 v-4 a6 6 0 0 1 12 0 v4" fill="none" ${_s}/><circle cx="130" cy="29" r="2.6" fill="${COL.tinta}"/>
+  <circle cx="52" cy="150" r="4" fill="${COL.violeta}"/><circle cx="208" cy="150" r="4" fill="${COL.violeta}"/>`);
 
 /* Iconos de encabezado por sección (48 × 48) */
 Object.assign(ILUS, {
