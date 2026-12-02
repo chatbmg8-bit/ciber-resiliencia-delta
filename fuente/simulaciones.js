@@ -167,9 +167,9 @@ const SIMS = [
         ['Sí: si el SAT lo reconoce, no hay problema.', false, 'Que el CFDI exista no demuestra que el servicio ocurrió. Desde la reforma de 2026, el CFDI debe amparar operaciones reales (art. 29-A del CFF).'],
         ['No: también conviene tener evidencia de que la operación fue real, como contrato, entregables, correos, comprobante de pago y quién prestó el servicio.', true, 'Correcto. La evidencia de la operación es lo que se pide cuando la autoridad verifica.'],
         ['Sí, siempre que se pague por transferencia.', false, 'Una transferencia prueba un pago, no que el servicio se haya prestado.']] },
-      { q: '3. El proveedor es nuevo, su domicilio es una oficina virtual y no hay ningún entregable. Consultas el listado del artículo 69-B y no aparece. ¿Qué concluyes?', o: [
+      { q: '3. El proveedor es nuevo, ofrece "consultoría" sin personal ni oficina visibles, su domicilio es una oficina virtual y no hay ningún entregable. Consultas el listado del artículo 69-B y no aparece. ¿Qué concluyes?', o: [
         ['Que todo está bien: no está en la lista.', false, 'No estar en el listado no prueba que la operación sea real. El listado solo incluye a quienes el SAT ya identificó.'],
-        ['Que el riesgo sigue. Documento lo que falta, le explico al cliente el riesgo y decido con el contador si se registra.', true, 'Correcto. Sin evidencia de la operación, el riesgo es del cliente y del despacho.'],
+        ['Que el riesgo sigue. Documento lo que falta (entregables y también si el proveedor tiene estructura para prestar el servicio), le explico al cliente el riesgo y decido con el contador si se registra.', true, 'Correcto. Sin evidencia de la operación ni capacidad del proveedor, el riesgo es del cliente y del despacho.'],
         ['Que debo registrarla de todos modos, porque el cliente lo pide.', false, 'Dar efectos fiscales a un CFDI sin respaldo puede traer consecuencias para quien lo hace, incluido el despacho.']] },
       { q: '4. El cliente presiona: "Todo mundo lo hace". ¿Qué le dices?', o: [
         ['Que es su decisión y que de todos modos la firmas.', false, 'La firma del contador no traslada el riesgo: lo comparte.'],
