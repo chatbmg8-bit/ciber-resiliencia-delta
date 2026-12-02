@@ -13,6 +13,8 @@ const diagListo = did => contestadas(diag(did).resp) === DIAG.length;
 function hallazgosExtra(did, out) {
   const ef = S.efirma[did];
   if (ef) EF_PREG.forEach((x, i) => { const v = ef.resp[i]; if (v === 0 || v === 1) out.push({ key: 'F' + (i + 1), origen: 'e.firmas y sellos', det: 'Resguardo de e.firmas y sellos', titulo: x.h, riesgo: x.r, g: x.g, a0: x.a0, a1: x.a1, d: x.d || null, f: x.f, resp: v }); });
+  const dg = S.diagnostico[did];
+  if (dg && diagStats(did).dom[4].sem === 'rojo') out.push({ key: 'D-sinresp', origen: 'Diagnóstico', det: DOMINIOS[4].n, titulo: 'Sin respaldo probado', riesgo: 'Sin respaldo probado. Si pierdes datos en el cierre, tus clientes pueden recibir multas de $2,050 a $25,360 por declaración no presentada.', g: 'alta', a0: 'Hacer hoy una copia de la contabilidad y los XML fuera del equipo y probar que se puede restaurar.', a1: 'Paquete Básico de referencia: APEX Backup Services, respaldo en la nube por suscripción. El partner cotiza.', d: 'RESP', f: DIAG[20].f, resp: 0 });
   const ti = S.ti[did];
   if (ti) {
     TI_PREG.forEach((x, i) => { const v = ti.resp[i]; if (v === 0 || v === 1) out.push({ key: 'T' + (i + 1), origen: 'Tecnología', det: 'Cuestionario de TI', titulo: x.h, riesgo: x.r, g: x.g, a0: x.a0, a1: x.a1, d: x.d || null, f: x.f, resp: v }); });

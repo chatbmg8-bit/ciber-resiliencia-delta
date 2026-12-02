@@ -176,11 +176,11 @@ const CUMPLE = [
 
 /* ---- Ruta tecnológica: opciones genéricas por necesidad; los precios los confirma el partner ---- */
 const RUTA_TEC = {
-  RESP: { nec: 'Respaldo y recuperación', chica: 'Respaldo automático en la nube como servicio, con versiones y conservación de al menos cinco años.', grande: 'Equipo de respaldo en la oficina, con una copia adicional en la nube.', ej: 'Ejemplos del portafolio Dell, a validar con el partner: Dell APEX Backup Services (nube) o equipos PowerProtect o PowerVault (en la oficina).' },
-  RENOV: { nec: 'Renovación de equipos', chica: 'Equipos comerciales con soporte y actualizaciones vigentes, empezando por los que guardan información de clientes.', ej: 'Modelos y configuración a definir con el partner.' },
+  RESP: { nec: 'Respaldo y recuperación', chica: 'Respaldo automático en la nube como servicio, con versiones y conservación de al menos cinco años.', grande: 'Equipo de respaldo en la oficina, con una copia adicional en la nube.', ej: 'Paquete Básico de referencia: Dell APEX Backup Services (nube, por suscripción). Para despachos grandes con servidor propio, paquete Robusto: PowerVault y PowerProtect (en la oficina). El partner cotiza.' },
+  RENOV: { nec: 'Renovación de equipos', chica: 'Equipos comerciales con soporte y actualizaciones vigentes, empezando por los que guardan información de clientes.', ej: 'Renovar con equipos con seguridad integrada. El partner cotiza. Los equipos Dell Pro incluyen protección en el procesador y el BIOS (SafeBIOS, SafeID, Hardware Shield y Memory Guard, según el modelo).' },
   PROT: { nec: 'Protección de equipos', chica: 'Antivirus administrado desde una consola central.', ej: 'A definir con el partner.' },
   GEST: { nec: 'Gestión de equipos y accesos', chica: 'Administración central de equipos, cuentas, bóveda de e.firmas y acceso remoto.', ej: 'A definir con el partner.' },
-  MDR: { nec: 'Detección y respuesta', chica: 'Servicio de detección gestionada: alguien vigila las alertas y responde.', ej: 'Ejemplo a validar con el partner: Dell Managed Detection and Response.' },
+  MDR: { nec: 'Detección y respuesta', chica: 'Monitoreo continuo para despachos que crecen. Nivel a futuro, no forma parte del piloto.', ej: 'El partner cotiza. Dell MDR se dirige a organizaciones con 50 o más equipos e incluye respuesta a incidentes, que no es parte del servicio de DELTA: se presenta solo como opción de otro proveedor.' },
   IA: { nec: 'IA con los datos en el equipo', chica: 'Equipos con capacidad de IA local, para no subir datos de clientes a servicios externos.', ej: 'A definir con el partner.' }
 };
 

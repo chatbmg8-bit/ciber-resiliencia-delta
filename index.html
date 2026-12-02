@@ -1159,6 +1159,30 @@ button.cam-c:focus-visible{outline:3px solid var(--anillo);outline-offset:3px}
 .svc-t span{font-size:.85rem;color:var(--suave)}
 .servicio details{border-top:1px solid var(--borde);padding-top:12px}
 @media (max-width:760px){.svc-t{grid-template-columns:repeat(2,minmax(0,1fr))}.servicio{padding:18px 16px}}
+/* ===== Oferta de respaldo ===== */
+.paq2{gap:14px}
+.paq-c{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.paq-c.basico{border-color:var(--verde);border-top-width:4px}
+.paq-c.robusto{border-top:4px solid var(--linea-in)}
+.paq-c h3{margin:2px 0 0;font-size:1.05rem}
+.paq-c ul{margin:0;padding-left:1.1rem}
+.paq-c .precio{margin:4px 0 0;font-size:1.6rem;font-weight:700;color:var(--osc);line-height:1.1}
+.paq-c .precio small{font-size:.8rem;font-weight:500;color:var(--suave)}
+.pvr-t td,.pvr-t th{vertical-align:top}
+.pvr-t{min-width:560px}
+.esc th[scope=row]{white-space:nowrap}
+.scroll{position:relative}
+.paq-c .pill{align-self:flex-start}
+
+@media (max-width:720px){
+  .pvr-t{min-width:0}
+  .pvr-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .pvr-t tr{display:block;padding:10px 0;border-bottom:1px solid var(--borde)}
+  .pvr-t th[scope=row],.pvr-t td{display:block;border:0;padding:3px 0}
+  .pvr-t th[scope=row]{font-size:1rem;padding-bottom:6px}
+  .pvr-t td::before{content:attr(data-l);display:block;font-weight:700;font-size:.78rem;color:var(--pri-d)}
+  .pvr-t td+td{margin-top:6px}
+}
 
 </style>
 </head>
@@ -2013,11 +2037,11 @@ const CUMPLE = [
 
 /* ---- Ruta tecnológica: opciones genéricas por necesidad; los precios los confirma el partner ---- */
 const RUTA_TEC = {
-  RESP: { nec: 'Respaldo y recuperación', chica: 'Respaldo automático en la nube como servicio, con versiones y conservación de al menos cinco años.', grande: 'Equipo de respaldo en la oficina, con una copia adicional en la nube.', ej: 'Ejemplos del portafolio Dell, a validar con el partner: Dell APEX Backup Services (nube) o equipos PowerProtect o PowerVault (en la oficina).' },
-  RENOV: { nec: 'Renovación de equipos', chica: 'Equipos comerciales con soporte y actualizaciones vigentes, empezando por los que guardan información de clientes.', ej: 'Modelos y configuración a definir con el partner.' },
+  RESP: { nec: 'Respaldo y recuperación', chica: 'Respaldo automático en la nube como servicio, con versiones y conservación de al menos cinco años.', grande: 'Equipo de respaldo en la oficina, con una copia adicional en la nube.', ej: 'Paquete Básico de referencia: Dell APEX Backup Services (nube, por suscripción). Para despachos grandes con servidor propio, paquete Robusto: PowerVault y PowerProtect (en la oficina). El partner cotiza.' },
+  RENOV: { nec: 'Renovación de equipos', chica: 'Equipos comerciales con soporte y actualizaciones vigentes, empezando por los que guardan información de clientes.', ej: 'Renovar con equipos con seguridad integrada. El partner cotiza. Los equipos Dell Pro incluyen protección en el procesador y el BIOS (SafeBIOS, SafeID, Hardware Shield y Memory Guard, según el modelo).' },
   PROT: { nec: 'Protección de equipos', chica: 'Antivirus administrado desde una consola central.', ej: 'A definir con el partner.' },
   GEST: { nec: 'Gestión de equipos y accesos', chica: 'Administración central de equipos, cuentas, bóveda de e.firmas y acceso remoto.', ej: 'A definir con el partner.' },
-  MDR: { nec: 'Detección y respuesta', chica: 'Servicio de detección gestionada: alguien vigila las alertas y responde.', ej: 'Ejemplo a validar con el partner: Dell Managed Detection and Response.' },
+  MDR: { nec: 'Detección y respuesta', chica: 'Monitoreo continuo para despachos que crecen. Nivel a futuro, no forma parte del piloto.', ej: 'El partner cotiza. Dell MDR se dirige a organizaciones con 50 o más equipos e incluye respuesta a incidentes, que no es parte del servicio de DELTA: se presenta solo como opción de otro proveedor.' },
   IA: { nec: 'IA con los datos en el equipo', chica: 'Equipos con capacidad de IA local, para no subir datos de clientes a servicios externos.', ej: 'A definir con el partner.' }
 };
 
@@ -2896,6 +2920,7 @@ const EJ = {
       <h3 class="parte">Compara dos escenarios</h3>
       <div class="grid2">${fld('Días que hoy tardarían en volver a operar', inp(b + '.diasHoy', o), 'Tu mejor estimación. La prueba de restauración del Módulo 3 ayuda a afinarla.')}${fld('Días que tardarían con las medidas del plan', inp(b + '.diasMeta', o), 'Por ejemplo, con respaldo probado y un equipo de reemplazo.')}</div>
       <div id="upd-calc">${UPD.calc()}</div>
+      ${prevenirVsRecuperarHTML()}
       <div class="row end"><button class="btn p" data-a="hecho" data-v="5">Guardar y marcar el módulo como completado</button></div>`;
   },
   6: (p) => `<h3 class="parte">Parte 1 · Clasifica ${ITEMS.ia.length} casos</h3>` + pasos('ia', ITEMS.ia, s => { const pc = s.ok / ITEMS.ia.length * 100; return `<div class="tile ok"><span>Casos clasificados correctamente</span><b>${s.ok} de ${ITEMS.ia.length} · ${r1(pc)}%</b></div><p>Regla práctica: si identifica a un cliente, se anonimiza; si es una credencial, nunca; y todo resultado se verifica.</p><div class="row"><button class="btn" data-a="strein">Repetir</button><button class="btn p" data-a="mod" data-v="">Volver a la capacitación</button></div>`; }, { bien: 'Correcto.', mal: 'No es la clasificación adecuada.' })
@@ -3120,7 +3145,9 @@ V.oportunidades = () => {
   return `<div class="row between"><h1>Oportunidades</h1><div class="tile ${tot ? 'ok' : ''} cont"><span>Oportunidades sin descartar</span><b>${tot}</b></div></div>
     <p class="lead">Hallazgos con una categoría de solución Dell candidata. Son categorías genéricas: los productos, precios y disponibilidad los define el distribuidor (${pd(S.config.distribuidor)}).</p>
     <details class="card"><summary><b>Precios de referencia por categoría</b> · aparecen en la ruta tecnológica del reporte</summary><p class="mini">Captúralos después de hablar con el partner, como rango y con la fecha (por ejemplo: "$1,500 a $2,500 al mes, nov 2026"). Si se dejan en blanco, el reporte dice "A cotizar con el partner".</p><div class="grid2">${Object.keys(RUTA_TEC).map(c => fld(RUTA_TEC[c].nec, inp('config.precios.' + c, { ph: 'Rango indicativo y fecha' }))).join('')}</div></details>
-    ${ds.length ? ds.map(d => { const ops = oportunidades(d.id), cats = [...new Set(ops.map(h => h.d))]; return `<div class="card"><h2>${esc(d.nombre)} <small>${ops.length} oportunidad(es)</small></h2>${ops.length ? cats.map(c => `<h3>${DELL[c]}</h3><div class="scroll"><table class="t"><thead><tr><th>ID</th><th>Hallazgo</th><th>Origen</th><th>Gravedad</th><th>Estado</th></tr></thead><tbody>${ops.filter(h => h.d === c).map(h => `<tr><th>${h.id}</th><td>${esc(h.titulo)}</td><td>${h.origen}</td><td>${gpill(h.g)}</td><td><select aria-label="Estado de ${h.id}" data-bind="estados.${d.id}.${h.key}" data-r>${ESTADOS.map(e => `<option${h.estado === e ? ' selected' : ''}>${e}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`).join('') : '<p class="nota">Sin oportunidades todavía. Aparecen al contestar el diagnóstico, el proceso o el inventario.</p>'}</div>`; }).join('') : sinDespachoC()}`;
+    ${paquetesDellHTML()}${escaleraDellHTML()}
+    <h2 class="sep">Oportunidades por despacho</h2>
+    ${ds.length ? ds.map(d => { const ops = oportunidades(d.id), cats = [...new Set(ops.map(h => h.d))]; return `<div class="card"><h2>${esc(d.nombre)} <small>${ops.length} oportunidad(es)</small></h2>${seguridadEquipoHTML(oportunidadesVivas(d.id))}${ops.length ? cats.map(c => `<h3>${DELL[c]}</h3><div class="scroll"><table class="t"><thead><tr><th>ID</th><th>Hallazgo</th><th>Origen</th><th>Gravedad</th><th>Estado</th></tr></thead><tbody>${ops.filter(h => h.d === c).map(h => `<tr><th>${h.id}</th><td>${esc(h.titulo)}</td><td>${h.origen}</td><td>${gpill(h.g)}</td><td><select aria-label="Estado de ${h.id}" data-bind="estados.${d.id}.${h.key}" data-r>${ESTADOS.map(e => `<option${h.estado === e ? ' selected' : ''}>${e}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>`).join('') : '<p class="nota">Sin oportunidades todavía. Aparecen al contestar el diagnóstico, el proceso o el inventario.</p>'}</div>`; }).join('') : sinDespachoC()}`;
 };
 const EPILL = { si: ['Cumplido', 'ok'], no: ['No cumplido', 'g-alta'], pendiente: ['Pendiente', ''], parcial: ['Cumplido con datos parciales', 'g-media'] };
 V.tablero = () => {
@@ -3300,6 +3327,8 @@ const diagListo = did => contestadas(diag(did).resp) === DIAG.length;
 function hallazgosExtra(did, out) {
   const ef = S.efirma[did];
   if (ef) EF_PREG.forEach((x, i) => { const v = ef.resp[i]; if (v === 0 || v === 1) out.push({ key: 'F' + (i + 1), origen: 'e.firmas y sellos', det: 'Resguardo de e.firmas y sellos', titulo: x.h, riesgo: x.r, g: x.g, a0: x.a0, a1: x.a1, d: x.d || null, f: x.f, resp: v }); });
+  const dg = S.diagnostico[did];
+  if (dg && diagStats(did).dom[4].sem === 'rojo') out.push({ key: 'D-sinresp', origen: 'Diagnóstico', det: DOMINIOS[4].n, titulo: 'Sin respaldo probado', riesgo: 'Sin respaldo probado. Si pierdes datos en el cierre, tus clientes pueden recibir multas de $2,050 a $25,360 por declaración no presentada.', g: 'alta', a0: 'Hacer hoy una copia de la contabilidad y los XML fuera del equipo y probar que se puede restaurar.', a1: 'Paquete Básico de referencia: APEX Backup Services, respaldo en la nube por suscripción. El partner cotiza.', d: 'RESP', f: DIAG[20].f, resp: 0 });
   const ti = S.ti[did];
   if (ti) {
     TI_PREG.forEach((x, i) => { const v = ti.resp[i]; if (v === 0 || v === 1) out.push({ key: 'T' + (i + 1), origen: 'Tecnología', det: 'Cuestionario de TI', titulo: x.h, riesgo: x.r, g: x.g, a0: x.a0, a1: x.a1, d: x.d || null, f: x.f, resp: v }); });
@@ -3720,6 +3749,74 @@ function simCard(p) {
   const n = p ? simsHechas(p) : 0;
   return `<a class="sim-banda" href="#simulaciones"><span class="sim-ic" aria-hidden="true">${ILUS.sim || ''}</span><span class="sim-tx"><b>Simulaciones de ataques</b><span>${SIMS_TODAS.length} casos para practicar qué hacer cuando pasa: fraude por correo, voz clonada, WhatsApp robado, ransomware y más. No necesitas alias.</span></span><span class="sim-go">${n ? n + ' de ' + SIMS_TODAS.length + ' · seguir' : 'Practicar'}</span></a>`;
 }
+
+/* ===== Oferta de respaldo y escalera de venta (precios de referencia, consultados el 1 dic 2026) =====
+   Datos tomados de «Consideraciones para el proyecto» y de «Instrucciones para la app». No son una cotización:
+   el partner da el precio final. Solo el nivel 1 de la escalera lleva precio de referencia. */
+const FX = 19.6598; // MXN por USD, Banxico, 1 dic 2026
+const REF = {
+  apex: { usd: 1440, mxn: 28310, mes: 2359, mxn20: 56620, url: 'https://aws.amazon.com/marketplace/pp/prodview-c65a5f44edhp2' },
+  me5024: { mxn: 252077, url: 'https://ventacomputadoras.com.mx/producto/dell-powervault-me5024-10gb-iscsi-base-t-arreglo-de-almacenamiento-con-controladores-duales-y-sas/' },
+  dd: { usd: 24386, mxn: 479424, url: 'https://icgintl.com/dell-emc-powerprotect-data-domain-price-calculator' },
+  total: 731501,
+  multa: { min: 2050, max: 25360, esc: [202000, 989800], url1: 'https://praxiumconsultores.com/blog/multas-del-sat-2026-montos-actualizados', url2: 'https://www.excelsior.com.mx/finanzas/sat-cuanto-es-multa-por-no-presentar-declaracion-anual-2026' },
+  banxico: 'https://www.banxico.org.mx/tipcamb/tipCamMIAction.do?idioma=sp'
+};
+const aL = (u, t) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}<span class="sr"> (abre en otra pestaña)</span></a>`;
+const PIE_REF = 'Precio de referencia de fuentes públicas, consultado el 1 dic 2026. El partner da la cotización final.';
+const TXT_CSC = 'El partner puede hacer una demostración en el Customer Solution Center de Dell en la Ciudad de México (Torre Mayor).';
+const TXT_ACAD = 'Proyecto académico, sin respaldo de Dell.';
+const FRASE_EQUIPO = 'Los equipos Dell Pro incluyen protección en el procesador y el BIOS (SafeBIOS, SafeID, Hardware Shield y Memory Guard, según el modelo).';
+
+/* Paso 4 de la capacitación (calculadora «Un día sin operar»): costo de prevenir vs. costo de recuperarse */
+function prevenirVsRecuperarHTML() {
+  return `<section class="card pvr" aria-labelledby="h-pvr"><h3 id="h-pvr" class="parte">Costo de prevenir vs. costo de recuperarse</h3>
+    <div class="pvr-w"><table class="t pvr-t"><thead><tr><th scope="col"><span class="sr">Concepto</span></th><th scope="col">Prevenir</th><th scope="col">Recuperarse</th></tr></thead><tbody>
+      <tr><th scope="row">Qué es</th><td data-l="Prevenir">Respaldo de Microsoft 365 y equipos con APEX Backup Services, 10 personas.</td><td data-l="Recuperarse">Perder los datos en el cierre fiscal y no presentar declaraciones a tiempo.</td></tr>
+      <tr><th scope="row">Costo</th><td data-l="Prevenir">USD 1,440 al año ≈ <b>${mxn(REF.apex.mxn)} al año</b> (${mxn(REF.apex.mes)} al mes). Para 20 personas, si el precio escala por persona: ≈ ${mxn(REF.apex.mxn20)} al año.</td><td data-l="Recuperarse">Multa de <b>${mxn(REF.multa.min)} a ${mxn(REF.multa.max)}</b> por declaración no presentada. Escenario de 20 clientes: <b>${mxn(REF.multa.esc[0])} a ${mxn(REF.multa.esc[1])}</b> en multas.</td></tr>
+      <tr><th scope="row">Fuente</th><td data-l="Prevenir">${aL(REF.apex.url, 'AWS Marketplace, vendido por Dell')} y ${aL(REF.banxico, 'Banxico')} (${FX} MXN por USD).</td><td data-l="Recuperarse">${aL(REF.multa.url1, 'Praxium, montos 2026')} (CFF art. 82) y ${aL(REF.multa.url2, 'Excélsior')}.</td></tr></tbody></table></div>
+    <ul class="mini">
+      <li>El escenario de 20 clientes es un supuesto del equipo: una declaración no presentada y un envío de contabilidad electrónica (de $8,050 a $24,130) por cliente.</li>
+      <li>Dato regional: un incidente en una PyME de América Latina cuesta en promedio USD 93,000 a 155,000 (≈ $1.8 a $3.0 millones MXN). Fuente: Kaspersky, citado por ${aL('https://mediapyme.substack.com/p/las-perdidas-por-hackeos-a-pymes', 'Media Pyme')}. Es un dato de 2020.</li></ul>
+    <p class="mini">Precios de referencia de fuentes públicas, consultados el 1 dic 2026. No son una cotización. Los montos de multas deben revisarse con el contador antes de entregarse.</p></section>`;
+}
+
+/* Pantalla de oportunidad Dell (vista del Equipo DELTA): paquetes, escalera de venta y pendientes */
+function paquetesDellHTML() {
+  return `<section class="card" aria-labelledby="h-paq"><h2 id="h-paq">Paquetes de respaldo</h2>
+    <div class="grid2 paq2">
+      <div class="paq-c basico"><span class="pill ok">Básico</span><h3>APEX Backup Services</h3>
+        <ul><li>Respaldo en la nube por suscripción, sin comprar equipo.</li><li>Cubre Microsoft 365, laptops y equipos.</li></ul>
+        <p class="precio">${mxn(REF.apex.mxn)} <small>MXN al año</small></p><p class="mini">Precio de referencia, 10 personas: USD 1,440 al año (Microsoft 365 USD 480 + equipos USD 960), contrato de 12 meses. Fuente: ${aL(REF.apex.url, 'AWS Marketplace, vendido por Dell')}. Consultado el 1 dic 2026.</p></div>
+      <div class="paq-c robusto"><span class="pill">Robusto</span><h3>PowerVault ME5024 + PowerProtect Data Domain</h3>
+        <ul><li>Para despachos grandes, de 15 a 20 personas con servidor propio.</li><li>PowerVault ME5024: ${mxn(REF.me5024.mxn)} MXN sin IVA. Fuente: ${aL(REF.me5024.url, 'Venta Computadoras')}.</li><li>PowerProtect Data Domain, hasta 1 TB, 3 años de soporte: USD 24,386 ≈ ${mxn(REF.dd.mxn)} MXN. Fuente: ${aL(REF.dd.url, 'Calculadora ICG')}.</li></ul>
+        <p class="precio">${mxn(REF.total)} <small>MXN sin IVA, total de referencia</small></p><p class="mini">Consultado el 1 dic 2026.</p></div></div>
+    <p class="nota">${PIE_REF}</p><p class="nota">${TXT_CSC}</p><p class="nota"><b>${TXT_ACAD}</b></p>
+    <details><summary>Lo que no se confirmó (no lo presentes como hecho)</summary><ul class="mini">
+      <li>Dell no publica el precio de APEX en sus páginas. El de AWS Marketplace es de contrato a 12 meses.</li>
+      <li>No hay periodo de retención ni mínimo de compra confirmados.</li>
+      <li>ICG no dice si su precio incluye impuestos.</li>
+      <li>En México el partner puede cotizar distinto.</li></ul></details></section>`;
+}
+function escaleraDellHTML() {
+  const fila = (n, t, q, p) => `<tr><th scope="row">${n}. ${t}</th><td>${q}</td><td>${p}</td></tr>`;
+  const cot = 'El partner cotiza.';
+  return `<section class="card" aria-labelledby="h-esc"><h2 id="h-esc">Escalera de venta</h2>
+    <p class="lead">Cuatro niveles, de menos a más inversión. Solo el nivel 1 lleva precio de referencia: Dell no publica precio de los demás.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Tabla: escalera de venta"><table class="t esc"><thead><tr><th scope="col">Nivel</th><th scope="col">Qué es</th><th scope="col">Precio</th></tr></thead><tbody>
+      ${fila(1, 'Básico', 'Respaldo con APEX Backup Services.', `Referencia, 10 personas: ≈ ${mxn(REF.apex.mxn)} MXN al año.`)}
+      ${fila(2, 'Equipos con seguridad integrada', 'Dell Pro con procesadores seguros.', cot)}
+      ${fila(3, 'Dell Trusted Workspace', 'Conjunto de seguridad para equipos.', cot)}
+      ${fila(4, 'MDR <small>(nivel a futuro)</small>', 'Monitoreo continuo para despachos que crecen.', cot)}</tbody></table></div>
+    <p class="nota"><b>MDR no se promete en el piloto.</b> La hoja técnica de Dell lo dirige a organizaciones con 50 o más equipos, y nuestros despachos tienen de 2 a 20 personas. Nuestro servicio no es respuesta a ataques; MDR incluye respuesta a incidentes, así que se presenta solo como opción de otro proveedor.</p>
+    <p class="nota">${FRASE_EQUIPO}</p>
+    <p class="nota">Precio de referencia de fuentes públicas, consultado el 1 dic 2026, solo para el nivel 1. En los demás niveles el partner cotiza.</p>
+    <details><summary>Preguntas para la entrevista con el partner Gold o superior</summary><ol>
+      <li>¿Cuánto cuesta por equipo el MDR y Dell Trusted Workspace?</li><li>¿Qué margen te queda en cada uno?</li><li>¿Lo venderías a despachos de menos de 20 personas?</li><li>¿Qué software de Trusted Workspace viene con cada equipo Dell Pro y cuál se compra aparte?</li></ol></details>
+    <p class="mini">Fuentes (consultadas el 1 dic 2026): ${aL('https://dell.com/en-us/lp/dt/managed-detection-response', 'Dell, MDR')}, ${aL('https://www.delltechnologies.com/en-us/collaterals/unauth/data-sheets/services/managed-detection-and-response-datasheet.pdf', 'hoja técnica de MDR')}, ${aL('https://www.dell.com/en-us/lp/intel-vpro-platform', 'Dell, Intel vPro')}, ${aL('https://www.delltechnologies.com/asset/es-mx/products/laptops-and-2-in-1s/briefs-summaries/dell-pro-laptops-family-brochure.pdf', 'folleto Dell Pro')} y ${aL('https://www.delltechnologies.com/asset/es-es/products/security/industry-market/achieving-pervasive-security-above-and-below-the-os-whitepaper.pdf', 'whitepaper de Trusted Workspace')}.</p></section>`;
+}
+/* Por despacho: aparece solo si el diagnóstico detectó equipos sin soporte o con Windows 10 (categoría RENOV) */
+const seguridadEquipoHTML = ops => ops.some(h => h.d === 'RENOV') ? `<h3>Seguridad en el equipo</h3><p>Renovar con equipos con seguridad integrada. El partner cotiza.</p><p class="mini">${FRASE_EQUIPO}</p>` : '';
 
 /* ===== Resultados para el Equipo DELTA: reporte colectivo del despacho y reporte individual por alias ===== */
 const pctTxt = (a, n) => n ? Math.round(a / n * 100) + '%' : '—';

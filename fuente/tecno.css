@@ -362,3 +362,27 @@ button.cam-c:focus-visible{outline:3px solid var(--anillo);outline-offset:3px}
 .svc-t span{font-size:.85rem;color:var(--suave)}
 .servicio details{border-top:1px solid var(--borde);padding-top:12px}
 @media (max-width:760px){.svc-t{grid-template-columns:repeat(2,minmax(0,1fr))}.servicio{padding:18px 16px}}
+/* ===== Oferta de respaldo ===== */
+.paq2{gap:14px}
+.paq-c{background:#fff;border:1px solid var(--borde);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.paq-c.basico{border-color:var(--verde);border-top-width:4px}
+.paq-c.robusto{border-top:4px solid var(--linea-in)}
+.paq-c h3{margin:2px 0 0;font-size:1.05rem}
+.paq-c ul{margin:0;padding-left:1.1rem}
+.paq-c .precio{margin:4px 0 0;font-size:1.6rem;font-weight:700;color:var(--osc);line-height:1.1}
+.paq-c .precio small{font-size:.8rem;font-weight:500;color:var(--suave)}
+.pvr-t td,.pvr-t th{vertical-align:top}
+.pvr-t{min-width:560px}
+.esc th[scope=row]{white-space:nowrap}
+.scroll{position:relative}
+.paq-c .pill{align-self:flex-start}
+
+@media (max-width:720px){
+  .pvr-t{min-width:0}
+  .pvr-t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .pvr-t tr{display:block;padding:10px 0;border-bottom:1px solid var(--borde)}
+  .pvr-t th[scope=row],.pvr-t td{display:block;border:0;padding:3px 0}
+  .pvr-t th[scope=row]{font-size:1rem;padding-bottom:6px}
+  .pvr-t td::before{content:attr(data-l);display:block;font-weight:700;font-size:.78rem;color:var(--pri-d)}
+  .pvr-t td+td{margin-top:6px}
+}
