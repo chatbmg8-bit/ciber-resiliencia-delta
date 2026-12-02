@@ -112,7 +112,7 @@ V.inicio = () => {
     ${caminoHTML(null)}
     ${simCard()}
     ${sobreServicio()}`;
-  if (!p) return `<section class="franja">${heroBienvenida('Te damos la bienvenida a la capacitación de ' + esc(d.nombre), 'Unos 50 minutos por tu cuenta, en pasos cortos, más unos 30 en la sesión en vivo. Cada paso suma puntos y algunos te dan sellos para tu libreta.')}${vAlias(d)}</section>${caminoHTML(null)}${simCard()}${sobreServicio()}${dueno(d)}`;
+  if (!p) return `<section class="franja">${heroBienvenida('Te damos la bienvenida a la capacitación de ' + esc(d.nombre), 'Unos 50 minutos por tu cuenta, en pasos cortos, más una sesión en vivo de 60 minutos. Cada paso suma puntos y algunos te dan sellos para tu libreta.')}${vAlias(d)}</section>${caminoHTML(null)}${simCard()}${sobreServicio()}${dueno(d)}`;
   const hechos = MINIMA.filter(x => pasoHecho(p, x)).length, total = MINIMA.length, sig = siguiente(p), compH = COMPL.filter(x => pasoHecho(p, x)).length;
   const minRest = MINIMA.filter(x => !pasoHecho(p, x)).reduce((a, x) => a + pasoMin(x), 0);
   return `<section class="franja">${heroParticipante(d, p)}
