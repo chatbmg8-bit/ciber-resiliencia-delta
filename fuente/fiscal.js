@@ -139,7 +139,7 @@ function lista69bHTML(did) {
     <p><b>Cuándo revisar:</b> al dar de alta un proveedor nuevo, antes de registrar facturas de montos altos y una vez al mes para los proveedores principales.</p>
     <ol class="pasosdoc"><li>Consulta el listado en el portal del SAT y busca al proveedor por su RFC.</li>
     <li><b>Si aparece como presunto:</b> avisa al cliente, pide al proveedor que lo aclare y pon en pausa nuevas operaciones hasta tener certeza.</li>
-    <li><b>Si aparece como definitivo:</b> el cliente tiene 30 días desde la publicación del listado para acreditar que la operación sí ocurrió o corregir su situación (confirma con tu contador cómo se cuentan). Si no lo hace, su sello puede restringirse (art. 17-H Bis, fr. V del CFF).</li>
+    <li><b>Si aparece como definitivo:</b> el cliente tiene 30 días hábiles desde la publicación del listado para acreditar que la operación sí ocurrió o corregir su situación. Si no lo hace, su sello puede restringirse (art. 17-H Bis, fr. V del CFF).</li>
     <li>Reúne la evidencia de la operación: contrato, entregables, pagos y comunicaciones.</li>
     <li>Anota la revisión en la tabla de abajo y guarda la evidencia junto a la contabilidad del cliente.</li></ol>
     <table class="t"><thead><tr><th>Fecha</th><th>Cliente (clave interna)</th><th>Proveedores revisados</th><th>¿Alguno en el listado?</th><th>Qué se hizo</th></tr></thead><tbody>${[1, 2, 3, 4].map(() => '<tr><td><span class="linea">&nbsp;</span></td><td><span class="linea">&nbsp;</span></td><td><span class="linea">&nbsp;</span></td><td><span class="linea">&nbsp;</span></td><td><span class="linea">&nbsp;</span></td></tr>').join('')}</tbody></table>

@@ -26,7 +26,7 @@ function prevenirVsRecuperarHTML() {
     <ul class="mini">
       <li>El escenario de 20 clientes es un supuesto del equipo: una declaración no presentada y un envío de contabilidad electrónica (de $8,050 a $24,130) por cliente.</li>
       <li>Dato regional: un incidente en una PyME de América Latina cuesta en promedio USD 93,000 a 155,000 (≈ $1.8 a $3.0 millones MXN). Fuente: Kaspersky, citado por ${aL('https://mediapyme.substack.com/p/las-perdidas-por-hackeos-a-pymes', 'Media Pyme')}. Es un dato de 2020.</li></ul>
-    <p class="mini">Precios de referencia de fuentes públicas, consultados el 1 dic 2026. No son una cotización. Los montos de multas deben revisarse con el contador antes de entregarse.</p></section>`;
+    <p class="mini">Precios de referencia de fuentes públicas, consultados el 1 dic 2026. No son una cotización. Los montos de multas fueron revisados con un contador (declaración no presentada para 2026; buzón tributario, vigente desde el 1 de enero de 2027).</p></section>`;
 }
 
 /* Pantalla de oportunidad Dell (vista del Equipo DELTA): paquetes, escalera de venta y pendientes */
