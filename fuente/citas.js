@@ -71,3 +71,11 @@ function vBrechas(p) {
     ${caps.length ? `<p class="mini">Cápsulas sugeridas${ints.length ? ' según tus temas' : ''}:</p><div class="caps">${caps.map(c => `<button class="capb" data-a="cap" data-v="${c.id}"><span class="eyebrow">${c.tema}</span><b>${c.titulo}</b><em>${c.min} min</em></button>`).join('')}</div>` : ''}
     <p class="mini">Para temas que van más allá del piloto, pídele al titular o al Equipo DELTA el siguiente programa de capacitación.</p></section>`;
 }
+
+/* Banner al final de cada módulo: recuerda lo obligatorio (no manda nada, solo se ve en la app) */
+function bannerRecordatorio(d, p) {
+  const ss = d && d.fechaSesion ? `La <b>sesión en vivo</b> es el ${fechaLarga(d.fechaSesion, d.horaSesion)}.` : 'La <b>sesión en vivo</b> (60 min) es obligatoria; el Equipo DELTA te dirá la fecha.';
+  const ex = d && d.fechaEntrega ? ` El <b>examen final</b> es por Zoom con el facilitador, antes del ${fechaMx(d.fechaEntrega)}.` : ' El <b>examen final</b> es por Zoom con el facilitador, con la cámara encendida.';
+  const rep = d && d.fechaSesion ? ` Si no te conectas, tienes hasta el ${fechaMx(repoLimite(d))} para reponerla.` : ` Si no te conectas, tienes ${DIAS_REPO} días después para reponerla.`;
+  return `<aside class="banner-rec" role="note"><b>Recuerda lo obligatorio.</b> ${ss}${ex}${rep}${d && enlaceVideoOk(d) ? ` <a href="${esc(d.enlaceVideo)}" target="_blank" rel="noopener">Abrir Zoom</a>` : ''}</aside>`;
+}

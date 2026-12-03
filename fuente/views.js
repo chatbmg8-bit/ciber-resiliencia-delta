@@ -228,14 +228,14 @@ function vRepaso(p) {
     <div class="row end"><button class="btn p" data-a="repfin">Listo, ir al quiz final</button></div>`;
 }
 function vRegla(p) {
-  return `<p><button class="lnk" data-a="reglasalir">← Volver</button></p><p class="eyebrow">Antes del quiz final</p><h1>Examen final con supervisión a distancia</h1>
-    <p class="lead">Se contesta en videollamada con el facilitador del Equipo DELTA. Son 16 preguntas, unos 6 minutos.</p>
+  return `<p><button class="lnk" data-a="reglasalir">← Volver</button></p><p class="eyebrow">Antes del quiz final</p><h1>Examen final por Zoom</h1>
+    <p class="lead">Se contesta por Zoom con el facilitador del Equipo DELTA, en la hora que te indicó. Son 16 preguntas, unos 6 minutos.</p>
     <div class="card regla"><ul class="lista">
-      <li><b>Cámara encendida</b> durante todo el examen, en la ventana que te indicó el Equipo DELTA.</li>
+      <li><b>Cámara encendida</b> en Zoom durante todo el examen, y compartir pantalla si el facilitador te lo pide.</li>
       <li><b>Sin ayuda:</b> sin buscar en internet, sin herramientas de IA, sin apuntes y sin preguntar a compañeros. Lo que importa es saber qué sabes hoy.</li>
       <li><b>Una sola vez:</b> las respuestas se guardan al terminar. Al final ves tu resultado y la explicación de cada pregunta.</li>
       <li><b>Si se corta la conexión:</b> vuelve a entrar y avisa al facilitador; empiezas el examen otra vez desde la pregunta 1.</li></ul>
-      <label class="chk"><input type="checkbox" id="ex-ok"><span>Estoy en la videollamada con el facilitador y acepto estas reglas.</span></label>
+      <label class="chk"><input type="checkbox" id="ex-ok"><span>Estoy en Zoom con el facilitador y acepto estas reglas.</span></label>
       <div class="row end"><button class="btn p" data-a="reglaok">Empezar el examen</button></div></div>`;
 }
 function vQuiz(p) {
@@ -254,6 +254,7 @@ function vModulo(p, n) {
     ${PAUSAS[n] ? `<div class="card pausa"><p class="eyebrow">Pausa de 30 segundos · no cuenta para tu calificación</p><p class="caso">${PAUSAS[n][0]}</p>${(T.pausa || {})[n] ? `<div class="fb bien"><b>Respuesta sugerida.</b> ${PAUSAS[n][1]}</div>` : `<div class="row"><button class="btn" data-a="pausa" data-v="${n}">Ver una respuesta sugerida</button></div>`}</div>` : ''}
     <div class="card ejercicio"><h2>Ejercicio: ${m.ejercicio}</h2>${m.solo ? `<p class="nota">${m.solo}</p>` : ''}${EJ[n](p, did)}</div>
     ${p ? `<div class="card dudas"><h2><label for="duda${n}">¿Qué duda te quedó?</label></h2><textarea id="duda${n}" rows="3" maxlength="300" data-bind="participantes.${p.id}.dudas.${n}" placeholder="Escríbela aquí. La verá el Equipo DELTA y la contestará en la sesión en vivo o en la reunión de entrega.">${esc(((p.dudas || {})[n]) || '')}</textarea><small>No escribas nombres ni datos de clientes. Máximo 300 caracteres.</small></div>` : ''}
+    ${p ? bannerRecordatorio(D(), p) : ''}
     ${m.guia ? `<details class="card guia"><summary>Guía para conversar en la sesión en vivo</summary><ol>${m.guia.map(g => `<li>${g}</li>`).join('')}</ol></details>` : ''}`;
 }
 function calcComp(c) {
@@ -560,7 +561,7 @@ V.despachos = () => {
       <div class="grid3">${fld('Nombre', inp(b + '.nombre', { ph: POR_DEFINIR }))}${fld('Empleados', inp(b + '.empleados', { type: 'number', min: 1 }))}${fld('Computadoras', inp(b + '.computadoras', { type: 'number', min: 0 }))}
       ${fld('Quién decide las compras', inp(b + '.decide', { ph: 'Puesto, por ejemplo: socio director' }))}${fld('Responsable del Equipo DELTA', inp(b + '.responsable', { ph: POR_DEFINIR }))}${fld('Horas invertidas por el equipo', inp(b + '.horas', { type: 'number', min: 0 }))}
       ${fld('Fecha de la sesión en vivo', inp(b + '.fechaSesion', { type: 'date' }))}${fld('Fecha de la reunión de entrega', inp(b + '.fechaEntrega', { type: 'date' }))}
-      ${fld('Hora de la sesión en vivo', inp(b + '.horaSesion', { type: 'time' }), 'Hora de México. Va en el enlace para el personal.')}${fld('Hora de la reunión de entrega', inp(b + '.horaEntrega', { type: 'time' }))}${fld('Enlace de la videollamada', inp(b + '.enlaceVideo', { ph: 'https://…' }), 'Debe empezar con https://. Se usa para la sesión, la entrega y el examen final.')}</div>
+      ${fld('Hora de la sesión en vivo', inp(b + '.horaSesion', { type: 'time' }), 'Hora de México. Va en el enlace para el personal.')}${fld('Hora de la reunión de entrega', inp(b + '.horaEntrega', { type: 'time' }))}${fld('Enlace de Zoom', inp(b + '.enlaceVideo', { ph: 'https://…' }), 'Debe empezar con https://. Se usa para la sesión, la entrega y el examen final.')}</div>
       ${recordatorios(d)}
       <div class="f"><label>Enlace para el personal</label><div class="enlace"><input readonly value="${esc(enlaceDespacho(d.id))}" aria-label="Enlace para el personal"><button class="btn sm" data-a="copiar" data-v="${esc(enlaceDespacho(d.id))}">Copiar enlace</button></div><small>Quien lo abre entra directo a este despacho, sin escribir el código. Sirve cuando la app esté publicada en una dirección web; si se comparte como archivo, el personal escribe el código.</small></div>
       ${seguimiento(d)}

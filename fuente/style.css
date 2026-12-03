@@ -838,3 +838,4 @@ main:has(.sigue-fija){padding-bottom:120px}
 .dudas textarea{width:100%;min-height:84px;font-size:1rem}
 .brechas h3{margin:16px 0 6px}
 .revtit{border-left:5px solid var(--pri)}
+.banner-rec{margin:16px 0;padding:12px 16px;background:var(--ambar-f,#fff6e0);border:1px solid #f3d998;border-left:5px solid #d59a2d;border-radius:10px;color:#4a3300;font-size:.95rem}
