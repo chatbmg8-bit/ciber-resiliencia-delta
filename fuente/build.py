@@ -9,7 +9,7 @@ css = "@font-face{font-family:'Bricolage';src:url(data:font/woff2;base64," + fue
 if TEMA != 'l':
     css = ("@font-face{font-family:'Archivo';src:url(data:font/woff2;base64," + b64('archivo.woff2') + ") format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}\n"
            "@font-face{font-family:'JetBrains';src:url(data:font/woff2;base64," + b64('mono.woff2') + ") format('woff2');font-weight:700;font-display:swap}\n" + css + "\n" + (d / 'tecno.css').read_text(encoding='utf-8'))
-js = '\n'.join((d / f).read_text(encoding='utf-8') for f in ['content.js', 'fiscal_contenido.js', 'core.js', 'ilustraciones.js', 'views.js', 'aprendizaje.js', 'fiscal.js', 'simulaciones.js', 'oferta.js', 'resultados.js', 'juego.js', 'main.js'])
+js = '\n'.join((d / f).read_text(encoding='utf-8') for f in ['content.js', 'fiscal_contenido.js', 'core.js', 'ilustraciones.js', 'views.js', 'aprendizaje.js', 'citas.js', 'fiscal.js', 'simulaciones.js', 'oferta.js', 'resultados.js', 'juego.js', 'main.js'])
 assert '</script' not in js
 FUENTES_WEB = '' if TEMA != 'l' else '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">\n'
 html = f'''<!DOCTYPE html>

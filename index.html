@@ -795,6 +795,64 @@ h1[tabindex="-1"]:focus{outline:none}
 @media (max-width:640px){#app.cons .ctl .btn.sm{white-space:nowrap;padding:5px 10px}}
 .t.tab td{white-space:nowrap}
 
+/* ===== Autoevaluación con niveles descritos ===== */
+.niveles5{list-style:none;margin:0 0 12px;padding:12px 16px;background:var(--pri-f);border-radius:10px;font-size:.95rem;line-height:1.5}
+.niveles5 li{margin:2px 0}
+.f.conf .r5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.f.conf .r5 label{display:block}
+.f.conf .r5 span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:56px;padding:8px 4px}
+.f.conf .r5 span small{font-size:.7rem;font-weight:500;line-height:1.15;font-family:var(--fuente)}
+.f.conf>label{font-size:1.02rem;line-height:1.4}
+.tile small{font-size:.78rem;color:var(--suave);line-height:1.3}
+
+/* ===== Quiz: lectura cómoda (pregunta grande, opciones amplias, fondo claro continuo) ===== */
+.quizv{padding:26px 28px;background:#fff;border:1px solid var(--borde)}
+.quizv h2{font-size:1.4rem;line-height:1.38;margin:6px 0 18px;color:var(--osc);font-weight:650}
+.quizv .eyebrow{font-size:.9rem}
+.quizv .ops{gap:12px}
+.quizv .op{font-size:1.08rem;line-height:1.5;padding:16px 18px;border-width:1.5px;color:var(--tinta);background:#fbfcfb}
+.quizv .op.sel{background:var(--pri-f);box-shadow:inset 0 0 0 2px var(--pri)}
+.quizv .row.end{margin-top:20px}
+.regla{padding:22px 24px}
+@media (max-width:640px){.quizv{padding:18px 16px}.quizv h2{font-size:1.25rem}.quizv .op{font-size:1.04rem;padding:15px 14px}}
+
+/* ===== Estados de módulo: pendiente, sigue este, completado ===== */
+.pill.obl{background:var(--osc);color:#fff}
+.est{display:inline-block;border-radius:20px;padding:2px 10px;font-size:.78rem;font-weight:700;border:1px solid transparent}
+.est-pend{background:#f1f3f2;color:#4a524e;border-color:#d9dedb}
+.est-toca{background:#fff;color:var(--pri-d,#2b3a9a);border-color:var(--pri)}
+.est-ok{background:var(--verde);color:#fff}
+.mod.pend{border-style:dashed}
+.mod.toca{border:2px solid var(--pri);box-shadow:0 0 0 4px var(--pri-f)}
+.mod.hecho{background:var(--verde-f);border-color:var(--verde)}
+.mod.hecho .mod-b b{color:var(--verde)}
+.grp-mod{margin:26px 0 10px;font-size:1.05rem}
+.grp-mod small{font-weight:400;color:var(--suave);margin-left:8px;font-size:.88rem}
+
+/* ===== Barra Continuar fija ===== */
+.sigue-fija{position:fixed;left:50%;transform:translateX(-50%);width:min(960px,calc(100% - 24px));bottom:12px;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:14px 0;padding:12px 16px;background:#fff;border:1px solid var(--borde);border-left:6px solid var(--pri);border-radius:14px;box-shadow:0 10px 30px -12px rgba(22,32,28,.45)}
+.sf-tx{display:flex;flex-direction:column;gap:1px;min-width:0}
+.sf-et{font-size:.8rem;font-weight:700;color:var(--pri)}
+.sf-tx b{font-size:1.02rem;line-height:1.3;color:var(--osc)}
+.sf-min{font-size:.85rem;color:var(--suave)}
+.sigue-fija .btn.p{white-space:nowrap;min-height:48px;padding:10px 20px}
+main:has(.sigue-fija){padding-bottom:120px}
+@media (max-width:640px){.sigue-fija{bottom:8px;flex-direction:column;align-items:stretch;gap:8px;margin:0}.sigue-fija .btn.p{width:100%}.sf-tx b{font-size:.95rem}main:has(.sigue-fija){padding-bottom:170px}}
+
+/* ===== Citas, recordatorios, brechas, pausas, dudas ===== */
+.citas .cita{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--borde)}
+.citas .cita>div:first-child{display:flex;flex-direction:column;gap:2px;min-width:240px;flex:1}
+.citas .cita span{color:var(--osc);font-weight:600}
+.citas .cita small{color:var(--suave)}
+.recs{margin:10px 0}
+.recs .rec{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--borde)}
+.recs .rec p{margin:4px 0 0;font-size:.92rem}
+.pausa{border-left:5px solid var(--violeta,#6a4fb5)}
+.pausa .caso{font-size:1.05rem;margin:4px 0 10px}
+.dudas textarea{width:100%;min-height:84px;font-size:1rem}
+.brechas h3{margin:16px 0 6px}
+.revtit{border-left:5px solid var(--pri)}
+
 /* =====================================================================
    Identidad 3 · "Tecnológica" (tema claro)
    a = Centro de control: índigo para actuar, cian para datos e insignias
@@ -1319,10 +1377,10 @@ const MODULOS = [
   },
   {
     n: 8, titulo: 'La IA en el día a día del despacho: así sí y así no', tema: 'Ejemplos de buen y mal uso de la IA', lugar: 'Después de la sesión (individual)', min: 12,
-    solo: 'Se hace por tu cuenta después de la sesión en vivo. Continúa lo que viste en el Módulo 6 con ejemplos del trabajo diario.',
+    solo: 'Se hace por tu cuenta después de la sesión en vivo. Continúa lo que viste en el Módulo 3 con ejemplos del trabajo diario.',
     ejercicio: 'Así sí o así no, laboratorio de instrucciones y detecta el error',
     leccion: [
-      ['Por qué le importa a tu despacho', 'En el Módulo 6 viste qué información no se pega en una IA. Aquí verás ejemplos del trabajo diario: dónde la IA ahorra tiempo sin riesgo, dónde no conviene usarla y cómo pedirle las cosas para que la respuesta sirva.'],
+      ['Por qué le importa a tu despacho', 'En el Módulo 3 viste qué información no se pega en una IA. Aquí verás ejemplos del trabajo diario: dónde la IA ahorra tiempo sin riesgo, dónde no conviene usarla y cómo pedirle las cosas para que la respuesta sirva.'],
       ['Así sí: usos que suelen funcionar', '<ul><li><b>Redactar y corregir</b> correos, avisos y recordatorios genéricos a clientes ("envía tus estados de cuenta antes del día 5"), sin nombres ni montos reales.</li><li><b>Explicar en lenguaje sencillo</b> un concepto para un cliente, por ejemplo qué es un CFDI de egreso, y revisar la explicación antes de mandarla.</li><li><b>Resumir un texto público</b>, como una publicación oficial, y cotejar el resumen con el original.</li><li><b>Armar plantillas y listas:</b> la checklist del cierre mensual, el orden del día de una junta, el formato para pedir documentos.</li><li><b>Ayuda con hojas de cálculo:</b> pedir una fórmula describiendo las columnas, sin pegar los datos.</li></ul>'],
       ['Así no: usos que traen problemas', '<ul><li><b>Decidir un criterio fiscal</b> o cómo tratar una operación: la IA puede sonar segura y estar equivocada. El criterio es tuyo.</li><li><b>Pegar documentos con datos:</b> XML, estados de cuenta, nóminas o contratos sin anonimizar.</li><li><b>Usar una cita sin abrirla:</b> los artículos, reglas o tesis que menciona la IA pueden no existir o no decir eso.</li><li><b>Fabricar soportes:</b> justificaciones, contratos o recibos de operaciones que no ocurrieron.</li><li><b>Confiar en una voz o un video</b> porque suena como el titular o un cliente: también se usa IA para imitar personas.</li><li><b>Usar cuentas personales</b> o herramientas que el despacho no aprobó para trabajo de clientes.</li></ul>'],
       ['Cómo pedirle las cosas', 'Una buena instrucción tiene cuatro partes: <b>el papel</b> ("actúa como asistente de un despacho contable"), <b>la tarea</b> ("redacta un recordatorio breve"), <b>el contexto sin datos</b> ("para clientes personas físicas") y <b>el formato</b> ("máximo 80 palabras, tono cordial"). Al final pide que señale lo que no sabe: "si algo depende del caso, dilo en vez de suponer".'],
@@ -1656,7 +1714,7 @@ const DIAG = [
   { q: '¿Hay una persona designada como responsable de la seguridad de la información del despacho?', h: 'No hay un responsable de seguridad designado', r: 'Sin responsable, los problemas se detectan tarde y nadie decide durante un incidente.', g: 'alta', a0: 'Nombrar por escrito a un responsable y a un suplente.', a1: 'Reservar dos horas al mes del responsable para revisar pendientes de seguridad.' },
   { q: '¿Existen reglas escritas sobre cómo se maneja la información de los clientes (dónde se guarda y quién la ve)?', h: 'No hay reglas escritas para manejar información de clientes', r: 'Cada persona guarda y comparte a su manera, lo que facilita fugas y pérdidas.', g: 'media', a0: 'Escribir una página de reglas básicas y revisarla con el equipo.', a1: 'Adaptar una plantilla de política con apoyo de un asesor.' },
   { q: '¿El despacho tiene aviso de privacidad y lo da a conocer a sus clientes?', h: 'Falta el aviso de privacidad o no se entrega', r: 'Tratar datos personales sin aviso puede incumplir la LFPDPPP y debilita la confianza del cliente.', g: 'alta', a0: 'Redactar el aviso con base en la ley vigente (artículos 14 a 16) y ponerlo a disposición de cada cliente.', a1: 'Pedir la revisión de un abogado.' },
-  { q: '¿Existe un plan escrito de qué hacer y a quién llamar si ocurre un incidente?', h: 'No hay plan de respuesta ante incidentes', r: 'En una emergencia se pierde tiempo decidiendo qué hacer, justo cuando cada hora cuenta.', g: 'alta', a0: 'Completar e imprimir el plan de una página del Módulo 4.', a1: 'Hacer un simulacro de 30 minutos una vez al año.' },
+  { q: '¿Existe un plan escrito de qué hacer y a quién llamar si ocurre un incidente?', h: 'No hay plan de respuesta ante incidentes', r: 'En una emergencia se pierde tiempo decidiendo qué hacer, justo cuando cada hora cuenta.', g: 'alta', a0: 'Completar e imprimir el plan de una página del Módulo 2.', a1: 'Hacer un simulacro de 30 minutos una vez al año.' },
   { q: '¿Las cartas de servicio o contratos con clientes mencionan la confidencialidad y el manejo de su información?', h: 'Los acuerdos con clientes no cubren confidencialidad', r: 'Ante un problema, no queda claro qué se comprometió el despacho a proteger.', g: 'baja', a0: 'Agregar un párrafo de confidencialidad a la carta de servicios.', a1: 'Revisar el formato de contrato con un abogado.' },
   // 2. Personas
   { q: '¿Todo el personal recibió capacitación sobre fraudes por correo (phishing) en el último año?', h: 'Personal sin capacitación reciente en fraude por correo', r: 'Un clic equivocado puede exponer la información de varios clientes a la vez.', g: 'alta', a0: 'Que todo el equipo complete el Módulo 1 y el simulador.', a1: 'Programar capacitación breve y periódica durante el año.' },
@@ -1679,11 +1737,11 @@ const DIAG = [
   // 5. Respaldos
   { q: '¿La información crítica (contabilidades, XML, nóminas) se respalda de forma automática?', h: 'No hay respaldo automático de la información crítica', r: 'Una falla o un ataque puede dejar al despacho sin la información de sus clientes.', g: 'alta', a0: 'Definir qué se respalda, cada cuándo y quién lo revisa.', a1: 'Implementar un respaldo automático con versiones.', d: 'RESP' },
   { q: '¿Existe al menos una copia de respaldo fuera de la oficina o desconectada?', h: 'Todas las copias están en el mismo lugar', r: 'Un robo, un incendio o un ransomware puede alcanzar el original y su copia al mismo tiempo.', g: 'alta', a0: 'Llevar una copia semanal a un lugar distinto y desconectarla.', a1: 'Agregar un respaldo en un servicio externo.', d: 'RESP' },
-  { q: '¿Se ha probado restaurar un archivo desde el respaldo en los últimos 6 meses?', h: 'El respaldo nunca se ha probado', r: 'Podría descubrirse que el respaldo no sirve justo el día que se necesita.', g: 'alta', a0: 'Hacer la prueba de restauración del Módulo 3 y registrarla.', a1: 'Programar una prueba cada trimestre.', d: 'RESP' },
+  { q: '¿Se ha probado restaurar un archivo desde el respaldo en los últimos 6 meses?', h: 'El respaldo nunca se ha probado', r: 'Podría descubrirse que el respaldo no sirve justo el día que se necesita.', g: 'alta', a0: 'Hacer la prueba de restauración del Módulo 7 y registrarla.', a1: 'Programar una prueba cada trimestre.', d: 'RESP' },
   { q: '¿Se sabe cuánto tiempo tomaría volver a operar y a qué clientes se atendería primero?', h: 'No hay prioridades de recuperación definidas', r: 'Durante un cierre fiscal, recuperar en desorden puede hacer que se incumpla con los clientes más urgentes.', g: 'media', a0: 'Anotar en el plan de respuesta el orden de recuperación por vencimientos.', a1: 'Medir el tiempo real de recuperación en un simulacro.' },
   { q: 'Si falla una computadora clave, ¿el despacho puede seguir trabajando (equipo de reemplazo o acceso alterno)?', h: 'El despacho depende de equipos sin reemplazo', r: 'La falla de un solo equipo puede detener la operación por días.', g: 'media', a0: 'Identificar qué equipo podría usarse como reemplazo temporal.', a1: 'Contar con un equipo de respaldo listo o con garantía de reposición.', d: 'RENOV' },
   // 6. IA
-  { q: '¿Existe una política escrita sobre el uso de herramientas de IA en el despacho?', h: 'No hay política de uso de IA', r: 'Cada persona decide por su cuenta qué pega en una IA, sin criterios comunes.', g: 'media', a0: 'Generar la política de una página del Módulo 7 y firmarla.', a1: 'Revisarla cada seis meses.' },
+  { q: '¿Existe una política escrita sobre el uso de herramientas de IA en el despacho?', h: 'No hay política de uso de IA', r: 'Cada persona decide por su cuenta qué pega en una IA, sin criterios comunes.', g: 'media', a0: 'Generar la política de una página del Módulo 8 y firmarla.', a1: 'Revisarla cada seis meses.' },
   { q: '¿Se sabe qué herramientas de IA usa el personal y con qué cuentas?', h: 'Se desconoce qué herramientas de IA usa el personal', r: 'Puede haber información de clientes en cuentas personales que el despacho no controla.', g: 'media', a0: 'Preguntar al equipo y hacer una lista de herramientas y cuentas.', a1: 'Definir cuentas del despacho con controles de privacidad.' },
   { q: '¿Se evita ingresar datos identificables de clientes (RFC, CURP, XML, estados de cuenta, nóminas) en herramientas de IA?', h: 'Datos de clientes ingresados en herramientas de IA', r: 'La información confidencial puede quedar almacenada fuera del control del despacho.', g: 'alta', a0: 'Establecer la regla de anonimizar antes de pegar y explicarla con ejemplos.', a1: 'Usar cuentas con controles de privacidad administradas por el despacho.', d: 'IA' },
   { q: '¿Los resultados de la IA se verifican siempre antes de usarse o enviarse a un cliente?', h: 'Resultados de IA usados sin verificación', r: 'Un cálculo o fundamento equivocado puede terminar en una declaración firmada por el despacho.', g: 'alta', a0: 'Regla: todo resultado de IA lo revisa una persona contra la fuente oficial.', a1: 'Agregar un paso de revisión en el proceso de cierre.' },
@@ -1699,7 +1757,7 @@ const RIESGOS_PROCESO = [
   { k: 'acceso', h: 'Más personas con acceso de las necesarias', r: 'Cada acceso adicional es una oportunidad más de error o de fuga.', g: 'media', a0: 'Limitar el acceso a quien atiende al cliente.', a1: 'Revisar los permisos cada trimestre.' },
   { k: 'respaldo', h: 'Información sin respaldo en esta etapa', r: 'Si se pierde aquí, habría que pedirla de nuevo al cliente o rehacer el trabajo.', g: 'alta', a0: 'Incluir esta carpeta o sistema en la rutina de respaldo.', a1: 'Automatizar el respaldo con versiones.', d: 'RESP' },
   { k: 'usb', h: 'Uso de memorias USB o equipos personales', r: 'Se pierden con facilidad y pueden introducir programas maliciosos.', g: 'media', a0: 'Evitar USB para información de clientes; usar el canal oficial.', a1: 'Administrar los equipos que acceden a la información.', d: 'GEST' },
-  { k: 'ia', h: 'Documentos de clientes procesados en herramientas de IA sin anonimizar', r: 'Datos fiscales y personales pueden quedar almacenados por un tercero.', g: 'alta', a0: 'Anonimizar antes de usar IA y aplicar la política del Módulo 7.', a1: 'Usar cuentas con controles de privacidad.', d: 'IA' },
+  { k: 'ia', h: 'Documentos de clientes procesados en herramientas de IA sin anonimizar', r: 'Datos fiscales y personales pueden quedar almacenados por un tercero.', g: 'alta', a0: 'Anonimizar antes de usar IA y aplicar la política del Módulo 8.', a1: 'Usar cuentas con controles de privacidad.', d: 'IA' },
   { k: 'papel', h: 'Documentos en papel sin resguardo', r: 'Pueden extraviarse o ser vistos por visitantes.', g: 'baja', a0: 'Guardarlos bajo llave y no dejarlos en escritorios.', a1: 'Digitalizar y destruir el papel que ya no se requiere.' },
   { k: 'eliminacion', h: 'La información no se elimina cuando ya no se necesita', r: 'Se acumulan datos de clientes anteriores que siguen expuestos sin necesidad.', g: 'media', a0: 'Definir plazos de conservación y una revisión anual.', a1: 'Usar borrado seguro al dar de baja equipos y discos.' }
 ];
@@ -1724,13 +1782,13 @@ const PROGRAMA_SUSCRIPCION = [
 const INDICADORES = [
   ['Identificación de phishing', '80% de correos simulados identificados correctamente', 'Simulador del Módulo 1'],
   ['Protección de cuentas', '100% sabe dónde activar MFA cuando está disponible', 'Pregunta del quiz final'],
-  ['Recuperación', 'Cada despacho hace una prueba de restauración', 'Casilla del Módulo 3'],
+  ['Recuperación', 'Cada despacho hace una prueba de restauración', 'Casilla del Módulo 7'],
   ['Respuesta a incidentes', '100% identifica a quién reportar y el plan está completo', 'Quiz final + plan de respuesta'],
   ['Riesgo financiero', 'Cada dueño estima el costo de 1 a 3 días', 'Calculadora del Módulo 5'],
-  ['Uso de IA', 'Política de uso de IA generada', 'Módulo 7']
+  ['Uso de IA', 'Política de uso de IA generada', 'Módulo 8']
 ];
 
-/* ===================== Módulo 8: ejercicios ===================== */
+/* ===================== Módulo 4: ejercicios ===================== */
 const EJ8_OPC = ['Así sí', 'Así no'];
 const EJ8_CASOS = [
   { t: 'Pedirle: "Redacta un recordatorio cordial de 80 palabras para que los clientes envíen sus estados de cuenta antes del día 5".', c: 0, e: 'Es un texto genérico, sin datos de nadie. Solo revisa el tono y la fecha antes de enviarlo.' },
@@ -1773,11 +1831,30 @@ const ERR8 = {
 /* ===================== Seguir aprendiendo ===================== */
 // Autoevaluación de confianza (1 a 5), antes del quiz inicial y antes del quiz final
 const CONFIANZA = [
-  'Reconocer un mensaje fraudulento por correo o WhatsApp',
-  'Saber qué hacer en los primeros minutos de un incidente',
-  'Proteger contraseñas, la e.firma y los accesos',
-  'Saber si nuestros respaldos de verdad funcionan',
-  'Usar la IA sin exponer datos de clientes y revisando lo que responde'
+  'Reconocer un mensaje fraudulento',
+  'Actuar en los primeros minutos de un incidente',
+  'Cuidar las contraseñas de las cuentas del trabajo',
+  'Saber quién tiene acceso a la e.firma de los clientes',
+  'Saber si los respaldos sirven para recuperar la información',
+  'Proteger los datos de clientes al usar IA',
+  'Revisar lo que responde la IA antes de usarlo'
+];
+// Cada reactivo es una pregunta directa con una sola idea; los cinco niveles se describen igual para todos
+const CONF_PREG = [
+  '¿Qué tan seguro estás de poder reconocer un mensaje fraudulento por correo o WhatsApp?',
+  '¿Qué tan seguro estás de saber qué hacer en los primeros minutos de un incidente, como un equipo bloqueado o un mensaje de rescate?',
+  '¿Qué tan seguro estás de que tus contraseñas del trabajo protegen bien tus cuentas?',
+  '¿Qué tan seguro estás de saber quién tiene acceso a la e.firma de los clientes del despacho?',
+  '¿Qué tan seguro estás de que los respaldos del despacho sirven para recuperar la información?',
+  '¿Qué tan seguro estás de poder usar una herramienta de IA sin exponer datos de clientes?',
+  '¿Qué tan seguro estás de revisar lo que responde la IA antes de usarlo en el trabajo?'
+];
+const CONF_NIVELES = [
+  ['Nada seguro', 'No sabría por dónde empezar.'],
+  ['Poco seguro', 'Lo he oído, pero no lo haría solo.'],
+  ['Algo seguro', 'Lo haría con una guía o pidiendo ayuda.'],
+  ['Bastante seguro', 'Lo haría solo en la mayoría de los casos.'],
+  ['Muy seguro', 'Lo haría bien siempre y podría explicárselo a un compañero.']
 ];
 const HABITOS = [
   'Confirmar por teléfono, a un número conocido, todo cambio de cuenta o pago urgente',
@@ -1858,6 +1935,19 @@ const CAPSULAS = [
     cuerpo: '<p>Los mensajes fraudulentos se apoyan en la prisa: "hoy", "urgente", "antes de las 3".</p><ul><li>En días de mucha carga, como los de vencimientos, aplica las mismas reglas aunque cueste un minuto más.</li><li>Una llamada a un número conocido resuelve casi cualquier duda.</li><li>Nadie en el despacho se mete en problemas por verificar.</li></ul>',
     check: { q: 'Es día de vencimientos y llega un pedido urgente de pago. ¿Qué haces?', o: ['Lo pago para no retrasar más el trabajo.', 'Lo verifico por teléfono, aunque tome un minuto.', 'Lo dejo para mañana sin avisar a nadie.'], c: 1, e: 'La prisa es justo lo que busca el fraude.' } }
 ];
+
+/* Pausa de comprobación por módulo: una pregunta breve, sin calificación, con respuesta sugerida */
+const PAUSAS = {
+  1: ['¿En qué te fijas primero en un mensaje que te pide algo con urgencia?', 'En qué te piden: dinero, un cambio de cuenta, una clave, un código o instalar algo. Si es cualquiera de esos, se verifica por otro canal antes de actuar.'],
+  2: ['¿Por qué conviene guardar las e.firmas en una carpeta con acceso limitado y no en una que todos abren?', 'Porque quien tiene la e.firma de un cliente puede actuar como él ante el SAT. Mientras menos personas la abran, menos riesgo de uso indebido o de fuga.'],
+  3: ['¿Qué prueba te dice de verdad si un respaldo sirve?', 'Restaurar un archivo de prueba desde el respaldo y abrirlo. Que el respaldo exista no garantiza que se pueda recuperar.'],
+  4: ['¿Cuál es tu primer movimiento si un equipo muestra un mensaje de rescate?', 'Desconectarlo de la red (cable y Wi-Fi) y avisar de inmediato al responsable. No negociar ni borrar nada por tu cuenta.'],
+  5: ['Además de lo que dejas de facturar, ¿qué más cuesta un día sin operar?', 'Los gastos que se siguen pagando aunque no se trabaje, como la nómina, y el costo técnico de recuperarse. La calculadora los suma.'],
+  6: ['¿Qué quitas de un texto de un cliente antes de pegarlo en una herramienta de IA?', 'Todo dato que identifique o sea sensible: nombres, RFC, CURP, cuentas y montos exactos. Se anonimiza primero.'],
+  7: ['¿Quién responde por un trabajo hecho con ayuda de IA?', 'Quien lo firma o lo entrega. Usar IA no traslada la responsabilidad.'],
+  8: ['Una IA te da la cita de un artículo de ley. ¿Qué haces antes de usarla?', 'La abres en el texto oficial y la verificas. La IA puede inventar artículos o citas que suenan convincentes.'],
+  9: ['¿Qué revisas al recibir facturas de un proveedor nuevo?', 'Que no esté en los listados del SAT del 69-B y que el bien o servicio realmente exista y se haya prestado.']
+};
 
 /* ===== Contenido fiscal y de operación del servicio (comentarios de la presentación, nov 2026) =====
    Todo el contenido fiscal de este archivo debe revisarlo el contador antes del piloto. */
@@ -2028,10 +2118,10 @@ RETOS.push(
 const CUMPLE = [
   { t: 'Resguardo de e.firmas y sellos de clientes', n: ['CFF 17-D', 'CFF 17-H'], d: [11], ef: true, como: 'Sección «e.firmas y sellos», Módulo 9 y anexo 5 del kit' },
   { t: 'Atención a restricciones de sellos, al listado 69-B y a las facturas falsas', n: ['CFF 17-H Bis', 'CFF 69-B', 'CFF 29-A', 'CFF 49 Bis', 'CFF 17-K'], d: [31, 32, 35, 40], como: 'Módulo 9 y anexos 5 y 7 del kit' },
-  { t: 'Conservación de la contabilidad y los XML por cinco años', n: ['CFF 28', 'CFF 30'], d: [21, 22, 33], como: 'Módulo 3, prueba de restauración y anexo 3 del kit' },
+  { t: 'Conservación de la contabilidad y los XML por cinco años', n: ['CFF 28', 'CFF 30'], d: [21, 22, 33], como: 'Módulo 7, prueba de restauración y anexo 3 del kit' },
   { t: 'Medidas de seguridad para los datos personales', n: ['LFPDPPP 18'], d: [2, 6, 13, 14, 15, 19], como: 'Diagnóstico, capacitación y plan de 30 días' },
   { t: 'Aviso a los afectados si hay una vulneración', n: ['LFPDPPP 19'], d: [4], como: 'Plan de respuesta (anexo 1) y plantilla de aviso (anexo 6)' },
-  { t: 'Confidencialidad y secreto profesional', n: ['LFPDPPP 20', 'IMCP'], d: [5, 10, 28], como: 'Módulos 6, 7 y 8 y política de uso de IA (anexo 4)' },
+  { t: 'Confidencialidad y secreto profesional', n: ['LFPDPPP 20', 'IMCP'], d: [5, 10, 28], como: 'Módulos 3, 4 y 8 y política de uso de IA (anexo 4)' },
   { t: 'Aviso de privacidad', n: ['LFPDPPP 14-15'], d: [3], como: 'Acción en el plan de 30 días' }
 ];
 
@@ -2210,6 +2300,11 @@ const oportunidadesVivas = did => oportunidades(did).filter(h => h.estado !== 'D
 
 /* --- Capacitación --- */
 const forma = z => FORMAS[(z && z.forma) || 'A'];
+/* Aciertos: lo que ve la persona ("7 de 16"); el porcentaje queda para reportes del Equipo */
+const nAc = z => z ? Math.round(z.pct * (z.resp ? z.resp.length : 16) / 100) : null;
+const acTxt = z => z ? nAc(z) + ' de ' + (z.resp ? z.resp.length : 16) : '—';
+const difAc = (a, b) => { const d = nAc(b) - nAc(a); return (d >= 0 ? '+' : '') + d + (Math.abs(d) === 1 ? ' acierto' : ' aciertos'); };
+const difPts = (a, b) => (b.pct - a.pct >= 0 ? '+' : '') + r1(b.pct - a.pct) + ' puntos porcentuales';
 function calificar(resp, f) { const Q = FORMAS[f || 'A']; let ok = 0; Q.forEach((q, i) => { if (resp[i] === q.c) ok++; }); return Math.round(ok / Q.length * 1000) / 10; }
 const acierta = (z, marca) => { const Q = forma(z), i = Q.findIndex(q => q[marca]); return z.resp[i] === Q[i].c; };
 const barajar = n => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -2607,6 +2702,10 @@ const sinDespacho = () => `<div class="card aviso"><h2>Primero elige tu despacho
 const LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>';
 /* Ruta del participante: orden en que se recorren los pasos y en qué momento */
 /* Ruta mínima (lo que se mide) y complementaria (a tu ritmo). El Módulo 5 es del dueño o socio. */
+/* Orden y numeración que ve la persona: los obligatorios son 1 a 4 (números internos 1, 4, 6, 8) */
+const ORDEN = [1, 4, 6, 8, 5, 2, 3, 7, 9], OBLIG = [1, 4, 6, 8], COMPL_IDS = [2, 3, 7, 9];
+const dn = n => ORDEN.indexOf(n) + 1;
+const MODS_ORD = ORDEN.map(n => MODULOS[n - 1]);
 const RUTA = [
   ['Antes de la sesión', [['q', 'quizInicial'], ['m', 1]]],
   ['Sesión en vivo', [['m', 4], ['m', 6]]],
@@ -2617,7 +2716,7 @@ const RUTA = [
 const PASOS_RUTA = RUTA.flatMap(([et, xs, comp]) => xs.map(x => ({ et, t: x[0], v: x[1], comp: !!comp })));
 const MINIMA = PASOS_RUTA.filter(x => !x.comp), COMPL = PASOS_RUTA.filter(x => x.comp);
 const pasoHecho = (p, x) => x.t === 'q' ? !!p[x.v] : x.t === 'r' ? !!p.repaso : !!(p.avance || [])[x.v - 1];
-const pasoTxt = x => x.t === 'q' ? (x.v === 'quizInicial' ? 'Quiz inicial' : 'Quiz final') : x.t === 'r' ? 'Repaso: lo esencial de los ' + MODULOS.length + ' módulos' : 'Módulo ' + x.v + '. ' + MODULOS[x.v - 1].titulo;
+const pasoTxt = x => x.t === 'q' ? (x.v === 'quizInicial' ? 'Quiz inicial' : 'Quiz final') : x.t === 'r' ? 'Repaso: lo esencial de los ' + MODULOS.length + ' módulos' : 'Módulo ' + dn(x.v) + '. ' + MODULOS[x.v - 1].titulo;
 const pasoMin = x => x.t === 'q' ? 6 : x.t === 'r' ? 5 : MODULOS[x.v - 1].min;
 const pasoDesc = x => x.t === 'q' ? '16 preguntas, unos 6 minutos.' : x.t === 'r' ? 'Los puntos clave de cada módulo, en una sola pantalla. Unos 5 minutos.' : MODULOS[x.v - 1].ejercicio + ' · ' + MODULOS[x.v - 1].min + ' min';
 const siguiente = p => MINIMA.find(x => !pasoHecho(p, x)) || COMPL.find(x => !pasoHecho(p, x));
@@ -2646,7 +2745,7 @@ const pie = () => { const cons = S.ui.modo === 'consultor'; return `<footer clas
 
 /* ================= MODO DESPACHO ================= */
 const V = {};
-const vAlias = d => { const ps = participantesDe(d.id); return `<div class="card unir"><p class="eyebrow">${esc(d.nombre)}</p><h2>¿Quién va a participar?</h2><p>Escribe solo un alias, por ejemplo "Auxiliar 1" o "Socia". No uses tu nombre completo.</p>
+const vAlias = d => { const ps = participantesDe(d.id); return `<div class="card unir"><p class="eyebrow">${esc(d.nombre)}</p><h2>¿Quién va a participar?</h2><p>Escribe solo un alias, por ejemplo "Auxiliar 1" o "Socia". No uses tu nombre completo.</p><p class="nota"><b>Quién ve tus resultados:</b> el Equipo DELTA y el titular del despacho ven tus resultados individuales (aciertos, avance y dudas). Úsalos para saber dónde reforzar; escribe solo lo que estés de acuerdo en que ellos vean.</p>
   <div class="row"><input id="in-alias" placeholder="Alias" maxlength="30" aria-label="Alias" autocomplete="off"><button class="btn p" data-a="alias">Empezar</button></div>
   <details class="rec"><summary>¿Cambiaste de dispositivo o se borró tu avance?</summary><p class="mini">Pega aquí un mensaje de resultados que hayas enviado al Equipo DELTA (empieza con DELTA1). Tu avance vuelve y continúas con tu alias.</p><textarea id="in-rec" rows="3" placeholder="Pega aquí tu mensaje de resultados"></textarea><div class="row end"><button class="btn sm" data-a="recuperar">Recuperar mi avance</button></div></details>
   ${ps.length ? `<p class="mini">¿Ya empezaste en este dispositivo? Continúa con tu alias:</p><div class="row">${ps.map(x => `<button class="chip" data-a="pid" data-v="${x.id}">${esc(x.alias)}</button>`).join('')}</div>` : ''}</div>`; };
@@ -2655,7 +2754,7 @@ const sobreServicio = () => `<section class="servicio" id="servicio" aria-labell
   <p class="lead">Esto es lo que recibe tu despacho y lo que te pedimos a cambio: tiempo. Todo se hace a distancia y sin instalar nada. <b>Sin costo durante el piloto académico.</b></p>
   <div class="svc-t" role="list">
     <div role="listitem"><b>≈ 50 min</b><span>por persona, a su ritmo, antes de la reunión de entrega</span></div>
-    <div role="listitem"><b>60 min</b><span>sesión en vivo por videollamada; ahí se hacen los módulos 4 y 6</span></div>
+    <div role="listitem"><b>60 min</b><span>sesión en vivo por videollamada; ahí se hacen los módulos 2 y 3</span></div>
     <div role="listitem"><b>≈ 40 min</b><span>del dueño o socio: diagnóstico, e.firmas, TI y calculadora</span></div>
     <div role="listitem"><b>45 min</b><span>reunión de entrega con el dueño o socio</span></div></div>
   <div class="card"><h2>Qué recibe tu despacho</h2><ul class="lista">
@@ -2667,10 +2766,10 @@ const sobreServicio = () => `<section class="servicio" id="servicio" aria-labell
     <div class="scroll"><table class="t"><tbody>
       <tr><th>Antes de la sesión</th><td>≈ 27 min por persona</td><td>Autoevaluación, quiz inicial y Módulo 1 con el simulador de mensajes fraudulentos, cada quien por su cuenta</td></tr>
       <tr><th>Sesión en vivo</th><td>60 min, por videollamada</td><td>Phishing y fraude fiscal, simulacro de ransomware y uso de IA, en equipo</td></tr>
-      <tr><th>Después de la sesión</th><td>≈ 12 min por persona</td><td>Módulo 8: ejemplos de buen y mal uso de la IA</td></tr>
+      <tr><th>Después de la sesión</th><td>≈ 12 min por persona</td><td>Módulo 4: ejemplos de buen y mal uso de la IA</td></tr>
       <tr><th>Antes de la reunión de entrega</th><td>≈ 11 min por persona</td><td>Repaso de lo esencial y quiz final. El dueño o socio contesta además el diagnóstico en tres partes y la calculadora (≈ 40 min; la parte de TI la puede contestar su soporte técnico)</td></tr>
       <tr><th>Reunión de entrega</th><td>45 min, por videollamada</td><td>Con el dueño o socio: reporte, plan de 30 días, prueba de restauración y encuesta</td></tr>
-      <tr><th>Complementario</th><td>≈ 45 min, opcional</td><td>Módulos 2, 3, 7 y 9 (sellos, e.firma y facturas apócrifas), a su ritmo durante la semana</td></tr></tbody></table></div><p class="nota">Todo se hace a distancia. No hace falta instalar nada. Lo obligatorio por persona suma unos 50 minutos, más la sesión en vivo. Después siguen los retos de repaso y la biblioteca, en Seguir aprendiendo.</p></details>
+      <tr><th>Complementario</th><td>≈ 45 min, opcional</td><td>Módulos 6, 7, 8 y 9 (sellos, e.firma y facturas apócrifas), a su ritmo durante la semana</td></tr></tbody></table></div><p class="nota">Todo se hace a distancia. No hace falta instalar nada. Lo obligatorio por persona suma unos 50 minutos, más la sesión en vivo. Después siguen los retos de repaso y la biblioteca, en Seguir aprendiendo.</p></details>
   <details><summary>Lo que incluiría la suscripción después del piloto</summary>
     <div><p>Después del piloto, el programa completo se imparte en tres sesiones y sigue las seis funciones del NIST Cybersecurity Framework 2.0: gobernar, identificar, proteger, detectar, responder y recuperar.</p>
     <div class="scroll"><table class="t"><thead><tr><th>Sesión</th><th>Duración</th><th>Temas</th></tr></thead><tbody>${PROGRAMA_SUSCRIPCION.map(x => `<tr><th>${x[0]}</th><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('')}</tbody></table></div>
@@ -2687,6 +2786,7 @@ V.inicio = () => {
   const minRest = MINIMA.filter(x => !pasoHecho(p, x)).reduce((a, x) => a + pasoMin(x), 0);
   return `<section class="franja">${heroParticipante(d, p)}
     ${sigueBloque(p)}</section>
+    ${citaCard(d, p)}
     ${caminoHTML(p)}
     ${simCard(p)}
     ${libretaResumen(p)}
@@ -2696,7 +2796,7 @@ V.inicio = () => {
     ${sobreServicio()}${dueno(d)}`;
 };
 /* --- Camino gráfico: de «Inicio» a «Meta», con la posición de la persona --- */
-const CAM_SUB = { 'Antes de la sesión': 'Quiz inicial y Módulo 1', 'Sesión en vivo': 'Módulos 4 y 6, en equipo · 60 min', 'Después de la sesión': 'Módulo 8: la IA, así sí y así no', 'Antes de la reunión de entrega': 'Repaso y quiz final' };
+const CAM_SUB = { 'Antes de la sesión': 'Quiz inicial y Módulo 1', 'Sesión en vivo': 'Módulos 2 y 3, en equipo · 60 min', 'Después de la sesión': 'Módulo 4: la IA, así sí y así no', 'Antes de la reunión de entrega': 'Repaso y quiz final' };
 function caminoHTML(p) {
   const et = RUTA.filter(r => !r[2]).map(([n]) => { const xs = PASOS_RUTA.filter(x => x.et === n); const h = p ? xs.filter(x => pasoHecho(p, x)).length : 0; return { n, xs, h, min: xs.reduce((a, x) => a + pasoMin(x), 0), ok: !!p && h === xs.length }; });
   const act = p ? et.findIndex(e => !e.ok) : -1;
@@ -2728,11 +2828,18 @@ function caminoHTML(p) {
   const comp = p ? COMPL.filter(x => pasoHecho(p, x)).length : 0;
   return `<section class="camino" aria-labelledby="h-camino"><h2 id="h-camino" class="sep">Tu camino <small>${p ? (fin ? 'Llegaste a la meta' : 'Etapa ' + (act + 1) + ' de ' + et.length) : 'Cuatro etapas, unos 50 minutos por tu cuenta'}</small></h2>
     <div class="cam-lienzo">${svg('d', 1000, 320, ruta(pts.d, false))}${svg('m', 360, 580, ruta(pts.m, true))}<ol class="cam-ol">${li}</ol></div>
-    <p class="cam-pie">${p ? `Aparte, a tu ritmo: los módulos 2, 3, 7 y 9 (${comp} de ${COMPL.length}).` : 'Al llegar a la meta tienes tu constancia de participación.'} <button class="lnk" data-a="irservicio">¿Qué recibe el despacho? Ver el servicio</button></p></section>`;
+    <p class="cam-pie">${p ? `Aparte, a tu ritmo: los módulos 6, 7, 8 y 9 (${comp} de ${COMPL.length}).` : 'Al llegar a la meta tienes tu constancia de participación.'} <button class="lnk" data-a="irservicio">¿Qué recibe el despacho? Ver el servicio</button></p></section>`;
 }
-function sigueBloque(p) {
+/* Tarjeta de módulo con tres estados: pendiente, sigue este y completado */
+function modCard(m, av, sg) {
+  const i = m.n - 1, hecho = !!av[i], toca = !hecho && sg && sg.t === 'm' && sg.v === m.n;
+  const est = hecho ? 'Completado' : toca ? 'Sigue este' : 'Pendiente';
+  return `<button class="mod ${hecho ? 'hecho' : toca ? 'toca' : 'pend'}" data-a="mod" data-v="${m.n}" aria-label="Módulo ${dn(m.n)}. ${esc(m.titulo)}. ${est}."><span class="mod-il">${ILUS['m' + m.n]}</span><span class="mod-b"><span class="mod-n">Módulo ${dn(m.n)} · ${m.min} min</span><b>${m.titulo}</b><em>${m.ejercicio}</em><span class="tags">${lpill(m.lugar)}${OBLIG.includes(m.n) ? pill('Obligatorio', 'obl') : m.n === 5 ? pill('Dueño o socio') : pill('Complementario')}<span class="est est-${hecho ? 'ok' : toca ? 'toca' : 'pend'}">${hecho ? '✓ ' : ''}${est}</span></span></span>${hecho ? '<span class="mod-sello" aria-hidden="true">Hecho</span>' : `<span class="mod-pts">+${PUNTOS.modulo} pts</span>`}</button>`;
+}
+function sigueBloque(p, fija) {
   const sig = siguiente(p), algo = PASOS_RUTA.some(x => pasoHecho(p, x)), minOk = MINIMA.every(x => pasoHecho(p, x));
   if (!sig) return `<div class="sigue fin"><div><h2>Terminaste toda la capacitación</h2><p>Sigue en <b>Seguir aprendiendo</b>: retos de repaso a los 7, 30 y 90 días, cápsulas nuevas y tu constancia de participación.</p></div><a class="btn p" href="#aprender">Seguir aprendiendo</a></div>`;
+  if (fija) return `${minOk ? `<div class="fb bien"><b>Terminaste la ruta mínima.</b> Ya cuentas en la medición del piloto y tu constancia está en <a href="#aprender">Seguir aprendiendo</a>. Lo que sigue es complementario.</div>` : ''}<div class="sigue-fija" role="region" aria-label="Tu siguiente paso"><div class="sf-tx"><span class="sf-et">${sig.comp ? 'Complementario' : 'Tu siguiente paso'}</span><b>${esc(pasoTxt(sig))}</b><span class="sf-min">${pasoMin(sig)} min</span></div><button class="btn p" data-a="paso" data-v="${sig.t}:${sig.v}">${algo ? 'Continuar' : 'Empezar'}: ${sig.t === 'm' ? 'Módulo ' + dn(sig.v) : pasoTxt(sig).split('.')[0].split(':')[0]}</button></div>`;
   return `${minOk ? `<div class="fb bien"><b>Terminaste la ruta mínima.</b> Ya cuentas en la medición del piloto y tu constancia está en <a href="#aprender">Seguir aprendiendo</a>. Lo que sigue es complementario: profundiza en lo que más te sirva.</div>` : ''}<div class="sigue ${sig.comp ? 'compl' : ''}"><div><p class="eyebrow">${sig.comp ? 'Complementario · a tu ritmo' : 'Tu siguiente paso · ' + sig.et.toLowerCase()}</p><h2>${pasoTxt(sig)}</h2><p>${pasoDesc(sig)}</p></div><button class="btn p" data-a="paso" data-v="${sig.t}:${sig.v}">${algo ? 'Continuar' : 'Empezar'}</button></div>`;
 }
 function dueno(d) {
@@ -2755,49 +2862,63 @@ V.capacitacion = () => {
   if (!p && T.mod === 5) return vModulo(null, 5);
   if (!p) return `<h1>Capacitación</h1>${vAlias(d)}`;
   if (T.conf) return vConfianza(p, T.conf.cual);
+  if (T.regla) return vRegla(p);
   if (T.quiz) return vQuiz(p);
   if (T.repaso) return vRepaso(p);
   if (T.mod) return vModulo(p, T.mod);
   const av = p.avance || [];
-  const qi = p.quizInicial, qf = p.quizFinal;
+  const qi = p.quizInicial, qf = p.quizFinal, sg = siguiente(p);
   return `<h1>Capacitación</h1>
     <p class="activo">Participante: <b>${esc(p.alias)}</b> · <button class="lnk" data-a="pid" data-v="">Cambiar</button> · <a href="#inicio">Ver mi ruta</a></p>
     <p class="lead">Al terminar sabrás reconocer un fraude antes de actuar, qué verificar antes de mover dinero o abrir un archivo, cómo usar la IA sin exponer información de tus clientes y qué hacer en la primera hora de un incidente. Cada módulo es corto y termina con un ejercicio práctico; el quiz inicial y el final miden cuánto avanzaste.</p>
-    ${sigueBloque(p)}
+    ${sigueBloque(p, true)}
     <div class="grid3 res">
-      <div class="tile"><span>Evaluación inicial</span><b>${qi ? r1(qi.pct) + '%' : '—'}</b></div>
-      <div class="tile"><span>Evaluación final</span><b>${qf ? r1(qf.pct) + '%' : '—'}</b></div>
-      <div class="tile ${qi && qf && qf.pct - qi.pct >= 20 ? 'ok' : ''}"><span>Mejora</span><b>${qi && qf ? (qf.pct - qi.pct >= 0 ? '+' : '') + r1(qf.pct - qi.pct) + ' pts' : '—'}</b></div>
+      <div class="tile"><span>Evaluación inicial</span><b>${acTxt(qi)}</b><small>${qi ? 'aciertos · ' + r1(qi.pct) + '% del quiz' : 'aciertos'}</small></div>
+      <div class="tile"><span>Evaluación final</span><b>${acTxt(qf)}</b><small>${qf ? 'aciertos · ' + r1(qf.pct) + '% del quiz' : 'aciertos'}</small></div>
+      <div class="tile ${qi && qf && qf.pct - qi.pct >= 20 ? 'ok' : ''}"><span>Mejora</span><b>${qi && qf ? difAc(qi, qf) : '—'}</b><small>${qi && qf ? difPts(qi, qf) : 'frente al quiz inicial'}</small></div>
     </div>
     <div class="card paso ${qi ? 'hecho' : ''}"><div><h2>Quiz inicial</h2><p>16 preguntas, unos 6 minutos, antes de la sesión en vivo. Contesta lo que sabes hoy; las respuestas se revisan al final del programa.</p></div>
       ${qi ? pill('Completado', 'ok') : '<button class="btn p" data-a="quiz" data-v="quizInicial">Comenzar</button>'}</div>
-    <h2 class="sep">Los ${MODULOS.length} módulos <small>1, 4, 6 y 8 son de la ruta mínima · 2, 3, 7 y 9 complementarios · 5 para el dueño o socio</small></h2>
-    <div class="mods">${MODULOS.map((m, i) => `<button class="mod ${av[i] ? 'hecho' : ''}" data-a="mod" data-v="${m.n}"><span class="mod-il">${ILUS['m' + m.n]}</span><span class="mod-b"><span class="mod-n">Módulo ${m.n} · ${m.min} min</span><b>${m.titulo}</b><em>${m.ejercicio}</em><span class="tags">${lpill(m.lugar)}${[2, 3, 7, 9].includes(m.n) ? pill('Complementario') : m.n === 5 ? pill('Dueño o socio') : ''}${av[i] ? pill('Completado', 'ok') : ''}</span></span>${av[i] ? '<span class="mod-sello" aria-hidden="true">Hecho</span>' : `<span class="mod-pts">+${PUNTOS.modulo} pts</span>`}</button>`).join('')}</div>
+    <h2 class="sep">Los ${MODULOS.length} módulos <small>Obligatorios: 1 a 4 · Módulo 5: dueño o socio · Complementarios: 6 a 9</small></h2>
+    ${[['Obligatorios', 'Son los que mide el piloto, en el orden de la ruta.', OBLIG], ['Para el dueño o socio', 'Lo hace solo quien contesta el diagnóstico.', [5]], ['Complementarios', 'A tu ritmo; no cuentan para la ruta mínima.', COMPL_IDS]].map(([t, s, ids]) => `<h3 class="grp-mod">${t} <small>${s}</small></h3><div class="mods">${ids.map(n => modCard(MODULOS[n - 1], av, sg)).join('')}</div>`).join('')}
     <div class="card paso ${qf ? 'hecho' : ''}"><div><h2>Quiz final</h2><p>16 preguntas equivalentes a las del inicio, con otros casos. Se contesta antes de la reunión de entrega; al terminar verás tu mejora y la explicación de cada respuesta.</p></div>
       ${qf ? pill('Completado', 'ok') : (qi ? '<button class="btn p" data-a="quiz" data-v="quizFinal">Comenzar</button>' : pill('Primero el quiz inicial'))}</div>
     <div class="card paso"><div><h2>Envía tus resultados</h2><p>Tus respuestas se guardan solo en este dispositivo. Al terminar cada etapa, copia tus resultados y pégalos en un mensaje al Equipo DELTA. No incluyen datos de clientes.</p></div><button class="btn p" data-a="codigo">Copiar mis resultados</button></div>
-    ${qf ? `<div class="card"><h2>Respuestas y explicaciones</h2>${[['Quiz final', qf], ['Quiz inicial', qi]].map(([t, z], n) => `<details${n ? '' : ' open'}><summary>${t} · ${r1(z.pct)}%</summary>${forma(z).map((q, i) => `<div class="qa"><p><b>${i + 1}. ${q.q}</b></p><p class="${z.resp[i] === q.c ? 'bien' : 'mal'}">Tu respuesta: ${esc(q.o[z.resp[i]] || 'sin respuesta')}</p>${z.resp[i] === q.c ? '' : `<p>Respuesta correcta: ${esc(q.o[q.c])}</p>`}<p class="exp">${q.e}</p></div>`).join('')}</details>`).join('')}</div>` : ''}`;
+    ${qf ? `<div class="card"><h2>Respuestas y explicaciones</h2>${[['Quiz final', qf], ['Quiz inicial', qi]].map(([t, z], n) => `<details${n ? '' : ' open'}><summary>${t} · ${acTxt(z)} aciertos</summary>${forma(z).map((q, i) => `<div class="qa"><p><b>${i + 1}. ${q.q}</b></p><p class="${z.resp[i] === q.c ? 'bien' : 'mal'}">Tu respuesta: ${esc(q.o[z.resp[i]] || 'sin respuesta')}</p>${z.resp[i] === q.c ? '' : `<p>Respuesta correcta: ${esc(q.o[q.c])}</p>`}<p class="exp">${q.e}</p></div>`).join('')}</details>`).join('')}</div>` : ''}`;
 };
 function vRepaso(p) {
   return `<p><button class="lnk" data-a="repsalir">← Volver</button></p><p class="eyebrow">Antes del quiz final</p><h1>Repaso: lo esencial de los ${MODULOS.length} módulos</h1>
     <p class="lead">Unos 5 minutos. Si hiciste los módulos complementarios, te servirá de recordatorio; si no, aquí está lo más importante de cada uno.</p>
-    <div class="repaso">${MODULOS.map(m => `<div class="card"><p class="eyebrow">Módulo ${m.n}</p><h2>${m.titulo}</h2><ul class="lista">${m.clave.map(c => `<li>${c}</li>`).join('')}</ul></div>`).join('')}</div>
+    <div class="repaso">${MODS_ORD.map(m => `<div class="card"><p class="eyebrow">Módulo ${dn(m.n)}</p><h2>${m.titulo}</h2><ul class="lista">${m.clave.map(c => `<li>${c}</li>`).join('')}</ul></div>`).join('')}</div>
     <div class="row end"><button class="btn p" data-a="repfin">Listo, ir al quiz final</button></div>`;
+}
+function vRegla(p) {
+  return `<p><button class="lnk" data-a="reglasalir">← Volver</button></p><p class="eyebrow">Antes del quiz final</p><h1>Examen final con supervisión a distancia</h1>
+    <p class="lead">Se contesta en videollamada con el facilitador del Equipo DELTA. Son 16 preguntas, unos 6 minutos.</p>
+    <div class="card regla"><ul class="lista">
+      <li><b>Cámara encendida</b> durante todo el examen, en la ventana que te indicó el Equipo DELTA.</li>
+      <li><b>Sin ayuda:</b> sin buscar en internet, sin herramientas de IA, sin apuntes y sin preguntar a compañeros. Lo que importa es saber qué sabes hoy.</li>
+      <li><b>Una sola vez:</b> las respuestas se guardan al terminar. Al final ves tu resultado y la explicación de cada pregunta.</li>
+      <li><b>Si se corta la conexión:</b> vuelve a entrar y avisa al facilitador; empiezas el examen otra vez desde la pregunta 1.</li></ul>
+      <label class="chk"><input type="checkbox" id="ex-ok"><span>Estoy en la videollamada con el facilitador y acepto estas reglas.</span></label>
+      <div class="row end"><button class="btn p" data-a="reglaok">Empezar el examen</button></div></div>`;
 }
 function vQuiz(p) {
   const z = T.quiz, QQ = FORMAS[z.forma], q = QQ[z.i], e = z.resp[z.i], QUIZ = QQ;
   return `<h1>${z.tipo === 'quizInicial' ? 'Quiz inicial' : 'Quiz final'}</h1>
     <div class="prog"><i style="width:${(z.i) / QUIZ.length * 100}%"></i></div>
-    <div class="card"><p class="eyebrow">Pregunta ${z.i + 1} de ${QUIZ.length} · Módulo ${q.m}</p><h2>${q.q}</h2>
+    <div class="card quizv"><p class="eyebrow">Pregunta ${z.i + 1} de ${QUIZ.length} · Módulo ${dn(q.m)}</p><h2>${q.q}</h2>
       <div class="ops">${z.perm[z.i].map(k => `<button class="op ${e === k ? 'sel' : ''}" aria-pressed="${e === k}" data-a="qop" data-v="${k}">${esc(q.o[k])}</button>`).join('')}</div>
       <div class="row end"><button class="btn" data-a="qsalir">Salir sin guardar</button><button class="btn p" data-a="qsig" ${e == null ? 'disabled' : ''}>${z.i === QUIZ.length - 1 ? 'Terminar' : 'Siguiente'}</button></div></div>`;
 }
 function vModulo(p, n) {
   const m = MODULOS[n - 1], did = S.ui.did;
   return `<p>${p ? '<button class="lnk" data-a="mod" data-v="">← Volver a la capacitación</button>' : '<button class="lnk" data-a="alinicio">← Volver al inicio</button>'}</p>
-    <header class="mod-head"><div><p class="eyebrow">Módulo ${m.n} · ${m.tema} ${lpill(m.lugar)}</p><h1>${m.titulo}</h1>${!p ? '<p class="nota">Lo llena el dueño o socio con los números del despacho. No necesita alias.</p>' : `<p class="nota">Al completarlo sumas ${PUNTOS.modulo} puntos.</p>`}</div><div class="mod-head-il">${ILUS['m' + m.n]}</div></header>
+    <header class="mod-head"><div><p class="eyebrow">Módulo ${dn(m.n)} · ${m.tema} ${lpill(m.lugar)}</p><h1>${m.titulo}</h1>${!p ? '<p class="nota">Lo llena el dueño o socio con los números del despacho. No necesita alias.</p>' : `<p class="nota">Al completarlo sumas ${PUNTOS.modulo} puntos.</p>`}</div><div class="mod-head-il">${ILUS['m' + m.n]}</div></header>
     <div class="card leccion"><h2>Microlección <small>lectura de unos ${minLectura(m)} min</small></h2>${m.leccion.map(s => `<h3>${s[0]}</h3><div>${s[1]}</div>`).join('')}${m.clave ? `<div class="clave"><b>Lo esencial</b><ul>${m.clave.map(c => `<li>${c}</li>`).join('')}</ul></div>` : ''}${fuentesHTML(m.fuentes)}</div>
+    ${PAUSAS[n] ? `<div class="card pausa"><p class="eyebrow">Pausa de 30 segundos · no cuenta para tu calificación</p><p class="caso">${PAUSAS[n][0]}</p>${(T.pausa || {})[n] ? `<div class="fb bien"><b>Respuesta sugerida.</b> ${PAUSAS[n][1]}</div>` : `<div class="row"><button class="btn" data-a="pausa" data-v="${n}">Ver una respuesta sugerida</button></div>`}</div>` : ''}
     <div class="card ejercicio"><h2>Ejercicio: ${m.ejercicio}</h2>${m.solo ? `<p class="nota">${m.solo}</p>` : ''}${EJ[n](p, did)}</div>
+    ${p ? `<div class="card dudas"><h2><label for="duda${n}">¿Qué duda te quedó?</label></h2><textarea id="duda${n}" rows="3" maxlength="300" data-bind="participantes.${p.id}.dudas.${n}" placeholder="Escríbela aquí. La verá el Equipo DELTA y la contestará en la sesión en vivo o en la reunión de entrega.">${esc(((p.dudas || {})[n]) || '')}</textarea><small>No escribas nombres ni datos de clientes. Máximo 300 caracteres.</small></div>` : ''}
     ${m.guia ? `<details class="card guia"><summary>Guía para conversar en la sesión en vivo</summary><ol>${m.guia.map(g => `<li>${g}</li>`).join('')}</ol></details>` : ''}`;
 }
 function calcComp(c) {
@@ -2918,7 +3039,7 @@ const EJ = {
       ${fld('Ingresos diarios aproximados (MXN)', inp(b + '.ingresosDia', o), 'Si esos ingresos se recuperan trabajando después, escribe 0.')}${fld('Costo estimado de recuperación técnica (MXN)', inp(b + '.recuperacion', o), 'Soporte, reinstalación, restauración.')}${fld('Clientes con entregas en riesgo', inp(b + '.clientesRiesgo', o))}
       ${fld('Posibles recargos por cliente (MXN)', inp(b + '.recargoCliente', o), 'Estimación propia; déjalo en blanco si no aplica.')}${fld('Utilidad o EBITDA mensual aproximado (MXN, opcional)', inp(b + '.utilidadMes', o), 'Para expresar el costo como porcentaje de tu utilidad. Solo lo ve el Equipo DELTA.')}</div>
       <h3 class="parte">Compara dos escenarios</h3>
-      <div class="grid2">${fld('Días que hoy tardarían en volver a operar', inp(b + '.diasHoy', o), 'Tu mejor estimación. La prueba de restauración del Módulo 3 ayuda a afinarla.')}${fld('Días que tardarían con las medidas del plan', inp(b + '.diasMeta', o), 'Por ejemplo, con respaldo probado y un equipo de reemplazo.')}</div>
+      <div class="grid2">${fld('Días que hoy tardarían en volver a operar', inp(b + '.diasHoy', o), 'Tu mejor estimación. La prueba de restauración del Módulo 7 ayuda a afinarla.')}${fld('Días que tardarían con las medidas del plan', inp(b + '.diasMeta', o), 'Por ejemplo, con respaldo probado y un equipo de reemplazo.')}</div>
       <div id="upd-calc">${UPD.calc()}</div>
       ${prevenirVsRecuperarHTML()}
       <div class="row end"><button class="btn p" data-a="hecho" data-v="5">Guardar y marcar el módulo como completado</button></div>`;
@@ -2962,7 +3083,7 @@ const UPD = {
   diagres: () => {
     const did = S.ui.did, st = diagStats(did), hs = ordenGravedad(hallazgos(did).filter(h => h.origen === 'Diagnóstico'));
     return `<div class="card resumen"><div class="rh"><div><h2>Resultado</h2><p>${st.contestadas} de ${DIAG.length} preguntas contestadas${st.total == null ? '' : ' · madurez general ' + Math.round(st.total) + '%'}</p></div>${sem(st.sem, st.total)}</div>
-      <div class="doms">${st.dom.map(d => `<div class="dom"><span>${d.n}</span><div class="bar"><i class="b-${d.sem}" style="width:${d.pct == null ? 0 : Math.max(4, d.pct)}%"></i></div>${sem(d.sem, d.pct)}</div>`).join('')}</div>
+      <p class="mini">Cómo se calcula el %: «Sí» vale 100, «Parcialmente» vale 50 y «No» vale 0; cada área es el promedio de sus 5 preguntas.</p><div class="doms">${st.dom.map(d => `<div class="dom"><span>${d.n}</span><div class="bar"><i class="b-${d.sem}" style="width:${d.pct == null ? 0 : Math.max(4, d.pct)}%"></i></div>${sem(d.sem, d.pct)}</div>`).join('')}</div>
       <p class="nota">Semáforo: rojo menos de 40%, amarillo de 40% a 70%, verde más de 70%.</p>
       <h3>${hs.length} hallazgo(s) generados por el diagnóstico</h3>${hs.length ? `<ul class="hall">${hs.map(h => `<li><b>${h.id}</b> ${esc(h.titulo)} ${gpill(h.g)}</li>`).join('')}</ul>` : '<p class="nota">Cada respuesta "No" o "Parcialmente" genera un hallazgo con acciones sugeridas.</p>'}<div class="row">${st.contestadas === DIAG.length ? '<button class="btn" data-a="codigo" data-v="diag">Enviar mis resultados al Equipo DELTA</button>' : ''}${siguienteParte(did, 'diagnostico')}</div></div>`;
   },
@@ -2980,7 +3101,7 @@ V.encuesta = () => {
   const b = 'encuesta.' + d.id, e = S.encuesta[d.id], precio = (k, t, h) => fld(t, inp(b + '.' + k, { type: 'number', min: 0, ph: '$ al mes' }), h);
   return `<h1>Encuesta final</h1><p class="lead">La contesta el dueño o socio del despacho. Son 3 minutos y nos ayuda a decidir si este servicio vale la pena.</p>
     <div class="card"><div class="f"><label id="lu">¿Qué tan útil fue el servicio para tu despacho?</label><div class="r5" role="radiogroup" aria-labelledby="lu">${[1, 2, 3, 4, 5].map(v => `<label><input type="radio" name="util" value="${v}" data-num data-bind="${b}.utilidad" ${e.utilidad === v ? 'checked' : ''}><span>${v}</span></label>`).join('')}</div><small>1 = nada útil · 5 = muy útil</small></div>
-      ${fld('¿Qué módulo fue el más útil?', `<select id="${idOf(b + '.modulo')}" data-bind="${b}.modulo"><option value="">Elige…</option>${MODULOS.map(m => `<option value="${m.n}"${String(e.modulo) === String(m.n) ? ' selected' : ''}>${m.n}. ${m.titulo}</option>`).join('')}<option value="otro"${e.modulo === 'otro' ? ' selected' : ''}>Otro</option></select>`)}
+      ${fld('¿Qué módulo fue el más útil?', `<select id="${idOf(b + '.modulo')}" data-bind="${b}.modulo"><option value="">Elige…</option>${MODS_ORD.map(m => `<option value="${m.n}"${String(e.modulo) === String(m.n) ? ' selected' : ''}>${dn(m.n)}. ${m.titulo}</option>`).join('')}<option value="otro"${e.modulo === 'otro' ? ' selected' : ''}>Otro</option></select>`)}
       ${fld('Si quieres, cuéntanos por qué', inp(b + '.moduloOtro'))}
       <div class="f"><label id="lc">¿Contratarías un servicio así de forma mensual?</label><div class="r3" role="radiogroup" aria-labelledby="lc">${['Sí', 'Tal vez', 'No'].map(t => `<label><input type="radio" name="contr" value="${t}" data-bind="${b}.contrataria" ${e.contrataria === t ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div></div></div>
     <div class="card"><h2>¿Cuánto valdría para tu despacho?</h2><p>Imagina que el servicio continúa como suscripción mensual: capacitación periódica, simulacros y seguimiento de los hallazgos. Escribe un precio <b>al mes, en pesos</b>, para cada pregunta. No hay respuestas correctas, y no mostramos precios para no influir en la tuya.</p>
@@ -2995,6 +3116,7 @@ V.reporte = () => {
   const d = D(); if (!d) return sinDespacho();
   const hs = ordenGravedad(hallazgos(d.id)), pl = plan30(d.id), b = 'plan30.' + d.id, ver = T.planTodos ? hs : hs.slice(0, 8), o = { upd: 'rep' };
   return `<div class="row between"><h1>Mi reporte</h1><button class="btn p" data-a="pdf" data-v="reporte">Guardar en PDF</button></div>
+    <div class="card revtit"><h2>Revisión con el titular</h2><p>En la reunión de entrega, el dueño o socio revisa este reporte (incluido el avance de cada persona) y el plan de 30 días. Que lo revise es lo que hace que el personal sí lo haga.</p><div class="f" style="max-width:260px">${fld('Fecha en que lo revisó', inp('despachos.' + d.id + '.revisado', { type: 'date' }))}</div></div>
     <div class="card plan30"><div class="row between"><h2>Plan de 30 días</h2>${hs.length ? '<button class="btn sm" data-a="plan30auto">Proponer las 3 de mayor gravedad</button>' : ''}</div>
       <p>Elige de 3 a 5 acciones y ponles <b>responsable y fecha</b>. Lo que no tiene dueño ni fecha, no se hace. El plan aparece en el reporte y se revisa en la llamada de seguimiento.</p>
       ${hs.length ? `<div class="scroll"><table class="t ed p30"><thead><tr><th>Incluir</th><th>ID</th><th>Acción sin costo</th><th>Responsable (puesto)</th><th>Fecha compromiso</th><th>Hecho</th></tr></thead><tbody>
@@ -3047,7 +3169,7 @@ function controlesHTML(did) {
 function procedimientoHTML(did) {
   const k = kit(did).restauracion, info = INFO_CRITICA.filter((t, i) => k.info && k.info[i]);
   return `<div class="docp">${docHead('Procedimiento de recuperación de archivos críticos', did)}
-    <p><b>Información crítica del despacho:</b> ${info.length ? info.map(esc).join('; ') + '.' : '<span class="linea">por capturar en el Módulo 3</span>'}</p>
+    <p><b>Información crítica del despacho:</b> ${info.length ? info.map(esc).join('; ') + '.' : '<span class="linea">por capturar en el Módulo 7</span>'}</p>
     <p><b>Dónde están los respaldos:</b> ${blanco(k.donde)}</p>
     <p><b>Copia más reciente si hoy fallara todo:</b> ${blanco(k.rpo)} · <b>Tiempo estimado para volver a trabajar:</b> ${blanco(k.rto)}</p>
     <ol class="pasosdoc"><li>Confirma con el responsable qué archivo o carpeta se perdió y de qué fecha se necesita.</li><li>Usa un equipo que funcione bien. Si hubo un ataque, que soporte técnico confirme que está limpio.</li><li>Abre el respaldo y busca la versión de la fecha requerida.</li><li>Restaura en una carpeta nueva, sin sobrescribir lo actual.</li><li>Abre el archivo y comprueba que está completo.</li><li>Anota la fecha, cuánto tardó y cualquier problema.</li></ol>
@@ -3070,6 +3192,8 @@ function reporteHTML(did) {
     <div class="cols2r"><div><h2>Semáforo por área</h2><table class="t semt"><tbody>${st.dom.map(x => `<tr><th>${x.n}</th><td><div class="bar"><i class="b-${x.sem}" style="width:${x.pct == null ? 0 : Math.max(4, x.pct)}%"></i></div></td><td>${sem(x.sem, x.pct)}</td></tr>`).join('')}</tbody></table></div>
     <div><h2>Resultado de la capacitación</h2><div class="grid3 res"><div class="tile"><span>Promedio inicial</span><b>${cs.ini == null ? '—' : r1(cs.ini) + '%'}</b></div><div class="tile"><span>Promedio final</span><b>${cs.fin == null ? '—' : r1(cs.fin) + '%'}</b></div><div class="tile"><span>Mejora</span><b>${cs.mejora == null ? '—' : (cs.mejora >= 0 ? '+' : '') + r1(cs.mejora) + ' pts'}</b></div></div>
       <p class="mini">${cs.n} participante(s); ${cs.pares} con evaluación inicial y final. Simulador de phishing: ${cs.phishing == null ? 'sin datos' : r1(cs.phishing) + '% de aciertos'}.</p>
+      ${(() => { const pp = participantesDe(did).filter(conDatos).sort((a, b) => a.alias.localeCompare(b.alias, 'es')); return pp.length ? `<h3>Avance y resultados por persona</h3><table class="t"><thead><tr><th>Alias</th><th>Quiz inicial</th><th>Quiz final</th><th>Mejora</th><th>Módulos obligatorios</th></tr></thead><tbody>${pp.map(p => `<tr><th>${esc(p.alias)}</th><td>${acTxt(p.quizInicial)}</td><td>${acTxt(p.quizFinal)}</td><td>${p.quizInicial && p.quizFinal ? difAc(p.quizInicial, p.quizFinal) : '—'}</td><td>${OBLIG.filter(n => (p.avance || [])[n - 1]).length} de ${OBLIG.length}</td></tr>`).join('')}</tbody></table><p class="mini">Aciertos entre 16 preguntas. Lo ve el titular del despacho; el personal lo sabe desde que empieza.</p>` : ''; })()}
+      ${S.despachos[did] && S.despachos[did].revisado ? `<p class="mini">Revisado con el titular el ${fechaMx(S.despachos[did].revisado)}.</p>` : ''}
       <h2>Costo estimado de una interrupción</h2>${calcListo(c) ? `<div class="grid3 res">${[1, 2, 3].map(n => `<div class="tile"><span>${n} día${n > 1 ? 's' : ''}</span><b>${mxn(calcCosto(c, n).total)}</b></div>`).join('')}</div><p class="mini">${pill('Supuestos capturados por el despacho', 'sup')} Fuente: calculadora del Módulo 5, datos del propio despacho${c.fecha ? ', ' + fechaMx(c.fecha) : ''}. No es una cifra externa ni un pronóstico. ${utilidadTxt(c)}${num(c.diasHoy) > 0 && c.diasMeta !== '' && c.diasMeta != null ? ` Según el despacho, pasar de ${r1(num(c.diasHoy))} a ${r1(num(c.diasMeta))} día(s) de interrupción evitaría unos ${mxn(calcCosto(c, num(c.diasHoy)).total - calcCosto(c, num(c.diasMeta)).total)} por incidente.` : ''}</p>` : '<p class="mini">Pendiente: el dueño captura sus datos en la calculadora del Módulo 5.</p>'}</div></div>
     ${efResumenHTML(did)}
     <h2>Los ${top.length || 5} hallazgos principales</h2>${top.length ? `<table class="t"><thead><tr><th>ID</th><th>Hallazgo</th><th>Impacto en el negocio</th><th>Fundamento</th><th>Gravedad</th></tr></thead><tbody>${top.map(h => `<tr><th>${h.id}</th><td>${esc(h.titulo)}<br><small>Origen: ${h.origen.toLowerCase()} · ${esc(h.det)}</small></td><td>${esc(h.riesgo)}</td><td>${fundHTML(h.f)}</td><td>${gpill(h.g)}</td></tr>`).join('')}</tbody></table>` : '<p class="mini">Sin hallazgos todavía.</p>'}
@@ -3100,7 +3224,9 @@ V.despachos = () => {
     ${ds.map(d => { const b = 'despachos.' + d.id, ps = participantesDe(d.id); return `<div class="card ${d.id === S.ui.did ? 'activo-c' : ''}"><div class="row between"><h2>${esc(d.nombre)} ${d.stub ? pill('Creado desde un dispositivo; falta registrar', 'g-media') : ''}</h2><span>Código para el personal: <code>${esc(d.id)}</code></span></div>
       <div class="grid3">${fld('Nombre', inp(b + '.nombre', { ph: POR_DEFINIR }))}${fld('Empleados', inp(b + '.empleados', { type: 'number', min: 1 }))}${fld('Computadoras', inp(b + '.computadoras', { type: 'number', min: 0 }))}
       ${fld('Quién decide las compras', inp(b + '.decide', { ph: 'Puesto, por ejemplo: socio director' }))}${fld('Responsable del Equipo DELTA', inp(b + '.responsable', { ph: POR_DEFINIR }))}${fld('Horas invertidas por el equipo', inp(b + '.horas', { type: 'number', min: 0 }))}
-      ${fld('Fecha de la sesión en vivo', inp(b + '.fechaSesion', { type: 'date' }))}${fld('Fecha de la reunión de entrega', inp(b + '.fechaEntrega', { type: 'date' }))}</div>
+      ${fld('Fecha de la sesión en vivo', inp(b + '.fechaSesion', { type: 'date' }))}${fld('Fecha de la reunión de entrega', inp(b + '.fechaEntrega', { type: 'date' }))}
+      ${fld('Hora de la sesión en vivo', inp(b + '.horaSesion', { type: 'time' }), 'Hora de México. Va en el enlace para el personal.')}${fld('Hora de la reunión de entrega', inp(b + '.horaEntrega', { type: 'time' }))}${fld('Enlace de la videollamada', inp(b + '.enlaceVideo', { ph: 'https://…' }), 'Debe empezar con https://. Se usa para la sesión, la entrega y el examen final.')}</div>
+      ${recordatorios(d)}
       <div class="f"><label>Enlace para el personal</label><div class="enlace"><input readonly value="${esc(enlaceDespacho(d.id))}" aria-label="Enlace para el personal"><button class="btn sm" data-a="copiar" data-v="${esc(enlaceDespacho(d.id))}">Copiar enlace</button></div><small>Quien lo abre entra directo a este despacho, sin escribir el código. Sirve cuando la app esté publicada en una dirección web; si se comparte como archivo, el personal escribe el código.</small></div>
       ${seguimiento(d)}
       <div class="row end">${T.confirm === d.id ? `<button class="btn no" data-a="borrar" data-v="${esc(d.id)}">Sí, eliminar el despacho y sus datos</button><button class="btn" data-a="conf" data-v="">Cancelar</button>` : `<button class="btn" data-a="conf" data-v="${esc(d.id)}">Eliminar</button>`}<button class="btn ${d.id === S.ui.did ? '' : 'p'}" data-a="usar" data-v="${esc(d.id)}">${d.id === S.ui.did ? 'Despacho activo' : 'Trabajar con este despacho'}</button></div></div>`; }).join('')}
@@ -3115,10 +3241,16 @@ function seguimiento(d) {
   return `<div class="segui"><div class="row between"><h3>Quién ha enviado resultados</h3><div class="f" style="max-width:220px">${fld('Participantes esperados', inp('despachos.' + d.id + '.esperados', { type: 'number', min: 0, ph: 'Ej. 6' }))}</div></div>
     <div class="grid4 res"><div class="tile ${esp && ini >= esp ? 'ok' : ''}"><span>Quiz inicial</span><b>${de(ini)}</b></div><div class="tile ${esp && fin >= esp ? 'ok' : ''}"><span>Quiz final</span><b>${de(fin)}</b></div><div class="tile"><span>Con los dos (cuentan para la mejora)</span><b>${de(par)}</b></div><div class="tile ${diagListo(d.id) && efListo(d.id) && tiListo(d.id) && en.ts ? 'ok' : ''}"><span>Dueño o socio</span><b style="font-size:1rem">Diagnóstico ${nd}/${DIAG.length} · e.firmas ${efListo(d.id) ? '✓' : 'falta'} · TI ${tiListo(d.id) ? '✓' : 'falta'} · ${en.ts ? 'encuesta ✓' : 'sin encuesta'}</b></div></div>
     ${esp && ini < esp ? `<p class="fb mal">Faltan ${esp - ini} persona(s) por enviar el quiz inicial. Si alguien no aparece en la lista, todavía no ha mandado ningún código.</p>` : ''}
-    ${ps.length ? `<div class="scroll"><table class="t segt"><thead><tr><th>Alias</th><th>Quiz inicial</th><th>Módulo 1</th><th>Sesión en vivo (4 y 6)</th><th>Quiz final</th><th>Última actividad</th></tr></thead><tbody>${ps.map(p => { const av = p.avance || []; return `<tr><th><button class="lnk" data-a="rp" data-v="${p.id}">${esc(p.alias)}</button></th><td>${si(p.quizInicial, p.quizInicial ? r1(p.quizInicial.pct) + '%' : '')}</td><td>${si(av[0])}</td><td>${av[3] && av[5] ? si(1) : av[3] || av[5] ? '<span class="ok-t">1 de 2</span>' : '<span class="falta">Falta</span>'}</td><td>${si(p.quizFinal, p.quizFinal ? r1(p.quizFinal.pct) + '%' : '')}</td><td>${ult(p)}</td></tr>`; }).join('')}</tbody></table></div>` : '<p class="nota">Aún no llega ningún código de este despacho. Se importan en Datos.</p>'}
+    ${ps.length ? `<div class="scroll"><table class="t segt"><thead><tr><th>Alias</th><th>Quiz inicial</th><th>Obligatorios (1 a 4)</th><th>Sesión en vivo</th><th>Quiz final</th><th>Mejora</th><th>Dudas</th><th>Última actividad</th></tr></thead><tbody>${ps.map(p => { const av = p.avance || [], nob = OBLIG.filter(n => av[n - 1]).length, nd = Object.values(p.dudas || {}).filter(x => String(x).trim()).length; return `<tr><th><button class="lnk" data-a="rp" data-v="${p.id}">${esc(p.alias)}</button></th><td>${si(p.quizInicial, acTxt(p.quizInicial))}</td><td>${nob === OBLIG.length ? si(1, '4 de 4') : nob ? `<span class="ok-t">${nob} de 4</span>` : '<span class="falta">Falta</span>'}</td><td>${repoEstado(d, p) === 'na' ? (sesionHecha(p) ? si(1) : '—') : repoTxt(d, p)}</td><td>${si(p.quizFinal, acTxt(p.quizFinal))}</td><td>${p.quizInicial && p.quizFinal ? difAc(p.quizInicial, p.quizFinal) + ' (' + difPts(p.quizInicial, p.quizFinal).replace(' puntos porcentuales', ' pp') + ')' : '—'}</td><td>${nd || '—'}</td><td>${ult(p)}</td></tr>`; }).join('')}</tbody></table></div>` : '<p class="nota">Aún no llega ningún código de este despacho. Se importan en Datos.</p>'}
     <p class="mini">Diagnóstico ${nd === DIAG.length ? 'completo' : nd + ' de ' + DIAG.length} · e.firmas y sellos ${efListo(d.id) ? 'completo' : 'pendiente'} · TI ${tiListo(d.id) ? 'completo' : 'pendiente'} · calculadora ${calcListo(k.calculadora) ? 'capturada' : 'pendiente'} · encuesta ${en.ts ? 'enviada' : 'pendiente'}. "Última actividad" es la hora en que la persona contestó algo en su dispositivo, según el último código recibido.</p></div>`;
 }
-const enlaceDespacho = id => baseURL() + '?d=' + id;
+const enlaceDespacho = id => {
+  const d = S.despachos[id] || {}, q = ['d=' + id];
+  if (d.fechaSesion) q.push('s=' + d.fechaSesion + (d.horaSesion ? 'T' + d.horaSesion : ''));
+  if (d.fechaEntrega) q.push('e=' + d.fechaEntrega + (d.horaEntrega ? 'T' + d.horaEntrega : ''));
+  if (/^https:\/\//i.test(d.enlaceVideo || '')) q.push('u=' + encodeURIComponent(d.enlaceVideo));
+  return baseURL() + '?' + q.join('&');
+};
 const sinDespachoC = () => `<div class="card aviso"><h2>Elige un despacho</h2><p>Registra o selecciona un despacho en la pantalla <a href="#despachos">Despachos</a>.</p></div>`;
 V.proceso = () => {
   const d = D(); if (!d) return sinDespachoC();
@@ -3166,12 +3298,12 @@ V.datos = () => `<h1>Datos</h1>
   <div class="card"><h2>Acceso del equipo en este dispositivo</h2><p>Este dispositivo recuerda el código del Equipo DELTA. Si es un equipo compartido o de un despacho, cierra el acceso al terminar.</p><div class="row"><button class="btn" data-a="bloquear">Cerrar el acceso del equipo</button></div></div>
   <div class="card"><h2>Dónde se guardan los datos</h2><p>En el navegador de este dispositivo. No se envían a ningún servidor. Si se borra el historial del navegador, se pierden: guarda un respaldo JSON al terminar cada encuentro.</p></div>`;
 
-/* ===== Módulo 8 (ejercicios) y "Seguir aprendiendo": retos espaciados, niveles, metas, biblioteca y constancia ===== */
+/* ===== Módulo 4 (ejercicios) y "Seguir aprendiendo": retos espaciados, niveles, metas, biblioteca y constancia ===== */
 FIJO.ej8 = 1; FIJO.reto = 0;
 ITEMS.ej8 = EJ8_CASOS.map(x => ({ q: x.t, o: EJ8_OPC, c: x.c, fb: k => (k === x.c ? '' : 'Es «' + EJ8_OPC[x.c].toLowerCase() + '». ') + x.e + (x.mejor ? '<br><b>Mejor así:</b> ' + x.mejor : '') }));
 ITEMS.reto = [];
 
-/* ---------- Ejercicio del Módulo 8 ---------- */
+/* ---------- Ejercicio del Módulo 4 ---------- */
 function marcarSel(key, data, z) { // lista de casillas con revisión: data = [[texto, correcta, explicación]]
   return `<fieldset class="sen" ${z.rev ? 'disabled' : ''}>${data.map((x, i) => `<label class="chk ${z.rev ? (!!z.m[i] === x[1] ? 'r-ok' : 'r-mal') : ''}"><input type="checkbox" data-sel="${key}:${i}" ${z.m[i] ? 'checked' : ''}><span>${x[0]}${z.rev ? `<small><b>${x[1] ? 'Sí.' : 'No.'}</b> ${x[2]}</small>` : ''}</span></label>`).join('')}</fieldset>`;
 }
@@ -3192,10 +3324,10 @@ EJ[8] = (p) => {
 /* ---------- Autoevaluación de confianza ---------- */
 function vConfianza(p, cual) {
   const prev = (p.conf && p.conf[cual]) || {};
-  return `<p><button class="lnk" data-a="confsalir">← Volver</button></p><p class="eyebrow">${cual === 'pre' ? 'Antes del quiz inicial' : 'Antes del quiz final'}</p><h1>¿Qué tan seguro te sientes hoy?</h1>
-    <p class="lead">Un minuto. No cuenta para tu calificación: sirve para que tú veas tu avance${cual === 'post' ? ' frente a lo que contestaste al inicio' : ''}.</p>
-    <div class="card">${CONFIANZA.map((t, i) => `<div class="f conf"><label id="cf${i}">${t}</label><div class="r5" role="radiogroup" aria-labelledby="cf${i}">${[1, 2, 3, 4, 5].map(v => `<label><input type="radio" name="cf${i}" value="${v}" data-cf="${i}" ${prev[i] === v ? 'checked' : ''}><span>${v}</span></label>`).join('')}</div></div>`).join('')}
-      <small>1 = nada seguro · 5 = muy seguro</small>
+  return `<p><button class="lnk" data-a="confsalir">← Volver</button></p><p class="eyebrow">${cual === 'pre' ? 'Antes del quiz inicial' : 'Antes del quiz final'}</p><h1>¿Qué tan seguro estás hoy?</h1>
+    <p class="lead">Unos dos minutos, 7 preguntas. Elige el nivel que mejor te describe hoy. No cuenta para tu calificación: sirve para que tú veas tu avance${cual === 'post' ? ' frente a lo que contestaste al inicio' : ''}.</p>
+    <div class="card"><ol class="niveles5" aria-label="Qué significa cada número">${CONF_NIVELES.map((n, k) => `<li><b>${k + 1} · ${n[0]}:</b> ${n[1]}</li>`).join('')}</ol>
+    ${CONF_PREG.map((t, i) => `<div class="f conf"><label id="cf${i}">${i + 1}. ${t}</label><div class="r5" role="radiogroup" aria-labelledby="cf${i}">${[1, 2, 3, 4, 5].map(v => `<label title="${CONF_NIVELES[v - 1][0]}: ${CONF_NIVELES[v - 1][1]}"><input type="radio" name="cf${i}" value="${v}" data-cf="${i}" ${prev[i] === v ? 'checked' : ''}><span>${v}<small>${CONF_NIVELES[v - 1][0]}</small></span></label>`).join('')}</div></div>`).join('')}
       <div class="row end"><button class="lnk" data-a="confomitir">Omitir</button><button class="btn p" data-a="confok">Guardar y empezar el quiz</button></div></div>`;
 }
 
@@ -3248,7 +3380,7 @@ function niveles(p) {
     { n: 1, t: 'En formación', d: 'Empezaste tu capacitación.', req: [] },
     { n: 2, t: 'Alerta', d: 'Reconoces los riesgos principales y sabes cómo actuar.', req: [['Completar la ruta mínima', minOk]] },
     { n: 3, t: 'Practicante', d: 'Llevas lo aprendido a tu trabajo diario.', req: [['Elegir tus hábitos', !!(m.habitos && m.habitos.length)], ['Reto de los 7 días', retoHecho(p, 0)], ['Leer 2 cápsulas de la biblioteca', capsLeidas(p) >= 2]] },
-    { n: 4, t: 'Guardián', d: 'Dominas los temas complementarios y los sostienes en el tiempo.', req: [['Reto de los 30 días', retoHecho(p, 1)], ['Módulos complementarios 2, 3, 7 y 9', !!(av[1] && av[2] && av[6] && av[8])], ['Leer 5 cápsulas', capsLeidas(p) >= 5]] },
+    { n: 4, t: 'Guardián', d: 'Dominas los temas complementarios y los sostienes en el tiempo.', req: [['Reto de los 30 días', retoHecho(p, 1)], ['Módulos complementarios 6, 7, 8 y 9', !!(av[1] && av[2] && av[6] && av[8])], ['Leer 5 cápsulas', capsLeidas(p) >= 5]] },
     { n: 5, t: 'Referente', d: 'Puedes orientar a tus compañeros.', req: [['Reto de los 90 días', retoHecho(p, 2)], ['Revisar tus hábitos', !!m.revision], ['Leer toda la biblioteca', capsLeidas(p) >= CAPSULAS.length]] }
   ];
 }
@@ -3257,12 +3389,12 @@ function nivel(p) { const ns = niveles(p); let k = 0; for (let i = 1; i < ns.len
 /* ---------- Constancia de participación ---------- */
 function constanciaHTML(p, nombre) {
   const d = S.despachos[p.despachoId], nv = nivel(p).act, av = p.avance || [];
-  const mods = MODULOS.filter((m, i) => av[i]).map(m => `${m.n}. ${m.titulo}`), horas = PASOS_RUTA.filter(x => pasoHecho(p, x)).reduce((a, x) => a + pasoMin(x), 0) + 60;
+  const mods = MODS_ORD.filter(m => av[m.n - 1]).map(m => `${dn(m.n)}. ${m.titulo}`), horas = PASOS_RUTA.filter(x => pasoHecho(p, x)).reduce((a, x) => a + pasoMin(x), 0) + 60;
   const folio = 'DELTA-' + (d ? d.id.replace('D-', '') : '') + '-' + String(p.id || '').slice(-4).toUpperCase();
   return `<div class="docp const"><div class="const-sello">${ILUS.sello_doc}</div><p class="eyebrow">Ciber Resiliencia como Servicio · Equipo DELTA</p><h1>Constancia de participación</h1>
     <p class="c-a">Se hace constar que</p><p class="c-n">${esc(nombre || p.alias)}</p>
     <p class="c-a">de ${esc(d ? d.nombre : '')} completó la capacitación en ciberseguridad para despachos contables, con una dedicación aproximada de ${r1(horas / 60)} horas, y alcanzó el nivel <b>${nv.n}. ${nv.t}</b>.</p>
-    <table class="t"><tbody><tr><th>Módulos completados</th><td>${mods.map(esc).join('<br>') || '—'}</td></tr><tr><th>Evaluación inicial → final</th><td>${p.quizInicial ? r1(p.quizInicial.pct) + '%' : '—'} → ${p.quizFinal ? r1(p.quizFinal.pct) + '%' : '—'}</td></tr><tr><th>Retos de repaso</th><td>${(p.retos || []).filter(r => r.k !== 'p').length} de ${RETOS_DIAS.length}</td></tr><tr><th>Fecha</th><td>${fechaMx(hoy())}</td></tr><tr><th>Folio</th><td>${folio}</td></tr></tbody></table>
+    <table class="t"><tbody><tr><th>Módulos completados</th><td>${mods.map(esc).join('<br>') || '—'}</td></tr><tr><th>Evaluación inicial → final</th><td>${acTxt(p.quizInicial)} → ${acTxt(p.quizFinal)} aciertos</td></tr><tr><th>Retos de repaso</th><td>${(p.retos || []).filter(r => r.k !== 'p').length} de ${RETOS_DIAS.length}</td></tr><tr><th>Fecha</th><td>${fechaMx(hoy())}</td></tr><tr><th>Folio</th><td>${folio}</td></tr></tbody></table>
     <div class="firmas"><div><span></span>Equipo DELTA</div></div>
     <p class="mini">Constancia de participación en un piloto académico del Equipo DELTA (Reto Dell). No es una certificación ni tiene validez oficial: no la emite un organismo certificador ni CONOCER. Dell no respalda ni patrocina este programa.</p></div>`;
 }
@@ -3295,6 +3427,7 @@ V.aprender = () => {
         <div class="row end"><button class="btn p sm" data-a="habok">Guardar mis hábitos</button></div>
         ${m.fecha ? `<div class="revhab"><p><b>¿Los estás cumpliendo?</b> ${m.revision ? `Tu respuesta del ${fechaMx(m.revision.fecha)}: <b>${esc(m.revision.r)}</b>.` : 'Revísalo cuando hagas el reto de los 30 días.'}</p><div class="row">${['Sí', 'En parte', 'Todavía no'].map(x => `<button class="chip ${m.revision && m.revision.r === x ? 'on' : ''}" data-a="habrev" data-v="${x}">${x}</button>`).join('')}</div></div>` : ''}</div>
     </div>
+    ${vBrechas(p)}
     <h2 class="sep">Biblioteca <small>${capsLeidas(p)} de ${CAPSULAS.length} leídas · cápsulas de 2 minutos</small></h2>
     <div class="caps">${CAPSULAS.map(c => `<button class="capb ${(p.caps || {})[c.id] ? 'hecho' : ''}" data-a="cap" data-v="${c.id}"><span class="eyebrow">${c.tema}</span><b>${c.titulo}</b><em>${c.min} min${(p.caps || {})[c.id] ? ' · ✓ leída' : ''}</em></button>`).join('')}</div>
     <div class="card"><h2>No pierdas tu avance</h2><p>Tu avance vive en este navegador. Para protegerlo:</p><ul class="lista"><li><b>Instala la app en tu celular:</b> en Android (Chrome), menú ⋮ → "Agregar a la pantalla principal"; en iPhone (Safari), Compartir → "Agregar a inicio".</li><li><b>Envía tus resultados</b> al Equipo DELTA de vez en cuando: ese mismo código te sirve para recuperar tu avance si cambias de dispositivo o se borra.</li><li>Si usas iPhone y pasas semanas sin abrir la app, Safari puede borrar lo que guardan los sitios web. Instalada en la pantalla de inicio está más protegida.</li></ul><div class="row"><button class="btn" data-a="codigo">Copiar o enviar mis resultados</button></div></div>`;
@@ -3310,6 +3443,80 @@ function vConstancia(p) {
     <div class="card"><p>Puedes poner tu nombre en la constancia. <b>No se guarda</b> en la app ni se envía al Equipo DELTA: solo aparece en el PDF que descargas.</p>
       <div class="row"><input id="in-nom" maxlength="80" placeholder="${esc(p.alias)}" aria-label="Nombre para la constancia" style="max-width:340px"><button class="btn" data-a="constver">Actualizar vista</button><button class="btn p" data-a="constpdf">Guardar en PDF</button></div></div>
     <div class="paper" id="const-prev">${constanciaHTML(p, T.nomConst || '')}</div>`;
+}
+
+/* ===== Citas, recordatorios, reposición de la sesión en vivo y brechas ===== */
+const DIAS_REPO = 7;
+const DIAS_N = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const MESES_N = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+function fechaLarga(f, h) {
+  if (!f) return '';
+  const [y, m, d] = f.split('-').map(Number), x = new Date(y, m - 1, d);
+  return DIAS_N[x.getDay()] + ' ' + d + ' de ' + MESES_N[m - 1] + (h ? ', ' + h + ' h (hora de México)' : '');
+}
+function citaDe(d, k) {
+  return k === 's'
+    ? { k, t: 'Sesión en vivo', f: d.fechaSesion, h: d.horaSesion, min: 60, que: 'Videollamada de 60 minutos con el facilitador. Es obligatoria: ahí se hacen los módulos 2 y 3 en equipo.' }
+    : { k, t: 'Reunión de entrega', f: d.fechaEntrega, h: d.horaEntrega, min: 45, que: 'Videollamada de 45 minutos con el dueño o socio: reporte, plan de 30 días, prueba de restauración y encuesta.' };
+}
+const enlaceVideoOk = d => /^https:\/\/[^\s]+$/i.test((d && d.enlaceVideo) || '');
+function icsCita(d, k) {
+  const c = citaDe(d, k), z = s => s.replace(/-/g, ''), h = (c.h || '09:00').replace(':', '') + '00';
+  const fin = new Date(0); const [H, M] = (c.h || '09:00').split(':').map(Number); fin.setHours(H, M + c.min, 0, 0);
+  const hf = String(fin.getHours()).padStart(2, '0') + String(fin.getMinutes()).padStart(2, '0') + '00';
+  const desc = c.que + (enlaceVideoOk(d) ? '\\nEnlace: ' + d.enlaceVideo : '');
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Equipo DELTA//Ciber Resiliencia//ES', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', 'UID:' + d.id + '-' + k + '@equipo-delta', 'DTSTAMP:' + z(hoy()) + 'T000000', 'DTSTART:' + z(c.f) + 'T' + h, 'DTEND:' + z(c.f) + 'T' + hf,
+    'SUMMARY:' + c.t + ' · Ciber Resiliencia', 'DESCRIPTION:' + desc, enlaceVideoOk(d) ? 'URL:' + d.enlaceVideo : '', 'BEGIN:VALARM', 'TRIGGER:-PT1H', 'ACTION:DISPLAY', 'DESCRIPTION:' + c.t + ' en una hora', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
+}
+/* Reposición: quien no se conectó tiene 7 días naturales después de la sesión */
+const repoLimite = d => d && d.fechaSesion ? sumaDias(d.fechaSesion, DIAS_REPO) : null;
+const sesionHecha = p => !!((p.avance || [])[3] && (p.avance || [])[5]);
+function repoEstado(d, p) {
+  if (!d || !d.fechaSesion || hoy() < d.fechaSesion) return 'na';
+  if (sesionHecha(p)) return 'ok';
+  return hoy() <= repoLimite(d) ? 'pend' : 'venc';
+}
+const repoTxt = (d, p) => { const e = repoEstado(d, p); return e === 'ok' ? '✓ Hecha' : e === 'pend' ? 'Por reponer · vence ' + fechaMx(repoLimite(d)) : e === 'venc' ? 'Reposición vencida (' + fechaMx(repoLimite(d)) + ')' : '—'; };
+
+function citaCard(d, p) {
+  const cs = ['s', 'e'].map(k => citaDe(d, k)).filter(c => c.f);
+  if (!cs.length) return '';
+  const e = repoEstado(d, p);
+  return `<section class="card citas" aria-labelledby="h-citas"><h2 id="h-citas">Tus citas</h2>
+    ${cs.map(c => `<div class="cita"><div><b>${c.t}</b><span>${fechaLarga(c.f, c.h)}</span><small>${c.que}</small></div><div class="row">${enlaceVideoOk(d) ? `<a class="btn p sm" href="${esc(d.enlaceVideo)}" target="_blank" rel="noopener">Unirme a la videollamada</a>` : ''}<button class="btn sm" data-a="icscita" data-v="${c.k}">Agregar al calendario</button></div></div>`).join('')}
+    <div class="fb ${e === 'venc' ? 'mal' : e === 'ok' ? 'bien' : ''}"><b>¿No pudiste conectarte a la sesión en vivo?</b> Tienes ${DIAS_REPO} días después de la fecha (hasta el ${fechaMx(repoLimite(d))}) para hacer por tu cuenta los módulos 2 y 3 aquí en la app, y un repaso de 15 minutos con el facilitador. Avisa al Equipo DELTA para agendarlo. ${e === 'ok' ? '<b>Tu sesión ya está hecha.</b>' : e === 'pend' ? '<b>Todavía estás a tiempo.</b>' : e === 'venc' ? '<b>El plazo ya pasó; avisa al Equipo DELTA.</b>' : ''}</div></section>`;
+}
+function recordatorios(d) {
+  if (!d.fechaSesion) return '';
+  const lnk = enlaceVideoOk(d) ? '\nEnlace: ' + d.enlaceVideo : '';
+  const cuando = fechaLarga(d.fechaSesion, d.horaSesion);
+  const msgs = [
+    ['3 días antes', `Hola. Te recordamos que el ${cuando} es la sesión en vivo de ciberseguridad (60 min, por videollamada). Es obligatoria. Antes, entra a la app, haz la autoevaluación, el quiz inicial y el Módulo 1 (unos 30 min).${lnk}\nSi no puedes conectarte, avísanos: tienes ${DIAS_REPO} días para reponerla.`],
+    ['1 día antes', `Mañana es la sesión en vivo: ${cuando}. Ten a la mano tu celular o computadora con cámara y micrófono. ¿Ya hiciste el quiz inicial y el Módulo 1?${lnk}`],
+    ['1 hora antes', `En una hora empieza la sesión en vivo (${d.horaSesion || 'hora indicada'}).${lnk}\nTe esperamos. Si no puedes conectarte, avísanos hoy mismo.`]
+  ];
+  return `<details class="recs"><summary>Recordatorios para el personal (WhatsApp)</summary><p class="mini">La app no manda notificaciones: copia el mensaje y envíalo tú, en la fecha que dice cada uno.</p>${msgs.map(m => `<div class="rec"><div><b>${m[0]}</b><p>${esc(m[1]).replace(/\n/g, '<br>')}</p></div><button class="btn sm" data-a="copiart" data-v="${esc(m[1])}">Copiar</button></div>`).join('')}</details>`;
+}
+
+/* ---------- Brechas por módulo (quiz inicial → final) ---------- */
+function brechas(p) {
+  const f = z => { const o = {}; if (!z) return o; forma(z).forEach((q, i) => { o[q.m] = o[q.m] || { n: 0, ok: 0 }; o[q.m].n++; if (z.resp[i] === q.c) o[q.m].ok++; }); return o; };
+  const a = f(p.quizInicial), b = f(p.quizFinal);
+  return MODS_ORD.filter(m => (b[m.n] || a[m.n])).map(m => ({ m, a: a[m.n], b: b[m.n], falla: b[m.n] ? b[m.n].n - b[m.n].ok : 0 }));
+}
+const TEMAS_INT = ['Fraude', 'Accesos', 'Equipos', 'IA'];
+function vBrechas(p) {
+  if (!p.quizFinal) return '';
+  const br = brechas(p), pend = br.filter(x => x.falla > 0).sort((x, y) => y.falla - x.falla);
+  const m = p.meta || {}, ints = m.intereses || [];
+  const caps = CAPSULAS.filter(c => !(p.caps || {})[c.id]).sort((x, y) => (ints.includes(y.tema) ? 1 : 0) - (ints.includes(x.tema) ? 1 : 0)).slice(0, 4);
+  return `<section class="card brechas" aria-labelledby="h-brechas"><h2 id="h-brechas">Tus brechas y qué sigue</h2>
+    <p class="mini">Aciertos por módulo, del quiz inicial al final. Es para que tú sepas dónde reforzar.</p>
+    <div class="scroll"><table class="t det num"><thead><tr><th>Módulo</th><th>Inicial</th><th>Final</th><th></th></tr></thead><tbody>${br.map(x => `<tr><th>${dn(x.m.n)}. ${esc(corto(x.m.titulo, 48))}</th><td>${x.a ? x.a.ok + ' de ' + x.a.n : '—'}</td><td>${x.b ? x.b.ok + ' de ' + x.b.n : '—'}</td><td>${x.falla > 0 ? `<button class="btn sm" data-a="mod" data-v="${x.m.n}">Repasar</button>` : '<span class="ok-t">✓</span>'}</td></tr>`).join('')}</tbody></table></div>
+    <h3>Qué sigue</h3>${pend.length ? `<ol class="lista">${pend.map(x => `<li>Repasa el <b>Módulo ${dn(x.m.n)}</b>: fallaste ${x.falla} en el quiz final.</li>`).join('')}</ol>` : '<p>No tuviste fallas en el quiz final. Sigue con los retos de repaso y las cápsulas.</p>'}
+    <h3>Temas que te interesan</h3><div class="habs">${TEMAS_INT.map(t => `<label class="chk"><input type="checkbox" data-int="${t}" ${ints.includes(t) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>
+    ${caps.length ? `<p class="mini">Cápsulas sugeridas${ints.length ? ' según tus temas' : ''}:</p><div class="caps">${caps.map(c => `<button class="capb" data-a="cap" data-v="${c.id}"><span class="eyebrow">${c.tema}</span><b>${c.titulo}</b><em>${c.min} min</em></button>`).join('')}</div>` : ''}
+    <p class="mini">Para temas que van más allá del piloto, pídele al titular o al Equipo DELTA el siguiente programa de capacitación.</p></section>`;
 }
 
 /* ===== e.firmas y sellos, cuestionario de TI, Módulo 9, cumplimiento, ruta tecnológica, anexos y propuesta ===== */
@@ -3515,7 +3722,7 @@ const propResumen = did => { const pp = S.propuesta[did]; if (!pp || !pp.decisio
 
 /* ===== Simulaciones de ataques: sección fija, siempre visible, fuera de la ruta de módulos =====
    Escenarios ficticios (personas, empresas y direcciones inventadas). Cada paso: [texto, ¿es la adecuada?, retroalimentación].
-   Los escenarios de ransomware («Un día sin reloj») y de sello reutilizan los de los Módulos 4 y 9. */
+   Los escenarios de ransomware («Un día sin reloj») y de sello reutilizan los de los Módulos 2 y 9. */
 const SIMS = [
   { id: 'clabe', t: 'El cambio de cuenta con prisa', tipo: 'Fraude por correo', min: 5, mod: 1,
     d: 'Un cliente, desde su correo de siempre, pide pagar $85,000 a una cuenta nueva y que no lo llamen.',
@@ -3694,7 +3901,7 @@ const SIMS = [
     lleva: ['El CFDI se valida en la fuente, no por su apariencia.', 'Vigente no es lo mismo que real: se guarda evidencia de la operación.', 'Ante la duda, se revisa con el contador antes de registrar.'] }
 ];
 
-/* Escenarios que se reutilizan de los módulos 4 y 9 */
+/* Escenarios que se reutilizan de los módulos 2 y 9 */
 const SIMS_MOD = [
   { id: 'rs', t: 'Ransomware en víspera de vencimientos', tipo: 'Ransomware', min: 8, mod: 4, d: 'Un archivo adjunto cifra la carpeta compartida un día antes de las declaraciones mensuales.', ext: 'rs' },
   { id: 'sello', t: 'Un día sin sello', tipo: 'e.firma y sellos', min: 6, mod: 9, d: 'El sello de un cliente está restringido y su e.firma pudo haberse filtrado.', ext: 'sello' }
@@ -3725,7 +3932,7 @@ V.simulaciones = () => {
 function simFin(s) {
   return st => {
     const n = ITEMS[simKey(s)].length;
-    if (s.ext === 'rs') { const extra = st.h - RS_MEJOR; return `<div class="grid3 res"><div class="tile ${st.ok === n ? 'ok' : ''}"><span>Decisiones acertadas</span><b>${st.ok} de ${n}</b></div><div class="tile"><span>Tu reloj: interrupción</span><b>${hTxt(st.h)}</b></div><div class="tile"><span>El mejor camino</span><b>${hTxt(RS_MEJOR)}</b></div></div><p>${extra > 0 ? `Tus decisiones sumaron <b>${hTxt(extra)}</b> de interrupción adicional.` : 'Seguiste el camino más corto: la interrupción que queda es la de restaurar.'} Las horas son ilustrativas: sirven para comparar decisiones, no son un pronóstico.</p>${simPie(s, 'En el Módulo 4 armas además el plan de respuesta de una página de tu despacho.')}`; }
+    if (s.ext === 'rs') { const extra = st.h - RS_MEJOR; return `<div class="grid3 res"><div class="tile ${st.ok === n ? 'ok' : ''}"><span>Decisiones acertadas</span><b>${st.ok} de ${n}</b></div><div class="tile"><span>Tu reloj: interrupción</span><b>${hTxt(st.h)}</b></div><div class="tile"><span>El mejor camino</span><b>${hTxt(RS_MEJOR)}</b></div></div><p>${extra > 0 ? `Tus decisiones sumaron <b>${hTxt(extra)}</b> de interrupción adicional.` : 'Seguiste el camino más corto: la interrupción que queda es la de restaurar.'} Las horas son ilustrativas: sirven para comparar decisiones, no son un pronóstico.</p>${simPie(s, 'En el Módulo 2 armas además el plan de respuesta de una página de tu despacho.')}`; }
     if (s.ext === 'sello') { const extra = st.h - SELLO_MEJOR; return `<div class="grid3 res"><div class="tile ${st.ok === n ? 'ok' : ''}"><span>Decisiones acertadas</span><b>${st.ok} de ${n}</b></div><div class="tile"><span>Días que tu cliente no pudo facturar</span><b>${diasTxt(st.h)}</b></div><div class="tile"><span>El mejor camino</span><b>${diasTxt(SELLO_MEJOR)}</b></div></div><p>${extra > 0 ? `Tus decisiones sumaron <b>${diasTxt(extra)}</b> sin facturación para el cliente.` : 'Seguiste el camino más corto.'} Los días son ilustrativos.</p>${simPie(s, 'El procedimiento completo está en el Módulo 9 y en el anexo 5 del kit.')}`; }
     const r = st.ok / n;
     return `<div class="grid3 res"><div class="tile ${st.ok === n ? 'ok' : ''}"><span>Decisiones acertadas</span><b>${st.ok} de ${n}</b></div></div>
@@ -3829,12 +4036,12 @@ const sinDatos = t => `<p class="mini">${t || 'Sin datos todavía.'}</p>`;
 
 /* Ejercicios de opción: etiqueta del reactivo, opciones y respuesta adecuada */
 const EJS = {
-  rs: { t: 'Simulacro de ransomware (Módulo 4)', q: i => RANSOM.pasos[i].q, it: () => ITEMS.rs },
-  ia: { t: 'Casos de IA (Módulo 6)', q: i => IA_CASOS[i].t, it: () => ITEMS.ia },
-  ej8: { t: 'Así sí o así no (Módulo 8)', q: i => EJ8_CASOS[i].t, it: () => ITEMS.ej8 },
-  bk: { t: '¿Respaldo o no? (Módulo 3, complementario)', q: i => RESP_CASOS[i].t, it: () => ITEMS.bk },
+  rs: { t: 'Simulacro de ransomware (Módulo 2)', q: i => RANSOM.pasos[i].q, it: () => ITEMS.rs },
+  ia: { t: 'Casos de IA (Módulo 3)', q: i => IA_CASOS[i].t, it: () => ITEMS.ia },
+  ej8: { t: 'Así sí o así no (Módulo 4)', q: i => EJ8_CASOS[i].t, it: () => ITEMS.ej8 },
+  bk: { t: '¿Respaldo o no? (Módulo 7, complementario)', q: i => RESP_CASOS[i].t, it: () => ITEMS.bk },
   url: { t: 'Lectura de enlaces (Módulo 1, práctica opcional)', q: i => URLS[i].u, it: () => ITEMS.url },
-  dl: { t: 'Dilemas éticos (Módulo 7, complementario)', q: i => DILEMAS[i].t, it: () => ITEMS.dl }
+  dl: { t: 'Dilemas éticos (Módulo 8, complementario)', q: i => DILEMAS[i].t, it: () => ITEMS.dl }
 };
 const corto = (t, n = 90) => { t = String(t).replace(/<[^>]+>/g, ''); return t.length > n ? t.slice(0, n - 1) + '…' : t; };
 
@@ -3858,13 +4065,13 @@ function stPersona(p) {
 function tilesPersona(p, st) {
   const qi = p.quizInicial, qf = p.quizFinal;
   return `<div class="grid3 res">
-    <div class="tile"><span>Quiz inicial · final</span><b>${qi ? r1(qi.pct) + '%' : '—'} → ${qf ? r1(qf.pct) + '%' : '—'}</b></div>
-    <div class="tile ${qi && qf && qf.pct - qi.pct >= 20 ? 'ok' : ''}"><span>Mejora</span><b>${qi && qf ? (qf.pct - qi.pct >= 0 ? '+' : '') + r1(qf.pct - qi.pct) + ' pts' : '—'}</b></div>
+    <div class="tile"><span>Quiz inicial · final (% de aciertos)</span><b>${qi ? r1(qi.pct) + '%' : '—'} → ${qf ? r1(qf.pct) + '%' : '—'}</b></div>
+    <div class="tile ${qi && qf && qf.pct - qi.pct >= 20 ? 'ok' : ''}"><span>Mejora (puntos porcentuales)</span><b>${qi && qf ? (qf.pct - qi.pct >= 0 ? '+' : '') + r1(qf.pct - qi.pct) + ' pts' : '—'}</b></div>
     <div class="tile"><span>Ruta mínima</span><b>${st.ruta} de ${MINIMA.length} pasos</b></div>
     <div class="tile"><span>Simulador de mensajes</span><b>${st.ph.n ? st.ph.ok + ' de ' + st.ph.n : '—'}</b></div>
     <div class="tile"><span>Sellos · puntos</span><b>${sellosDe(p).length} de ${SELLOS.length} · ${puntosDe(p).total}</b></div>
     <div class="tile"><span>Simulacro: acertadas · reloj</span><b>${st.rs.n ? st.rs.ok + ' de ' + st.rs.n + ' · ' + hTxt(st.rs.horas) : '—'}</b></div>
-    <div class="tile"><span>Casos de IA · Módulo 8</span><b>${st.ia.n ? st.ia.ok + '/' + st.ia.n : '—'} · ${st.ej8.n ? st.ej8.ok + '/' + st.ej8.n : '—'}</b></div>
+    <div class="tile"><span>Casos de IA · Módulo 4</span><b>${st.ia.n ? st.ia.ok + '/' + st.ia.n : '—'} · ${st.ej8.n ? st.ej8.ok + '/' + st.ej8.n : '—'}</b></div>
     <div class="tile"><span>Nivel</span><b>${nivel(p).act.n}. ${nivel(p).act.t}</b></div>
     <div class="tile"><span>Retos de repaso · cápsulas</span><b>${(p.retos || []).filter(r => r.k !== 'p').length} de ${RETOS_DIAS.length} · ${capsLeidas(p)} de ${CAPSULAS.length}</b></div>
     <div class="tile"><span>Confianza promedio (1 a 5)</span><b>${p.conf && p.conf.pre ? r1(avg(Object.values(p.conf.pre))) : '—'} → ${p.conf && p.conf.post ? r1(avg(Object.values(p.conf.post))) : '—'}</b></div></div>`;
@@ -3873,7 +4080,7 @@ function tilesPersona(p, st) {
 /* ================= Reporte individual ================= */
 function repIndividual(p) {
   const did = p.despachoId, st = stPersona(p), e = p.ej || {};
-  const quiz = (z, t) => !z ? `<h2>${t}</h2>${sinDatos('No lo ha contestado o no ha llegado su código.')}` : `<h2>${t} · ${r1(z.pct)}% <small>forma ${z.forma || 'A'}</small></h2>
+  const quiz = (z, t) => !z ? `<h2>${t}</h2>${sinDatos('No lo ha contestado o no ha llegado su código.')}` : `<h2>${t} · ${acTxt(z)} aciertos · ${r1(z.pct)}% <small>forma ${z.forma || 'A'}</small></h2>
     <table class="t det"><thead><tr><th><span class="sr">Resultado</span></th><th>Pregunta</th><th>Su respuesta</th><th>Respuesta adecuada</th></tr></thead><tbody>${forma(z).map((q, i) => { const bien = z.resp[i] === q.c; return `<tr class="${bien ? '' : 'mal-f'}"><td>${okx(bien)}</td><td><b>${i + 1}.</b> ${esc(q.q)}<br><small>Módulo ${q.m}${bien ? '' : ' · ' + esc(corto(q.e, 160))}</small></td><td>${esc(q.o[z.resp[i]] || 'Sin respuesta')}</td><td>${bien ? '<small>—</small>' : esc(q.o[q.c])}</td></tr>`; }).join('')}</tbody></table>`;
   // Dónde reforzar
   const ref = [];
@@ -3894,7 +4101,7 @@ function repIndividual(p) {
     <h2>Dónde reforzar</h2>${ref.length ? `<ul>${ref.slice(0, 10).map(x => `<li>${x}</li>`).join('')}</ul>${ref.length > 10 ? `<p class="mini">Y ${ref.length - 10} punto(s) más en el detalle.</p>` : ''}` : sinDatos(p.quizFinal ? 'Sin errores en el quiz final ni fraudes sin detectar.' : 'Aparece cuando llegue su quiz final y sus ejercicios.')}
     ${quiz(p.quizFinal, 'Quiz final')}${quiz(p.quizInicial, 'Quiz inicial')}
     <h2>Simulador de mensajes · ${st.ph.n ? st.ph.ok + ' de ' + st.ph.n : 'sin datos'}</h2>${phT}
-    ${opc('rs')}${opc('ia')}${anT}${opc('ej8')}${selT(e.lab8, LAB8.ops, 'Laboratorio de instrucciones (Módulo 8)')}${selT(e.err8, ERR8.ops, 'Detecta el problema en la respuesta (Módulo 8)')}
+    ${opc('rs')}${opc('ia')}${anT}${opc('ej8')}${selT(e.lab8, LAB8.ops, 'Laboratorio de instrucciones (Módulo 4)')}${selT(e.err8, ERR8.ops, 'Detecta el problema en la respuesta (Módulo 4)')}
     ${segPersona(p)}
     ${opc('bk')}${salT}${opc('dl')}${opc('url')}</div>`;
 }
@@ -3935,11 +4142,12 @@ function repColectivo(did) {
   const salT = conSal.length ? `<h2>Caso: último día de un colaborador <small>${conSal.length} persona(s)</small></h2><table class="t det"><thead><tr><th>Acción</th><th>Bien resuelta</th></tr></thead><tbody>${SALIDA.items.map((x, i) => ({ x, ok: conSal.filter(p => !!p.ej.sal.v[i] === x[1]).length })).sort((a, b) => a.ok - b.ok).map(y => `<tr class="${y.ok < conSal.length ? 'mal-f' : ''}"><td>${esc(y.x[0])} <small>(${y.x[1] ? 'sí, hoy' : 'no'})</small></td><td>${y.ok} de ${conSal.length}</td></tr>`).join('')}</tbody></table>` : '';
   return `<div class="docp rep">${docHead('Reporte colectivo de la capacitación', did)}
     <p class="mini">${ps.length} participante(s) con datos${d.esperados ? ' de ' + esc(d.esperados) + ' esperados' : ''}; ${cs.pares} con quiz inicial y final. Con grupos tan pequeños, una persona mueve los promedios: léanse junto con su n.</p>
-    <div class="grid3 res"><div class="tile"><span>Quiz inicial → final (n = ${cs.pares})</span><b>${cs.ini == null ? '—' : r1(cs.ini) + '%'} → ${cs.fin == null ? '—' : r1(cs.fin) + '%'}</b></div><div class="tile ${cs.mejora != null && cs.mejora >= 20 ? 'ok' : ''}"><span>Mejora</span><b>${cs.mejora == null ? '—' : (cs.mejora >= 0 ? '+' : '') + r1(cs.mejora) + ' pts'}</b></div><div class="tile"><span>Simulador de mensajes</span><b>${phAvg == null ? '—' : r1(phAvg) + '%'}</b></div><div class="tile"><span>Casos de IA</span><b>${iaAvg == null ? '—' : r1(iaAvg) + '%'}</b></div><div class="tile"><span>Reloj del simulacro (promedio)</span><b>${hAvg == null ? '—' : hTxt(hAvg)}</b></div><div class="tile"><span>Ruta mínima completa</span><b>${sts.filter(([p, s]) => s.ruta === MINIMA.length).length} de ${ps.length}</b></div></div>
+    <div class="grid3 res"><div class="tile"><span>Quiz inicial → final (% de aciertos, n = ${cs.pares})</span><b>${cs.ini == null ? '—' : r1(cs.ini) + '%'} → ${cs.fin == null ? '—' : r1(cs.fin) + '%'}</b></div><div class="tile ${cs.mejora != null && cs.mejora >= 20 ? 'ok' : ''}"><span>Mejora (puntos porcentuales)</span><b>${cs.mejora == null ? '—' : (cs.mejora >= 0 ? '+' : '') + r1(cs.mejora) + ' pts'}</b></div><div class="tile"><span>Simulador de mensajes</span><b>${phAvg == null ? '—' : r1(phAvg) + '%'}</b></div><div class="tile"><span>Casos de IA</span><b>${iaAvg == null ? '—' : r1(iaAvg) + '%'}</b></div><div class="tile"><span>Reloj del simulacro (promedio)</span><b>${hAvg == null ? '—' : hTxt(hAvg)}</b></div><div class="tile"><span>Ruta mínima completa</span><b>${sts.filter(([p, s]) => s.ruta === MINIMA.length).length} de ${ps.length}</b></div></div>
     <h2>Participantes</h2>${ps.length ? `<table class="t det"><thead><tr><th>Alias</th><th>Inicial</th><th>Final</th><th>Mejora</th><th>Simulador</th><th>Simulacro</th><th>IA</th><th>Ruta</th></tr></thead><tbody>${sts.map(([p, s]) => `<tr><th>${esc(p.alias)}</th><td>${p.quizInicial ? r1(p.quizInicial.pct) + '%' : '—'}</td><td>${p.quizFinal ? r1(p.quizFinal.pct) + '%' : '—'}</td><td>${p.quizInicial && p.quizFinal ? (p.quizFinal.pct - p.quizInicial.pct >= 0 ? '+' : '') + r1(p.quizFinal.pct - p.quizInicial.pct) : '—'}</td><td>${s.ph.n ? pctTxt(s.ph.ok, s.ph.n) : '—'}</td><td>${s.rs.n ? s.rs.ok + '/' + s.rs.n : '—'}</td><td>${s.ia.n ? pctTxt(s.ia.ok, s.ia.n) : '—'}</td><td>${s.ruta}/${MINIMA.length}</td></tr>`).join('')}</tbody></table>` : sinDatos('Aún no llega ningún código de este despacho.')}
-    <h2>Quiz por módulo: aciertos antes y después</h2><table class="t det num"><thead><tr><th>Módulo</th><th>Inicial</th><th>Final</th><th>Cambio</th></tr></thead><tbody>${MODULOS.map((m, k) => { const a = mi[k].n ? mi[k].ok / mi[k].n * 100 : null, b = mf[k].n ? mf[k].ok / mf[k].n * 100 : null; return `<tr><th>${m.n}. ${esc(corto(m.titulo, 60))}</th><td>${a == null ? '—' : Math.round(a) + '%'}</td><td>${b == null ? '—' : Math.round(b) + '%'}</td><td>${a == null || b == null ? '—' : (b - a >= 0 ? '+' : '') + Math.round(b - a)}</td></tr>`; }).join('')}</tbody></table>
+    <h2>Quiz por módulo: aciertos antes y después</h2><table class="t det num"><thead><tr><th>Módulo</th><th>Inicial</th><th>Final</th><th>Cambio</th></tr></thead><tbody>${MODS_ORD.map(m => { const k = m.n - 1, a = mi[k].n ? mi[k].ok / mi[k].n * 100 : null, b = mf[k].n ? mf[k].ok / mf[k].n * 100 : null; return `<tr><th>${dn(m.n)}. ${esc(corto(m.titulo, 60))}</th><td>${a == null ? '—' : Math.round(a) + '%'}</td><td>${b == null ? '—' : Math.round(b) + '%'}</td><td>${a == null || b == null ? '—' : (b - a >= 0 ? '+' : '') + Math.round(b - a)}</td></tr>`; }).join('')}</tbody></table>
     <h2>Preguntas del quiz final con más errores</h2>${dif.length ? `<table class="t det"><thead><tr><th>Pregunta</th><th>Acertaron</th><th>Respuesta equivocada más común</th></tr></thead><tbody>${dif.map(x => `<tr class="mal-f"><td>${esc(corto(x.q.q, 120))} <small>(forma ${x.f}, módulo ${x.q.m})</small></td><td>${x.ok} de ${x.n}</td><td>${esc(corto(x.err || '', 80))}</td></tr>`).join('')}</tbody></table>` : sinDatos(pf.length ? 'Nadie falló preguntas en el quiz final.' : 'Aparece cuando lleguen los quiz finales.')}
     <h2>Simulador de mensajes: cuáles engañaron más</h2>${msj.length ? `<table class="t det"><thead><tr><th>Mensaje</th><th>Era</th><th>Acertaron</th><th>Señales detectadas</th></tr></thead><tbody>${msj.map(x => `<tr class="${x.ok < x.n ? 'mal-f' : ''}"><td>${esc(nombreMsj(x.c))}</td><td>${tipoMsj(x.c)}</td><td>${x.ok} de ${x.n}</td><td>${x.sen == null ? '—' : Math.round(x.sen) + '%'}</td></tr>`).join('')}</tbody></table>` : sinDatos()}
+    ${dudasGrupo(ps)}
     ${tablaOpc('rs')}${tablaOpc('ia')}${anT}${tablaOpc('ej8')}${segGrupo(ps)}${tablaOpc('bk')}${salT}${tablaOpc('dl')}${tablaOpc('url')}</div>`;
 }
 
@@ -3949,7 +4157,7 @@ function segGrupo(ps) { // aprendizaje continuo del grupo
   const nvs = {}; ps.forEach(p => { const n = nivel(p).act; nvs[n.n + '. ' + n.t] = (nvs[n.n + '. ' + n.t] || 0) + 1; });
   const conHab = ps.filter(p => p.meta && p.meta.habitos && (p.meta.habitos.length || p.meta.propio)), habC = {}; conHab.forEach(p => p.meta.habitos.forEach(i => { habC[i] = (habC[i] || 0) + 1; }));
   const lab = ps.filter(p => p.ej && p.ej.lab8 && p.ej.lab8.v), err = ps.filter(p => p.ej && p.ej.err8 && p.ej.err8.v);
-  return `<h2>Laboratorio y detección de errores (Módulo 8)</h2>${lab.length || err.length ? `<table class="t det"><thead><tr><th>Reactivo</th><th>Lo resolvieron bien</th></tr></thead><tbody>${LAB8.ops.map((x, i) => `<tr><td>Laboratorio: ${esc(x[0])} <small>(${x[1] ? 'debía marcarse' : 'no debía'})</small></td><td>${lab.filter(p => !!p.ej.lab8.v[i] === x[1]).length} de ${lab.length}</td></tr>`).join('')}${ERR8.ops.map((x, i) => `<tr><td>Detecta: ${esc(x[0])} <small>(${x[1] ? 'debía marcarse' : 'no debía'})</small></td><td>${err.filter(p => !!p.ej.err8.v[i] === x[1]).length} de ${err.length}</td></tr>`).join('')}</tbody></table>` : sinDatos()}
+  return `<h2>Laboratorio y detección de errores (Módulo 4)</h2>${lab.length || err.length ? `<table class="t det"><thead><tr><th>Reactivo</th><th>Lo resolvieron bien</th></tr></thead><tbody>${LAB8.ops.map((x, i) => `<tr><td>Laboratorio: ${esc(x[0])} <small>(${x[1] ? 'debía marcarse' : 'no debía'})</small></td><td>${lab.filter(p => !!p.ej.lab8.v[i] === x[1]).length} de ${lab.length}</td></tr>`).join('')}${ERR8.ops.map((x, i) => `<tr><td>Detecta: ${esc(x[0])} <small>(${x[1] ? 'debía marcarse' : 'no debía'})</small></td><td>${err.filter(p => !!p.ej.err8.v[i] === x[1]).length} de ${err.length}</td></tr>`).join('')}</tbody></table>` : sinDatos()}
     <h2>Confianza del grupo antes y después <small>promedio, 1 a 5</small></h2>${pre.length ? `<table class="t det num"><thead><tr><th>Afirmación</th><th>Antes (n = ${pre.length})</th><th>Después (n = ${post.length})</th></tr></thead><tbody>${CONFIANZA.map((t, i) => `<tr><td>${esc(t)}</td><td>${prom(pre, 'pre', i)}</td><td>${prom(post, 'post', i)}</td></tr>`).join('')}</tbody></table><p class="mini">Es una autoevaluación: mide cómo se sienten, no lo que saben. Se lee junto con el quiz.</p>` : sinDatos()}
     <h2>Aprendizaje continuo</h2><table class="t det"><tbody><tr><th>Niveles</th><td>${Object.entries(nvs).sort().map(([k, v]) => esc(k) + ': ' + v).join(' · ') || '—'}</td></tr>${RETOS_DIAS.map((n, k) => `<tr><th>Reto de los ${n} días</th><td>${ps.filter(p => retoHecho(p, k)).length} de ${ps.filter(p => p.quizFinal).length} con quiz final</td></tr>`).join('')}<tr><th>Cápsulas leídas (promedio)</th><td>${ps.length ? r1(avg(ps.map(capsLeidas))) : '—'} de ${CAPSULAS.length}</td></tr><tr><th>Hábitos más elegidos</th><td>${Object.entries(habC).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([i, c]) => esc(HABITOS[i]) + ' (' + c + ')').join('<br>') || '—'}</td></tr></tbody></table>`;
 }
@@ -3963,6 +4171,13 @@ V.resultados = () => {
       <p class="mini">Muestra lo que ya llegó a este dispositivo. Si falta alguien, importa sus mensajes en Datos y revisa en Despachos quién no ha enviado. Los ejercicios se guardan con detalle desde esta versión de la app.</p></div>
     <div class="paper">${p ? repIndividual(p) : repColectivo(d.id)}</div>`;
 };
+
+/* Dudas del personal, agrupadas por módulo (sin alias, para que se contesten en la sesión o en la entrega) */
+function dudasGrupo(ps) {
+  const por = {}; ps.forEach(p => Object.entries(p.dudas || {}).forEach(([n, t]) => { if (String(t).trim()) (por[n] = por[n] || []).push(String(t).trim()); }));
+  const ks = MODS_ORD.map(m => String(m.n)).filter(n => por[n]);
+  return `<h2>Dudas del personal <small>por módulo, sin alias</small></h2>${ks.length ? ks.map(n => `<h3>Módulo ${dn(+n)}. ${esc(corto(MODULOS[n - 1].titulo, 70))}</h3><ul class="lista">${por[n].map(t => `<li>${esc(t)}</li>`).join('')}</ul>`).join('') : '<p class="mini">Nadie ha escrito dudas todavía.</p>'}`;
+}
 
 /* ===== Gamificación: puntos, sellos (insignias) y celebración. Todo se calcula con lo que ya guarda la app. ===== */
 const _rEj = (p, k) => (p.ej && p.ej[k] && p.ej[k].r) || [];
@@ -4182,10 +4397,15 @@ const ACC = {
     S.ui.pid = id; save(); render();
   },
   pid: v => { S.ui.pid = v || null; T.mod = T.quiz = T.ph = T.st = null; save(); render(); },
-  quiz: v => { const p = P(); if (!p) return; const cual = v === 'quizInicial' ? 'pre' : 'post'; if (!(p.conf && (p.conf[cual] || p.conf[cual + 'Omit']))) { T.conf = { cual, tipo: v }; render(); arriba(); return; } const f = (p.orden || 'AB')[v === 'quizInicial' ? 0 : 1]; T.conf = null; T.quiz = { tipo: v, forma: f, i: 0, resp: [], perm: FORMAS[f].map(q => barajar(q.o.length)) }; render(); arriba(); },
+  quiz: v => { const p = P(); if (!p) return; const cual = v === 'quizInicial' ? 'pre' : 'post'; if (!(p.conf && (p.conf[cual] || p.conf[cual + 'Omit']))) { T.conf = { cual, tipo: v }; render(); arriba(); return; } if (v === 'quizFinal' && !T.exOk) { T.conf = null; T.regla = v; render(); arriba(); return; } T.exOk = false; T.regla = null; const f = (p.orden || 'AB')[v === 'quizInicial' ? 0 : 1]; T.conf = null; T.quiz = { tipo: v, forma: f, i: 0, resp: [], perm: FORMAS[f].map(q => barajar(q.o.length)) }; render(); arriba(); },
   confsalir: () => { T.conf = null; render(); arriba(); },
   confomitir: () => { const p = P(), z = T.conf; p.conf = p.conf || {}; p.conf[z.cual + 'Omit'] = true; save(); ACC.quiz(z.tipo); },
-  confok: () => { const p = P(), z = T.conf, r = {}; let n = 0; CONFIANZA.forEach((t, i) => { const el = document.querySelector(`input[data-cf="${i}"]:checked`); if (el) { r[i] = +el.value; n++; } }); if (n < CONFIANZA.length) return toast('Contesta las ' + CONFIANZA.length + ' afirmaciones, o usa Omitir.'); p.conf = p.conf || {}; p.conf[z.cual] = r; p.ts = Date.now(); save(); ACC.quiz(z.tipo); },
+  confok: () => { const p = P(), z = T.conf, r = {}; let n = 0; CONFIANZA.forEach((t, i) => { const el = document.querySelector(`input[data-cf="${i}"]:checked`); if (el) { r[i] = +el.value; n++; } }); if (n < CONFIANZA.length) return toast('Contesta las ' + CONFIANZA.length + ' preguntas, o usa Omitir.'); p.conf = p.conf || {}; p.conf[z.cual] = r; p.ts = Date.now(); save(); ACC.quiz(z.tipo); },
+  reglaok: () => { const c = document.getElementById('ex-ok'); if (!c || !c.checked) return toast('Marca la casilla para empezar.'); T.exOk = true; ACC.quiz('quizFinal'); },
+  reglasalir: () => { T.regla = null; render(); arriba(); },
+  pausa: v => { T.pausa = T.pausa || {}; T.pausa[+v] = true; render(); },
+  icscita: v => { const d = D(); if (d) guardar((v === 's' ? 'sesion-en-vivo' : 'reunion-de-entrega') + '.ics', icsCita(d, v), 'text/calendar'); },
+  copiart: v => { const f = () => copiaManual('Mensaje de recordatorio', v, 'Copia este mensaje y envíalo por WhatsApp.'); try { navigator.clipboard.writeText(v).then(() => toast('Mensaje copiado.'), f); } catch (e) { f(); } },
   qop: v => { T.quiz.resp[T.quiz.i] = +v; render(); },
   qsalir: () => { T.quiz = null; render(); },
   qsig: () => {
@@ -4197,7 +4417,7 @@ const ACC = {
   },
   paso: v => {
     const [t, x] = v.split(':'), p = P(); if (!p) return;
-    T.mod = T.ph = T.st = null; T.quiz = null; T.repaso = null; T.conf = null;
+    T.mod = T.ph = T.st = null; T.quiz = null; T.repaso = null; T.conf = null; T.regla = null; T.exOk = false;
     if (t === 'r') T.repaso = true;
     else if (t === 'q') { if (x === 'quizFinal' && !p.quizInicial) return toast('Primero contesta el quiz inicial.'); if (location.hash !== '#capacitacion') { location.hash = 'capacitacion'; setTimeout(() => ACC.quiz(x), 0); return; } return ACC.quiz(x); }
     else T.mod = +x;
@@ -4225,7 +4445,7 @@ const ACC = {
   sim: v => { T.sim = v; T.st = null; render(); arriba(); },
   simsalir: () => { T.sim = null; T.st = null; render(); arriba(); },
   simmod: v => { T.sim = null; T.st = null; ACC.mod(v); if (location.hash !== '#capacitacion') location.hash = 'capacitacion'; },
-  rescate: () => { T.sim = null; T.mod = T.quiz = T.ph = T.st = T.conf = T.repaso = T.reto = T.vista = null; location.hash = 'inicio'; render(); },
+  rescate: () => { T.sim = null; T.mod = T.quiz = T.ph = T.st = T.conf = T.regla = T.repaso = T.reto = T.vista = null; location.hash = 'inicio'; render(); },
   selrev: v => { const z = T[v]; z.rev = true; regEj(v, null, Object.assign({}, z.m)); render(); },
   selre: v => { T[v] = null; render(); },
   vista: v => { T.vista = v || null; T.capr = null; if (!v) { T.reto = null; T.st = null; } render(); arriba(); },
@@ -4256,7 +4476,7 @@ const ACC = {
   hecho: v => {
     const n = +v, k = kit(S.ui.did);
     if (n === 5) { if (!calcListo(k.calculadora)) return toast('Faltan datos para calcular el costo.'); k.calculadora.fecha = hoy(); k.calculadora.ts = Date.now(); }
-    marcar(P(), n); T.mod = null; if (!P()) { location.hash = 'inicio'; if (n === 5) ACC.codigo('calc'); else toast('Guardado.'); return; } render(); arriba(); if (n === 5) ACC.codigo('calc'); else toast('Módulo ' + n + ' completado · +' + PUNTOS.modulo + ' puntos');
+    marcar(P(), n); T.mod = null; if (!P()) { location.hash = 'inicio'; if (n === 5) ACC.codigo('calc'); else toast('Guardado.'); return; } render(); arriba(); if (n === 5) ACC.codigo('calc'); else toast('Módulo ' + dn(n) + ' completado · +' + PUNTOS.modulo + ' puntos');
   },
   accfila: () => { const a = kit(S.ui.did).accesos; a.filas.push({ puesto: '', s: {} }); a.ts = Date.now(); save(); render(); },
   encuesta: () => { const e = S.encuesta[S.ui.did] || {}; if (!e.utilidad) return toast('Falta calificar la utilidad del servicio (1 a 5).'); if (!pagoOrden(e)) return toast('Revisa los cuatro precios: deberían ir de menor a mayor.'); e.ts = Date.now(); e.fecha = hoy(); save(); render(); ACC.codigo('encuesta'); },
@@ -4311,6 +4531,7 @@ document.addEventListener('input', e => { const t = e.target; if (t.dataset && t
 document.addEventListener('change', e => {
   const t = e.target; if (!t.dataset) return;
   if (t.dataset.bind && DISCRETO(t)) return onBind(t);
+  if (t.dataset.int) { const p = P(); if (!p) return; p.meta = p.meta || {}; const a = new Set(p.meta.intereses || []); t.checked ? a.add(t.dataset.int) : a.delete(t.dataset.int); p.meta.intereses = [...a]; p.ts = Date.now(); save(); render(); return; }
   if (t.dataset.sen != null && T.ph) { T.ph.sen[t.dataset.sen] = t.checked; return; }
   if (t.dataset.sal != null && T.sal) { T.sal.m[t.dataset.sal] = t.checked; return; }
   if (t.dataset.sel != null) { const [k, i] = t.dataset.sel.split(':'); if (T[k]) T[k].m[i] = t.checked; return; }
@@ -4328,6 +4549,9 @@ window.addEventListener('afterprint', () => { document.getElementById('print-are
   const m = (location.search || '').match(/[?&]d=(D-[A-Z0-9]{4})\b/i); if (!m) return;
   const c = m[1].toUpperCase();
   if (!S.despachos[c]) S.despachos[c] = { id: c, nombre: 'Despacho ' + c, stub: true, ts: Date.now() };
+  const g = k => { const r = (location.search || '').match(new RegExp('[?&]' + k + '=([^&#]+)')); return r ? decodeURIComponent(r[1]) : ''; };
+  const fh = v => /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(v) ? v.split('T') : null, ds = S.despachos[c];
+  if (ds.stub || !ds.fechaSesion) { const s = fh(g('s')), e = fh(g('e')), u = g('u'); if (s) { ds.fechaSesion = s[0]; ds.horaSesion = s[1] || ''; } if (e) { ds.fechaEntrega = e[0]; ds.horaEntrega = e[1] || ''; } if (/^https:\/\/[^\s]+$/i.test(u)) ds.enlaceVideo = u; }
   S.ui.did = c; S.ui.pid = null; S.ui.modo = 'despacho'; save();
   try { history.replaceState(null, '', location.pathname + (/^#(ti|efirmas|diagnostico)$/.test(location.hash) ? location.hash : '#inicio')); } catch (e) {}
 })();

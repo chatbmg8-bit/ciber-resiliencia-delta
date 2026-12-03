@@ -167,10 +167,10 @@ RETOS.push(
 const CUMPLE = [
   { t: 'Resguardo de e.firmas y sellos de clientes', n: ['CFF 17-D', 'CFF 17-H'], d: [11], ef: true, como: 'Sección «e.firmas y sellos», Módulo 9 y anexo 5 del kit' },
   { t: 'Atención a restricciones de sellos, al listado 69-B y a las facturas falsas', n: ['CFF 17-H Bis', 'CFF 69-B', 'CFF 29-A', 'CFF 49 Bis', 'CFF 17-K'], d: [31, 32, 35, 40], como: 'Módulo 9 y anexos 5 y 7 del kit' },
-  { t: 'Conservación de la contabilidad y los XML por cinco años', n: ['CFF 28', 'CFF 30'], d: [21, 22, 33], como: 'Módulo 3, prueba de restauración y anexo 3 del kit' },
+  { t: 'Conservación de la contabilidad y los XML por cinco años', n: ['CFF 28', 'CFF 30'], d: [21, 22, 33], como: 'Módulo 7, prueba de restauración y anexo 3 del kit' },
   { t: 'Medidas de seguridad para los datos personales', n: ['LFPDPPP 18'], d: [2, 6, 13, 14, 15, 19], como: 'Diagnóstico, capacitación y plan de 30 días' },
   { t: 'Aviso a los afectados si hay una vulneración', n: ['LFPDPPP 19'], d: [4], como: 'Plan de respuesta (anexo 1) y plantilla de aviso (anexo 6)' },
-  { t: 'Confidencialidad y secreto profesional', n: ['LFPDPPP 20', 'IMCP'], d: [5, 10, 28], como: 'Módulos 6, 7 y 8 y política de uso de IA (anexo 4)' },
+  { t: 'Confidencialidad y secreto profesional', n: ['LFPDPPP 20', 'IMCP'], d: [5, 10, 28], como: 'Módulos 3, 4 y 8 y política de uso de IA (anexo 4)' },
   { t: 'Aviso de privacidad', n: ['LFPDPPP 14-15'], d: [3], como: 'Acción en el plan de 30 días' }
 ];
 

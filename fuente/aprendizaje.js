@@ -1,9 +1,9 @@
-/* ===== Módulo 8 (ejercicios) y "Seguir aprendiendo": retos espaciados, niveles, metas, biblioteca y constancia ===== */
+/* ===== Módulo 4 (ejercicios) y "Seguir aprendiendo": retos espaciados, niveles, metas, biblioteca y constancia ===== */
 FIJO.ej8 = 1; FIJO.reto = 0;
 ITEMS.ej8 = EJ8_CASOS.map(x => ({ q: x.t, o: EJ8_OPC, c: x.c, fb: k => (k === x.c ? '' : 'Es «' + EJ8_OPC[x.c].toLowerCase() + '». ') + x.e + (x.mejor ? '<br><b>Mejor así:</b> ' + x.mejor : '') }));
 ITEMS.reto = [];
 
-/* ---------- Ejercicio del Módulo 8 ---------- */
+/* ---------- Ejercicio del Módulo 4 ---------- */
 function marcarSel(key, data, z) { // lista de casillas con revisión: data = [[texto, correcta, explicación]]
   return `<fieldset class="sen" ${z.rev ? 'disabled' : ''}>${data.map((x, i) => `<label class="chk ${z.rev ? (!!z.m[i] === x[1] ? 'r-ok' : 'r-mal') : ''}"><input type="checkbox" data-sel="${key}:${i}" ${z.m[i] ? 'checked' : ''}><span>${x[0]}${z.rev ? `<small><b>${x[1] ? 'Sí.' : 'No.'}</b> ${x[2]}</small>` : ''}</span></label>`).join('')}</fieldset>`;
 }
@@ -24,10 +24,10 @@ EJ[8] = (p) => {
 /* ---------- Autoevaluación de confianza ---------- */
 function vConfianza(p, cual) {
   const prev = (p.conf && p.conf[cual]) || {};
-  return `<p><button class="lnk" data-a="confsalir">← Volver</button></p><p class="eyebrow">${cual === 'pre' ? 'Antes del quiz inicial' : 'Antes del quiz final'}</p><h1>¿Qué tan seguro te sientes hoy?</h1>
-    <p class="lead">Un minuto. No cuenta para tu calificación: sirve para que tú veas tu avance${cual === 'post' ? ' frente a lo que contestaste al inicio' : ''}.</p>
-    <div class="card">${CONFIANZA.map((t, i) => `<div class="f conf"><label id="cf${i}">${t}</label><div class="r5" role="radiogroup" aria-labelledby="cf${i}">${[1, 2, 3, 4, 5].map(v => `<label><input type="radio" name="cf${i}" value="${v}" data-cf="${i}" ${prev[i] === v ? 'checked' : ''}><span>${v}</span></label>`).join('')}</div></div>`).join('')}
-      <small>1 = nada seguro · 5 = muy seguro</small>
+  return `<p><button class="lnk" data-a="confsalir">← Volver</button></p><p class="eyebrow">${cual === 'pre' ? 'Antes del quiz inicial' : 'Antes del quiz final'}</p><h1>¿Qué tan seguro estás hoy?</h1>
+    <p class="lead">Unos dos minutos, 7 preguntas. Elige el nivel que mejor te describe hoy. No cuenta para tu calificación: sirve para que tú veas tu avance${cual === 'post' ? ' frente a lo que contestaste al inicio' : ''}.</p>
+    <div class="card"><ol class="niveles5" aria-label="Qué significa cada número">${CONF_NIVELES.map((n, k) => `<li><b>${k + 1} · ${n[0]}:</b> ${n[1]}</li>`).join('')}</ol>
+    ${CONF_PREG.map((t, i) => `<div class="f conf"><label id="cf${i}">${i + 1}. ${t}</label><div class="r5" role="radiogroup" aria-labelledby="cf${i}">${[1, 2, 3, 4, 5].map(v => `<label title="${CONF_NIVELES[v - 1][0]}: ${CONF_NIVELES[v - 1][1]}"><input type="radio" name="cf${i}" value="${v}" data-cf="${i}" ${prev[i] === v ? 'checked' : ''}><span>${v}<small>${CONF_NIVELES[v - 1][0]}</small></span></label>`).join('')}</div></div>`).join('')}
       <div class="row end"><button class="lnk" data-a="confomitir">Omitir</button><button class="btn p" data-a="confok">Guardar y empezar el quiz</button></div></div>`;
 }
 
@@ -80,7 +80,7 @@ function niveles(p) {
     { n: 1, t: 'En formación', d: 'Empezaste tu capacitación.', req: [] },
     { n: 2, t: 'Alerta', d: 'Reconoces los riesgos principales y sabes cómo actuar.', req: [['Completar la ruta mínima', minOk]] },
     { n: 3, t: 'Practicante', d: 'Llevas lo aprendido a tu trabajo diario.', req: [['Elegir tus hábitos', !!(m.habitos && m.habitos.length)], ['Reto de los 7 días', retoHecho(p, 0)], ['Leer 2 cápsulas de la biblioteca', capsLeidas(p) >= 2]] },
-    { n: 4, t: 'Guardián', d: 'Dominas los temas complementarios y los sostienes en el tiempo.', req: [['Reto de los 30 días', retoHecho(p, 1)], ['Módulos complementarios 2, 3, 7 y 9', !!(av[1] && av[2] && av[6] && av[8])], ['Leer 5 cápsulas', capsLeidas(p) >= 5]] },
+    { n: 4, t: 'Guardián', d: 'Dominas los temas complementarios y los sostienes en el tiempo.', req: [['Reto de los 30 días', retoHecho(p, 1)], ['Módulos complementarios 6, 7, 8 y 9', !!(av[1] && av[2] && av[6] && av[8])], ['Leer 5 cápsulas', capsLeidas(p) >= 5]] },
     { n: 5, t: 'Referente', d: 'Puedes orientar a tus compañeros.', req: [['Reto de los 90 días', retoHecho(p, 2)], ['Revisar tus hábitos', !!m.revision], ['Leer toda la biblioteca', capsLeidas(p) >= CAPSULAS.length]] }
   ];
 }
@@ -89,12 +89,12 @@ function nivel(p) { const ns = niveles(p); let k = 0; for (let i = 1; i < ns.len
 /* ---------- Constancia de participación ---------- */
 function constanciaHTML(p, nombre) {
   const d = S.despachos[p.despachoId], nv = nivel(p).act, av = p.avance || [];
-  const mods = MODULOS.filter((m, i) => av[i]).map(m => `${m.n}. ${m.titulo}`), horas = PASOS_RUTA.filter(x => pasoHecho(p, x)).reduce((a, x) => a + pasoMin(x), 0) + 60;
+  const mods = MODS_ORD.filter(m => av[m.n - 1]).map(m => `${dn(m.n)}. ${m.titulo}`), horas = PASOS_RUTA.filter(x => pasoHecho(p, x)).reduce((a, x) => a + pasoMin(x), 0) + 60;
   const folio = 'DELTA-' + (d ? d.id.replace('D-', '') : '') + '-' + String(p.id || '').slice(-4).toUpperCase();
   return `<div class="docp const"><div class="const-sello">${ILUS.sello_doc}</div><p class="eyebrow">Ciber Resiliencia como Servicio · Equipo DELTA</p><h1>Constancia de participación</h1>
     <p class="c-a">Se hace constar que</p><p class="c-n">${esc(nombre || p.alias)}</p>
     <p class="c-a">de ${esc(d ? d.nombre : '')} completó la capacitación en ciberseguridad para despachos contables, con una dedicación aproximada de ${r1(horas / 60)} horas, y alcanzó el nivel <b>${nv.n}. ${nv.t}</b>.</p>
-    <table class="t"><tbody><tr><th>Módulos completados</th><td>${mods.map(esc).join('<br>') || '—'}</td></tr><tr><th>Evaluación inicial → final</th><td>${p.quizInicial ? r1(p.quizInicial.pct) + '%' : '—'} → ${p.quizFinal ? r1(p.quizFinal.pct) + '%' : '—'}</td></tr><tr><th>Retos de repaso</th><td>${(p.retos || []).filter(r => r.k !== 'p').length} de ${RETOS_DIAS.length}</td></tr><tr><th>Fecha</th><td>${fechaMx(hoy())}</td></tr><tr><th>Folio</th><td>${folio}</td></tr></tbody></table>
+    <table class="t"><tbody><tr><th>Módulos completados</th><td>${mods.map(esc).join('<br>') || '—'}</td></tr><tr><th>Evaluación inicial → final</th><td>${acTxt(p.quizInicial)} → ${acTxt(p.quizFinal)} aciertos</td></tr><tr><th>Retos de repaso</th><td>${(p.retos || []).filter(r => r.k !== 'p').length} de ${RETOS_DIAS.length}</td></tr><tr><th>Fecha</th><td>${fechaMx(hoy())}</td></tr><tr><th>Folio</th><td>${folio}</td></tr></tbody></table>
     <div class="firmas"><div><span></span>Equipo DELTA</div></div>
     <p class="mini">Constancia de participación en un piloto académico del Equipo DELTA (Reto Dell). No es una certificación ni tiene validez oficial: no la emite un organismo certificador ni CONOCER. Dell no respalda ni patrocina este programa.</p></div>`;
 }
@@ -127,6 +127,7 @@ V.aprender = () => {
         <div class="row end"><button class="btn p sm" data-a="habok">Guardar mis hábitos</button></div>
         ${m.fecha ? `<div class="revhab"><p><b>¿Los estás cumpliendo?</b> ${m.revision ? `Tu respuesta del ${fechaMx(m.revision.fecha)}: <b>${esc(m.revision.r)}</b>.` : 'Revísalo cuando hagas el reto de los 30 días.'}</p><div class="row">${['Sí', 'En parte', 'Todavía no'].map(x => `<button class="chip ${m.revision && m.revision.r === x ? 'on' : ''}" data-a="habrev" data-v="${x}">${x}</button>`).join('')}</div></div>` : ''}</div>
     </div>
+    ${vBrechas(p)}
     <h2 class="sep">Biblioteca <small>${capsLeidas(p)} de ${CAPSULAS.length} leídas · cápsulas de 2 minutos</small></h2>
     <div class="caps">${CAPSULAS.map(c => `<button class="capb ${(p.caps || {})[c.id] ? 'hecho' : ''}" data-a="cap" data-v="${c.id}"><span class="eyebrow">${c.tema}</span><b>${c.titulo}</b><em>${c.min} min${(p.caps || {})[c.id] ? ' · ✓ leída' : ''}</em></button>`).join('')}</div>
     <div class="card"><h2>No pierdas tu avance</h2><p>Tu avance vive en este navegador. Para protegerlo:</p><ul class="lista"><li><b>Instala la app en tu celular:</b> en Android (Chrome), menú ⋮ → "Agregar a la pantalla principal"; en iPhone (Safari), Compartir → "Agregar a inicio".</li><li><b>Envía tus resultados</b> al Equipo DELTA de vez en cuando: ese mismo código te sirve para recuperar tu avance si cambias de dispositivo o se borra.</li><li>Si usas iPhone y pasas semanas sin abrir la app, Safari puede borrar lo que guardan los sitios web. Instalada en la pantalla de inicio está más protegida.</li></ul><div class="row"><button class="btn" data-a="codigo">Copiar o enviar mis resultados</button></div></div>`;

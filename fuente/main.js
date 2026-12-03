@@ -132,10 +132,15 @@ const ACC = {
     S.ui.pid = id; save(); render();
   },
   pid: v => { S.ui.pid = v || null; T.mod = T.quiz = T.ph = T.st = null; save(); render(); },
-  quiz: v => { const p = P(); if (!p) return; const cual = v === 'quizInicial' ? 'pre' : 'post'; if (!(p.conf && (p.conf[cual] || p.conf[cual + 'Omit']))) { T.conf = { cual, tipo: v }; render(); arriba(); return; } const f = (p.orden || 'AB')[v === 'quizInicial' ? 0 : 1]; T.conf = null; T.quiz = { tipo: v, forma: f, i: 0, resp: [], perm: FORMAS[f].map(q => barajar(q.o.length)) }; render(); arriba(); },
+  quiz: v => { const p = P(); if (!p) return; const cual = v === 'quizInicial' ? 'pre' : 'post'; if (!(p.conf && (p.conf[cual] || p.conf[cual + 'Omit']))) { T.conf = { cual, tipo: v }; render(); arriba(); return; } if (v === 'quizFinal' && !T.exOk) { T.conf = null; T.regla = v; render(); arriba(); return; } T.exOk = false; T.regla = null; const f = (p.orden || 'AB')[v === 'quizInicial' ? 0 : 1]; T.conf = null; T.quiz = { tipo: v, forma: f, i: 0, resp: [], perm: FORMAS[f].map(q => barajar(q.o.length)) }; render(); arriba(); },
   confsalir: () => { T.conf = null; render(); arriba(); },
   confomitir: () => { const p = P(), z = T.conf; p.conf = p.conf || {}; p.conf[z.cual + 'Omit'] = true; save(); ACC.quiz(z.tipo); },
-  confok: () => { const p = P(), z = T.conf, r = {}; let n = 0; CONFIANZA.forEach((t, i) => { const el = document.querySelector(`input[data-cf="${i}"]:checked`); if (el) { r[i] = +el.value; n++; } }); if (n < CONFIANZA.length) return toast('Contesta las ' + CONFIANZA.length + ' afirmaciones, o usa Omitir.'); p.conf = p.conf || {}; p.conf[z.cual] = r; p.ts = Date.now(); save(); ACC.quiz(z.tipo); },
+  confok: () => { const p = P(), z = T.conf, r = {}; let n = 0; CONFIANZA.forEach((t, i) => { const el = document.querySelector(`input[data-cf="${i}"]:checked`); if (el) { r[i] = +el.value; n++; } }); if (n < CONFIANZA.length) return toast('Contesta las ' + CONFIANZA.length + ' preguntas, o usa Omitir.'); p.conf = p.conf || {}; p.conf[z.cual] = r; p.ts = Date.now(); save(); ACC.quiz(z.tipo); },
+  reglaok: () => { const c = document.getElementById('ex-ok'); if (!c || !c.checked) return toast('Marca la casilla para empezar.'); T.exOk = true; ACC.quiz('quizFinal'); },
+  reglasalir: () => { T.regla = null; render(); arriba(); },
+  pausa: v => { T.pausa = T.pausa || {}; T.pausa[+v] = true; render(); },
+  icscita: v => { const d = D(); if (d) guardar((v === 's' ? 'sesion-en-vivo' : 'reunion-de-entrega') + '.ics', icsCita(d, v), 'text/calendar'); },
+  copiart: v => { const f = () => copiaManual('Mensaje de recordatorio', v, 'Copia este mensaje y envíalo por WhatsApp.'); try { navigator.clipboard.writeText(v).then(() => toast('Mensaje copiado.'), f); } catch (e) { f(); } },
   qop: v => { T.quiz.resp[T.quiz.i] = +v; render(); },
   qsalir: () => { T.quiz = null; render(); },
   qsig: () => {
@@ -147,7 +152,7 @@ const ACC = {
   },
   paso: v => {
     const [t, x] = v.split(':'), p = P(); if (!p) return;
-    T.mod = T.ph = T.st = null; T.quiz = null; T.repaso = null; T.conf = null;
+    T.mod = T.ph = T.st = null; T.quiz = null; T.repaso = null; T.conf = null; T.regla = null; T.exOk = false;
     if (t === 'r') T.repaso = true;
     else if (t === 'q') { if (x === 'quizFinal' && !p.quizInicial) return toast('Primero contesta el quiz inicial.'); if (location.hash !== '#capacitacion') { location.hash = 'capacitacion'; setTimeout(() => ACC.quiz(x), 0); return; } return ACC.quiz(x); }
     else T.mod = +x;
@@ -175,7 +180,7 @@ const ACC = {
   sim: v => { T.sim = v; T.st = null; render(); arriba(); },
   simsalir: () => { T.sim = null; T.st = null; render(); arriba(); },
   simmod: v => { T.sim = null; T.st = null; ACC.mod(v); if (location.hash !== '#capacitacion') location.hash = 'capacitacion'; },
-  rescate: () => { T.sim = null; T.mod = T.quiz = T.ph = T.st = T.conf = T.repaso = T.reto = T.vista = null; location.hash = 'inicio'; render(); },
+  rescate: () => { T.sim = null; T.mod = T.quiz = T.ph = T.st = T.conf = T.regla = T.repaso = T.reto = T.vista = null; location.hash = 'inicio'; render(); },
   selrev: v => { const z = T[v]; z.rev = true; regEj(v, null, Object.assign({}, z.m)); render(); },
   selre: v => { T[v] = null; render(); },
   vista: v => { T.vista = v || null; T.capr = null; if (!v) { T.reto = null; T.st = null; } render(); arriba(); },
@@ -206,7 +211,7 @@ const ACC = {
   hecho: v => {
     const n = +v, k = kit(S.ui.did);
     if (n === 5) { if (!calcListo(k.calculadora)) return toast('Faltan datos para calcular el costo.'); k.calculadora.fecha = hoy(); k.calculadora.ts = Date.now(); }
-    marcar(P(), n); T.mod = null; if (!P()) { location.hash = 'inicio'; if (n === 5) ACC.codigo('calc'); else toast('Guardado.'); return; } render(); arriba(); if (n === 5) ACC.codigo('calc'); else toast('Módulo ' + n + ' completado · +' + PUNTOS.modulo + ' puntos');
+    marcar(P(), n); T.mod = null; if (!P()) { location.hash = 'inicio'; if (n === 5) ACC.codigo('calc'); else toast('Guardado.'); return; } render(); arriba(); if (n === 5) ACC.codigo('calc'); else toast('Módulo ' + dn(n) + ' completado · +' + PUNTOS.modulo + ' puntos');
   },
   accfila: () => { const a = kit(S.ui.did).accesos; a.filas.push({ puesto: '', s: {} }); a.ts = Date.now(); save(); render(); },
   encuesta: () => { const e = S.encuesta[S.ui.did] || {}; if (!e.utilidad) return toast('Falta calificar la utilidad del servicio (1 a 5).'); if (!pagoOrden(e)) return toast('Revisa los cuatro precios: deberían ir de menor a mayor.'); e.ts = Date.now(); e.fecha = hoy(); save(); render(); ACC.codigo('encuesta'); },
@@ -261,6 +266,7 @@ document.addEventListener('input', e => { const t = e.target; if (t.dataset && t
 document.addEventListener('change', e => {
   const t = e.target; if (!t.dataset) return;
   if (t.dataset.bind && DISCRETO(t)) return onBind(t);
+  if (t.dataset.int) { const p = P(); if (!p) return; p.meta = p.meta || {}; const a = new Set(p.meta.intereses || []); t.checked ? a.add(t.dataset.int) : a.delete(t.dataset.int); p.meta.intereses = [...a]; p.ts = Date.now(); save(); render(); return; }
   if (t.dataset.sen != null && T.ph) { T.ph.sen[t.dataset.sen] = t.checked; return; }
   if (t.dataset.sal != null && T.sal) { T.sal.m[t.dataset.sal] = t.checked; return; }
   if (t.dataset.sel != null) { const [k, i] = t.dataset.sel.split(':'); if (T[k]) T[k].m[i] = t.checked; return; }
@@ -278,6 +284,9 @@ window.addEventListener('afterprint', () => { document.getElementById('print-are
   const m = (location.search || '').match(/[?&]d=(D-[A-Z0-9]{4})\b/i); if (!m) return;
   const c = m[1].toUpperCase();
   if (!S.despachos[c]) S.despachos[c] = { id: c, nombre: 'Despacho ' + c, stub: true, ts: Date.now() };
+  const g = k => { const r = (location.search || '').match(new RegExp('[?&]' + k + '=([^&#]+)')); return r ? decodeURIComponent(r[1]) : ''; };
+  const fh = v => /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(v) ? v.split('T') : null, ds = S.despachos[c];
+  if (ds.stub || !ds.fechaSesion) { const s = fh(g('s')), e = fh(g('e')), u = g('u'); if (s) { ds.fechaSesion = s[0]; ds.horaSesion = s[1] || ''; } if (e) { ds.fechaEntrega = e[0]; ds.horaEntrega = e[1] || ''; } if (/^https:\/\/[^\s]+$/i.test(u)) ds.enlaceVideo = u; }
   S.ui.did = c; S.ui.pid = null; S.ui.modo = 'despacho'; save();
   try { history.replaceState(null, '', location.pathname + (/^#(ti|efirmas|diagnostico)$/.test(location.hash) ? location.hash : '#inicio')); } catch (e) {}
 })();

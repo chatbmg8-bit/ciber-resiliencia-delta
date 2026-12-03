@@ -1,6 +1,6 @@
 /* ===== Simulaciones de ataques: sección fija, siempre visible, fuera de la ruta de módulos =====
    Escenarios ficticios (personas, empresas y direcciones inventadas). Cada paso: [texto, ¿es la adecuada?, retroalimentación].
-   Los escenarios de ransomware («Un día sin reloj») y de sello reutilizan los de los Módulos 4 y 9. */
+   Los escenarios de ransomware («Un día sin reloj») y de sello reutilizan los de los Módulos 2 y 9. */
 const SIMS = [
   { id: 'clabe', t: 'El cambio de cuenta con prisa', tipo: 'Fraude por correo', min: 5, mod: 1,
     d: 'Un cliente, desde su correo de siempre, pide pagar $85,000 a una cuenta nueva y que no lo llamen.',
@@ -179,7 +179,7 @@ const SIMS = [
     lleva: ['El CFDI se valida en la fuente, no por su apariencia.', 'Vigente no es lo mismo que real: se guarda evidencia de la operación.', 'Ante la duda, se revisa con el contador antes de registrar.'] }
 ];
 
-/* Escenarios que se reutilizan de los módulos 4 y 9 */
+/* Escenarios que se reutilizan de los módulos 2 y 9 */
 const SIMS_MOD = [
   { id: 'rs', t: 'Ransomware en víspera de vencimientos', tipo: 'Ransomware', min: 8, mod: 4, d: 'Un archivo adjunto cifra la carpeta compartida un día antes de las declaraciones mensuales.', ext: 'rs' },
   { id: 'sello', t: 'Un día sin sello', tipo: 'e.firma y sellos', min: 6, mod: 9, d: 'El sello de un cliente está restringido y su e.firma pudo haberse filtrado.', ext: 'sello' }
@@ -210,7 +210,7 @@ V.simulaciones = () => {
 function simFin(s) {
   return st => {
     const n = ITEMS[simKey(s)].length;
-    if (s.ext === 'rs') { const extra = st.h - RS_MEJOR; return `<div class="grid3 res"><div class="tile ${st.ok === n ? 'ok' : ''}"><span>Decisiones acertadas</span><b>${st.ok} de ${n}</b></div><div class="tile"><span>Tu reloj: interrupción</span><b>${hTxt(st.h)}</b></div><div class="tile"><span>El mejor camino</span><b>${hTxt(RS_MEJOR)}</b></div></div><p>${extra > 0 ? `Tus decisiones sumaron <b>${hTxt(extra)}</b> de interrupción adicional.` : 'Seguiste el camino más corto: la interrupción que queda es la de restaurar.'} Las horas son ilustrativas: sirven para comparar decisiones, no son un pronóstico.</p>${simPie(s, 'En el Módulo 4 armas además el plan de respuesta de una página de tu despacho.')}`; }
+    if (s.ext === 'rs') { const extra = st.h - RS_MEJOR; return `<div class="grid3 res"><div class="tile ${st.ok === n ? 'ok' : ''}"><span>Decisiones acertadas</span><b>${st.ok} de ${n}</b></div><div class="tile"><span>Tu reloj: interrupción</span><b>${hTxt(st.h)}</b></div><div class="tile"><span>El mejor camino</span><b>${hTxt(RS_MEJOR)}</b></div></div><p>${extra > 0 ? `Tus decisiones sumaron <b>${hTxt(extra)}</b> de interrupción adicional.` : 'Seguiste el camino más corto: la interrupción que queda es la de restaurar.'} Las horas son ilustrativas: sirven para comparar decisiones, no son un pronóstico.</p>${simPie(s, 'En el Módulo 2 armas además el plan de respuesta de una página de tu despacho.')}`; }
     if (s.ext === 'sello') { const extra = st.h - SELLO_MEJOR; return `<div class="grid3 res"><div class="tile ${st.ok === n ? 'ok' : ''}"><span>Decisiones acertadas</span><b>${st.ok} de ${n}</b></div><div class="tile"><span>Días que tu cliente no pudo facturar</span><b>${diasTxt(st.h)}</b></div><div class="tile"><span>El mejor camino</span><b>${diasTxt(SELLO_MEJOR)}</b></div></div><p>${extra > 0 ? `Tus decisiones sumaron <b>${diasTxt(extra)}</b> sin facturación para el cliente.` : 'Seguiste el camino más corto.'} Los días son ilustrativos.</p>${simPie(s, 'El procedimiento completo está en el Módulo 9 y en el anexo 5 del kit.')}`; }
     const r = st.ok / n;
     return `<div class="grid3 res"><div class="tile ${st.ok === n ? 'ok' : ''}"><span>Decisiones acertadas</span><b>${st.ok} de ${n}</b></div></div>

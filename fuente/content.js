@@ -123,10 +123,10 @@ const MODULOS = [
   },
   {
     n: 8, titulo: 'La IA en el día a día del despacho: así sí y así no', tema: 'Ejemplos de buen y mal uso de la IA', lugar: 'Después de la sesión (individual)', min: 12,
-    solo: 'Se hace por tu cuenta después de la sesión en vivo. Continúa lo que viste en el Módulo 6 con ejemplos del trabajo diario.',
+    solo: 'Se hace por tu cuenta después de la sesión en vivo. Continúa lo que viste en el Módulo 3 con ejemplos del trabajo diario.',
     ejercicio: 'Así sí o así no, laboratorio de instrucciones y detecta el error',
     leccion: [
-      ['Por qué le importa a tu despacho', 'En el Módulo 6 viste qué información no se pega en una IA. Aquí verás ejemplos del trabajo diario: dónde la IA ahorra tiempo sin riesgo, dónde no conviene usarla y cómo pedirle las cosas para que la respuesta sirva.'],
+      ['Por qué le importa a tu despacho', 'En el Módulo 3 viste qué información no se pega en una IA. Aquí verás ejemplos del trabajo diario: dónde la IA ahorra tiempo sin riesgo, dónde no conviene usarla y cómo pedirle las cosas para que la respuesta sirva.'],
       ['Así sí: usos que suelen funcionar', '<ul><li><b>Redactar y corregir</b> correos, avisos y recordatorios genéricos a clientes ("envía tus estados de cuenta antes del día 5"), sin nombres ni montos reales.</li><li><b>Explicar en lenguaje sencillo</b> un concepto para un cliente, por ejemplo qué es un CFDI de egreso, y revisar la explicación antes de mandarla.</li><li><b>Resumir un texto público</b>, como una publicación oficial, y cotejar el resumen con el original.</li><li><b>Armar plantillas y listas:</b> la checklist del cierre mensual, el orden del día de una junta, el formato para pedir documentos.</li><li><b>Ayuda con hojas de cálculo:</b> pedir una fórmula describiendo las columnas, sin pegar los datos.</li></ul>'],
       ['Así no: usos que traen problemas', '<ul><li><b>Decidir un criterio fiscal</b> o cómo tratar una operación: la IA puede sonar segura y estar equivocada. El criterio es tuyo.</li><li><b>Pegar documentos con datos:</b> XML, estados de cuenta, nóminas o contratos sin anonimizar.</li><li><b>Usar una cita sin abrirla:</b> los artículos, reglas o tesis que menciona la IA pueden no existir o no decir eso.</li><li><b>Fabricar soportes:</b> justificaciones, contratos o recibos de operaciones que no ocurrieron.</li><li><b>Confiar en una voz o un video</b> porque suena como el titular o un cliente: también se usa IA para imitar personas.</li><li><b>Usar cuentas personales</b> o herramientas que el despacho no aprobó para trabajo de clientes.</li></ul>'],
       ['Cómo pedirle las cosas', 'Una buena instrucción tiene cuatro partes: <b>el papel</b> ("actúa como asistente de un despacho contable"), <b>la tarea</b> ("redacta un recordatorio breve"), <b>el contexto sin datos</b> ("para clientes personas físicas") y <b>el formato</b> ("máximo 80 palabras, tono cordial"). Al final pide que señale lo que no sabe: "si algo depende del caso, dilo en vez de suponer".'],
@@ -460,7 +460,7 @@ const DIAG = [
   { q: '¿Hay una persona designada como responsable de la seguridad de la información del despacho?', h: 'No hay un responsable de seguridad designado', r: 'Sin responsable, los problemas se detectan tarde y nadie decide durante un incidente.', g: 'alta', a0: 'Nombrar por escrito a un responsable y a un suplente.', a1: 'Reservar dos horas al mes del responsable para revisar pendientes de seguridad.' },
   { q: '¿Existen reglas escritas sobre cómo se maneja la información de los clientes (dónde se guarda y quién la ve)?', h: 'No hay reglas escritas para manejar información de clientes', r: 'Cada persona guarda y comparte a su manera, lo que facilita fugas y pérdidas.', g: 'media', a0: 'Escribir una página de reglas básicas y revisarla con el equipo.', a1: 'Adaptar una plantilla de política con apoyo de un asesor.' },
   { q: '¿El despacho tiene aviso de privacidad y lo da a conocer a sus clientes?', h: 'Falta el aviso de privacidad o no se entrega', r: 'Tratar datos personales sin aviso puede incumplir la LFPDPPP y debilita la confianza del cliente.', g: 'alta', a0: 'Redactar el aviso con base en la ley vigente (artículos 14 a 16) y ponerlo a disposición de cada cliente.', a1: 'Pedir la revisión de un abogado.' },
-  { q: '¿Existe un plan escrito de qué hacer y a quién llamar si ocurre un incidente?', h: 'No hay plan de respuesta ante incidentes', r: 'En una emergencia se pierde tiempo decidiendo qué hacer, justo cuando cada hora cuenta.', g: 'alta', a0: 'Completar e imprimir el plan de una página del Módulo 4.', a1: 'Hacer un simulacro de 30 minutos una vez al año.' },
+  { q: '¿Existe un plan escrito de qué hacer y a quién llamar si ocurre un incidente?', h: 'No hay plan de respuesta ante incidentes', r: 'En una emergencia se pierde tiempo decidiendo qué hacer, justo cuando cada hora cuenta.', g: 'alta', a0: 'Completar e imprimir el plan de una página del Módulo 2.', a1: 'Hacer un simulacro de 30 minutos una vez al año.' },
   { q: '¿Las cartas de servicio o contratos con clientes mencionan la confidencialidad y el manejo de su información?', h: 'Los acuerdos con clientes no cubren confidencialidad', r: 'Ante un problema, no queda claro qué se comprometió el despacho a proteger.', g: 'baja', a0: 'Agregar un párrafo de confidencialidad a la carta de servicios.', a1: 'Revisar el formato de contrato con un abogado.' },
   // 2. Personas
   { q: '¿Todo el personal recibió capacitación sobre fraudes por correo (phishing) en el último año?', h: 'Personal sin capacitación reciente en fraude por correo', r: 'Un clic equivocado puede exponer la información de varios clientes a la vez.', g: 'alta', a0: 'Que todo el equipo complete el Módulo 1 y el simulador.', a1: 'Programar capacitación breve y periódica durante el año.' },
@@ -483,11 +483,11 @@ const DIAG = [
   // 5. Respaldos
   { q: '¿La información crítica (contabilidades, XML, nóminas) se respalda de forma automática?', h: 'No hay respaldo automático de la información crítica', r: 'Una falla o un ataque puede dejar al despacho sin la información de sus clientes.', g: 'alta', a0: 'Definir qué se respalda, cada cuándo y quién lo revisa.', a1: 'Implementar un respaldo automático con versiones.', d: 'RESP' },
   { q: '¿Existe al menos una copia de respaldo fuera de la oficina o desconectada?', h: 'Todas las copias están en el mismo lugar', r: 'Un robo, un incendio o un ransomware puede alcanzar el original y su copia al mismo tiempo.', g: 'alta', a0: 'Llevar una copia semanal a un lugar distinto y desconectarla.', a1: 'Agregar un respaldo en un servicio externo.', d: 'RESP' },
-  { q: '¿Se ha probado restaurar un archivo desde el respaldo en los últimos 6 meses?', h: 'El respaldo nunca se ha probado', r: 'Podría descubrirse que el respaldo no sirve justo el día que se necesita.', g: 'alta', a0: 'Hacer la prueba de restauración del Módulo 3 y registrarla.', a1: 'Programar una prueba cada trimestre.', d: 'RESP' },
+  { q: '¿Se ha probado restaurar un archivo desde el respaldo en los últimos 6 meses?', h: 'El respaldo nunca se ha probado', r: 'Podría descubrirse que el respaldo no sirve justo el día que se necesita.', g: 'alta', a0: 'Hacer la prueba de restauración del Módulo 7 y registrarla.', a1: 'Programar una prueba cada trimestre.', d: 'RESP' },
   { q: '¿Se sabe cuánto tiempo tomaría volver a operar y a qué clientes se atendería primero?', h: 'No hay prioridades de recuperación definidas', r: 'Durante un cierre fiscal, recuperar en desorden puede hacer que se incumpla con los clientes más urgentes.', g: 'media', a0: 'Anotar en el plan de respuesta el orden de recuperación por vencimientos.', a1: 'Medir el tiempo real de recuperación en un simulacro.' },
   { q: 'Si falla una computadora clave, ¿el despacho puede seguir trabajando (equipo de reemplazo o acceso alterno)?', h: 'El despacho depende de equipos sin reemplazo', r: 'La falla de un solo equipo puede detener la operación por días.', g: 'media', a0: 'Identificar qué equipo podría usarse como reemplazo temporal.', a1: 'Contar con un equipo de respaldo listo o con garantía de reposición.', d: 'RENOV' },
   // 6. IA
-  { q: '¿Existe una política escrita sobre el uso de herramientas de IA en el despacho?', h: 'No hay política de uso de IA', r: 'Cada persona decide por su cuenta qué pega en una IA, sin criterios comunes.', g: 'media', a0: 'Generar la política de una página del Módulo 7 y firmarla.', a1: 'Revisarla cada seis meses.' },
+  { q: '¿Existe una política escrita sobre el uso de herramientas de IA en el despacho?', h: 'No hay política de uso de IA', r: 'Cada persona decide por su cuenta qué pega en una IA, sin criterios comunes.', g: 'media', a0: 'Generar la política de una página del Módulo 8 y firmarla.', a1: 'Revisarla cada seis meses.' },
   { q: '¿Se sabe qué herramientas de IA usa el personal y con qué cuentas?', h: 'Se desconoce qué herramientas de IA usa el personal', r: 'Puede haber información de clientes en cuentas personales que el despacho no controla.', g: 'media', a0: 'Preguntar al equipo y hacer una lista de herramientas y cuentas.', a1: 'Definir cuentas del despacho con controles de privacidad.' },
   { q: '¿Se evita ingresar datos identificables de clientes (RFC, CURP, XML, estados de cuenta, nóminas) en herramientas de IA?', h: 'Datos de clientes ingresados en herramientas de IA', r: 'La información confidencial puede quedar almacenada fuera del control del despacho.', g: 'alta', a0: 'Establecer la regla de anonimizar antes de pegar y explicarla con ejemplos.', a1: 'Usar cuentas con controles de privacidad administradas por el despacho.', d: 'IA' },
   { q: '¿Los resultados de la IA se verifican siempre antes de usarse o enviarse a un cliente?', h: 'Resultados de IA usados sin verificación', r: 'Un cálculo o fundamento equivocado puede terminar en una declaración firmada por el despacho.', g: 'alta', a0: 'Regla: todo resultado de IA lo revisa una persona contra la fuente oficial.', a1: 'Agregar un paso de revisión en el proceso de cierre.' },
@@ -503,7 +503,7 @@ const RIESGOS_PROCESO = [
   { k: 'acceso', h: 'Más personas con acceso de las necesarias', r: 'Cada acceso adicional es una oportunidad más de error o de fuga.', g: 'media', a0: 'Limitar el acceso a quien atiende al cliente.', a1: 'Revisar los permisos cada trimestre.' },
   { k: 'respaldo', h: 'Información sin respaldo en esta etapa', r: 'Si se pierde aquí, habría que pedirla de nuevo al cliente o rehacer el trabajo.', g: 'alta', a0: 'Incluir esta carpeta o sistema en la rutina de respaldo.', a1: 'Automatizar el respaldo con versiones.', d: 'RESP' },
   { k: 'usb', h: 'Uso de memorias USB o equipos personales', r: 'Se pierden con facilidad y pueden introducir programas maliciosos.', g: 'media', a0: 'Evitar USB para información de clientes; usar el canal oficial.', a1: 'Administrar los equipos que acceden a la información.', d: 'GEST' },
-  { k: 'ia', h: 'Documentos de clientes procesados en herramientas de IA sin anonimizar', r: 'Datos fiscales y personales pueden quedar almacenados por un tercero.', g: 'alta', a0: 'Anonimizar antes de usar IA y aplicar la política del Módulo 7.', a1: 'Usar cuentas con controles de privacidad.', d: 'IA' },
+  { k: 'ia', h: 'Documentos de clientes procesados en herramientas de IA sin anonimizar', r: 'Datos fiscales y personales pueden quedar almacenados por un tercero.', g: 'alta', a0: 'Anonimizar antes de usar IA y aplicar la política del Módulo 8.', a1: 'Usar cuentas con controles de privacidad.', d: 'IA' },
   { k: 'papel', h: 'Documentos en papel sin resguardo', r: 'Pueden extraviarse o ser vistos por visitantes.', g: 'baja', a0: 'Guardarlos bajo llave y no dejarlos en escritorios.', a1: 'Digitalizar y destruir el papel que ya no se requiere.' },
   { k: 'eliminacion', h: 'La información no se elimina cuando ya no se necesita', r: 'Se acumulan datos de clientes anteriores que siguen expuestos sin necesidad.', g: 'media', a0: 'Definir plazos de conservación y una revisión anual.', a1: 'Usar borrado seguro al dar de baja equipos y discos.' }
 ];
@@ -528,13 +528,13 @@ const PROGRAMA_SUSCRIPCION = [
 const INDICADORES = [
   ['Identificación de phishing', '80% de correos simulados identificados correctamente', 'Simulador del Módulo 1'],
   ['Protección de cuentas', '100% sabe dónde activar MFA cuando está disponible', 'Pregunta del quiz final'],
-  ['Recuperación', 'Cada despacho hace una prueba de restauración', 'Casilla del Módulo 3'],
+  ['Recuperación', 'Cada despacho hace una prueba de restauración', 'Casilla del Módulo 7'],
   ['Respuesta a incidentes', '100% identifica a quién reportar y el plan está completo', 'Quiz final + plan de respuesta'],
   ['Riesgo financiero', 'Cada dueño estima el costo de 1 a 3 días', 'Calculadora del Módulo 5'],
-  ['Uso de IA', 'Política de uso de IA generada', 'Módulo 7']
+  ['Uso de IA', 'Política de uso de IA generada', 'Módulo 8']
 ];
 
-/* ===================== Módulo 8: ejercicios ===================== */
+/* ===================== Módulo 4: ejercicios ===================== */
 const EJ8_OPC = ['Así sí', 'Así no'];
 const EJ8_CASOS = [
   { t: 'Pedirle: "Redacta un recordatorio cordial de 80 palabras para que los clientes envíen sus estados de cuenta antes del día 5".', c: 0, e: 'Es un texto genérico, sin datos de nadie. Solo revisa el tono y la fecha antes de enviarlo.' },
@@ -577,11 +577,30 @@ const ERR8 = {
 /* ===================== Seguir aprendiendo ===================== */
 // Autoevaluación de confianza (1 a 5), antes del quiz inicial y antes del quiz final
 const CONFIANZA = [
-  'Reconocer un mensaje fraudulento por correo o WhatsApp',
-  'Saber qué hacer en los primeros minutos de un incidente',
-  'Proteger contraseñas, la e.firma y los accesos',
-  'Saber si nuestros respaldos de verdad funcionan',
-  'Usar la IA sin exponer datos de clientes y revisando lo que responde'
+  'Reconocer un mensaje fraudulento',
+  'Actuar en los primeros minutos de un incidente',
+  'Cuidar las contraseñas de las cuentas del trabajo',
+  'Saber quién tiene acceso a la e.firma de los clientes',
+  'Saber si los respaldos sirven para recuperar la información',
+  'Proteger los datos de clientes al usar IA',
+  'Revisar lo que responde la IA antes de usarlo'
+];
+// Cada reactivo es una pregunta directa con una sola idea; los cinco niveles se describen igual para todos
+const CONF_PREG = [
+  '¿Qué tan seguro estás de poder reconocer un mensaje fraudulento por correo o WhatsApp?',
+  '¿Qué tan seguro estás de saber qué hacer en los primeros minutos de un incidente, como un equipo bloqueado o un mensaje de rescate?',
+  '¿Qué tan seguro estás de que tus contraseñas del trabajo protegen bien tus cuentas?',
+  '¿Qué tan seguro estás de saber quién tiene acceso a la e.firma de los clientes del despacho?',
+  '¿Qué tan seguro estás de que los respaldos del despacho sirven para recuperar la información?',
+  '¿Qué tan seguro estás de poder usar una herramienta de IA sin exponer datos de clientes?',
+  '¿Qué tan seguro estás de revisar lo que responde la IA antes de usarlo en el trabajo?'
+];
+const CONF_NIVELES = [
+  ['Nada seguro', 'No sabría por dónde empezar.'],
+  ['Poco seguro', 'Lo he oído, pero no lo haría solo.'],
+  ['Algo seguro', 'Lo haría con una guía o pidiendo ayuda.'],
+  ['Bastante seguro', 'Lo haría solo en la mayoría de los casos.'],
+  ['Muy seguro', 'Lo haría bien siempre y podría explicárselo a un compañero.']
 ];
 const HABITOS = [
   'Confirmar por teléfono, a un número conocido, todo cambio de cuenta o pago urgente',
@@ -662,3 +681,16 @@ const CAPSULAS = [
     cuerpo: '<p>Los mensajes fraudulentos se apoyan en la prisa: "hoy", "urgente", "antes de las 3".</p><ul><li>En días de mucha carga, como los de vencimientos, aplica las mismas reglas aunque cueste un minuto más.</li><li>Una llamada a un número conocido resuelve casi cualquier duda.</li><li>Nadie en el despacho se mete en problemas por verificar.</li></ul>',
     check: { q: 'Es día de vencimientos y llega un pedido urgente de pago. ¿Qué haces?', o: ['Lo pago para no retrasar más el trabajo.', 'Lo verifico por teléfono, aunque tome un minuto.', 'Lo dejo para mañana sin avisar a nadie.'], c: 1, e: 'La prisa es justo lo que busca el fraude.' } }
 ];
+
+/* Pausa de comprobación por módulo: una pregunta breve, sin calificación, con respuesta sugerida */
+const PAUSAS = {
+  1: ['¿En qué te fijas primero en un mensaje que te pide algo con urgencia?', 'En qué te piden: dinero, un cambio de cuenta, una clave, un código o instalar algo. Si es cualquiera de esos, se verifica por otro canal antes de actuar.'],
+  2: ['¿Por qué conviene guardar las e.firmas en una carpeta con acceso limitado y no en una que todos abren?', 'Porque quien tiene la e.firma de un cliente puede actuar como él ante el SAT. Mientras menos personas la abran, menos riesgo de uso indebido o de fuga.'],
+  3: ['¿Qué prueba te dice de verdad si un respaldo sirve?', 'Restaurar un archivo de prueba desde el respaldo y abrirlo. Que el respaldo exista no garantiza que se pueda recuperar.'],
+  4: ['¿Cuál es tu primer movimiento si un equipo muestra un mensaje de rescate?', 'Desconectarlo de la red (cable y Wi-Fi) y avisar de inmediato al responsable. No negociar ni borrar nada por tu cuenta.'],
+  5: ['Además de lo que dejas de facturar, ¿qué más cuesta un día sin operar?', 'Los gastos que se siguen pagando aunque no se trabaje, como la nómina, y el costo técnico de recuperarse. La calculadora los suma.'],
+  6: ['¿Qué quitas de un texto de un cliente antes de pegarlo en una herramienta de IA?', 'Todo dato que identifique o sea sensible: nombres, RFC, CURP, cuentas y montos exactos. Se anonimiza primero.'],
+  7: ['¿Quién responde por un trabajo hecho con ayuda de IA?', 'Quien lo firma o lo entrega. Usar IA no traslada la responsabilidad.'],
+  8: ['Una IA te da la cita de un artículo de ley. ¿Qué haces antes de usarla?', 'La abres en el texto oficial y la verificas. La IA puede inventar artículos o citas que suenan convincentes.'],
+  9: ['¿Qué revisas al recibir facturas de un proveedor nuevo?', 'Que no esté en los listados del SAT del 69-B y que el bien o servicio realmente exista y se haya prestado.']
+};

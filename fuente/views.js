@@ -37,6 +37,10 @@ const sinDespacho = () => `<div class="card aviso"><h2>Primero elige tu despacho
 const LOGO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>';
 /* Ruta del participante: orden en que se recorren los pasos y en qué momento */
 /* Ruta mínima (lo que se mide) y complementaria (a tu ritmo). El Módulo 5 es del dueño o socio. */
+/* Orden y numeración que ve la persona: los obligatorios son 1 a 4 (números internos 1, 4, 6, 8) */
+const ORDEN = [1, 4, 6, 8, 5, 2, 3, 7, 9], OBLIG = [1, 4, 6, 8], COMPL_IDS = [2, 3, 7, 9];
+const dn = n => ORDEN.indexOf(n) + 1;
+const MODS_ORD = ORDEN.map(n => MODULOS[n - 1]);
 const RUTA = [
   ['Antes de la sesión', [['q', 'quizInicial'], ['m', 1]]],
   ['Sesión en vivo', [['m', 4], ['m', 6]]],
@@ -47,7 +51,7 @@ const RUTA = [
 const PASOS_RUTA = RUTA.flatMap(([et, xs, comp]) => xs.map(x => ({ et, t: x[0], v: x[1], comp: !!comp })));
 const MINIMA = PASOS_RUTA.filter(x => !x.comp), COMPL = PASOS_RUTA.filter(x => x.comp);
 const pasoHecho = (p, x) => x.t === 'q' ? !!p[x.v] : x.t === 'r' ? !!p.repaso : !!(p.avance || [])[x.v - 1];
-const pasoTxt = x => x.t === 'q' ? (x.v === 'quizInicial' ? 'Quiz inicial' : 'Quiz final') : x.t === 'r' ? 'Repaso: lo esencial de los ' + MODULOS.length + ' módulos' : 'Módulo ' + x.v + '. ' + MODULOS[x.v - 1].titulo;
+const pasoTxt = x => x.t === 'q' ? (x.v === 'quizInicial' ? 'Quiz inicial' : 'Quiz final') : x.t === 'r' ? 'Repaso: lo esencial de los ' + MODULOS.length + ' módulos' : 'Módulo ' + dn(x.v) + '. ' + MODULOS[x.v - 1].titulo;
 const pasoMin = x => x.t === 'q' ? 6 : x.t === 'r' ? 5 : MODULOS[x.v - 1].min;
 const pasoDesc = x => x.t === 'q' ? '16 preguntas, unos 6 minutos.' : x.t === 'r' ? 'Los puntos clave de cada módulo, en una sola pantalla. Unos 5 minutos.' : MODULOS[x.v - 1].ejercicio + ' · ' + MODULOS[x.v - 1].min + ' min';
 const siguiente = p => MINIMA.find(x => !pasoHecho(p, x)) || COMPL.find(x => !pasoHecho(p, x));
@@ -76,7 +80,7 @@ const pie = () => { const cons = S.ui.modo === 'consultor'; return `<footer clas
 
 /* ================= MODO DESPACHO ================= */
 const V = {};
-const vAlias = d => { const ps = participantesDe(d.id); return `<div class="card unir"><p class="eyebrow">${esc(d.nombre)}</p><h2>¿Quién va a participar?</h2><p>Escribe solo un alias, por ejemplo "Auxiliar 1" o "Socia". No uses tu nombre completo.</p>
+const vAlias = d => { const ps = participantesDe(d.id); return `<div class="card unir"><p class="eyebrow">${esc(d.nombre)}</p><h2>¿Quién va a participar?</h2><p>Escribe solo un alias, por ejemplo "Auxiliar 1" o "Socia". No uses tu nombre completo.</p><p class="nota"><b>Quién ve tus resultados:</b> el Equipo DELTA y el titular del despacho ven tus resultados individuales (aciertos, avance y dudas). Úsalos para saber dónde reforzar; escribe solo lo que estés de acuerdo en que ellos vean.</p>
   <div class="row"><input id="in-alias" placeholder="Alias" maxlength="30" aria-label="Alias" autocomplete="off"><button class="btn p" data-a="alias">Empezar</button></div>
   <details class="rec"><summary>¿Cambiaste de dispositivo o se borró tu avance?</summary><p class="mini">Pega aquí un mensaje de resultados que hayas enviado al Equipo DELTA (empieza con DELTA1). Tu avance vuelve y continúas con tu alias.</p><textarea id="in-rec" rows="3" placeholder="Pega aquí tu mensaje de resultados"></textarea><div class="row end"><button class="btn sm" data-a="recuperar">Recuperar mi avance</button></div></details>
   ${ps.length ? `<p class="mini">¿Ya empezaste en este dispositivo? Continúa con tu alias:</p><div class="row">${ps.map(x => `<button class="chip" data-a="pid" data-v="${x.id}">${esc(x.alias)}</button>`).join('')}</div>` : ''}</div>`; };
@@ -85,7 +89,7 @@ const sobreServicio = () => `<section class="servicio" id="servicio" aria-labell
   <p class="lead">Esto es lo que recibe tu despacho y lo que te pedimos a cambio: tiempo. Todo se hace a distancia y sin instalar nada. <b>Sin costo durante el piloto académico.</b></p>
   <div class="svc-t" role="list">
     <div role="listitem"><b>≈ 50 min</b><span>por persona, a su ritmo, antes de la reunión de entrega</span></div>
-    <div role="listitem"><b>60 min</b><span>sesión en vivo por videollamada; ahí se hacen los módulos 4 y 6</span></div>
+    <div role="listitem"><b>60 min</b><span>sesión en vivo por videollamada; ahí se hacen los módulos 2 y 3</span></div>
     <div role="listitem"><b>≈ 40 min</b><span>del dueño o socio: diagnóstico, e.firmas, TI y calculadora</span></div>
     <div role="listitem"><b>45 min</b><span>reunión de entrega con el dueño o socio</span></div></div>
   <div class="card"><h2>Qué recibe tu despacho</h2><ul class="lista">
@@ -97,10 +101,10 @@ const sobreServicio = () => `<section class="servicio" id="servicio" aria-labell
     <div class="scroll"><table class="t"><tbody>
       <tr><th>Antes de la sesión</th><td>≈ 27 min por persona</td><td>Autoevaluación, quiz inicial y Módulo 1 con el simulador de mensajes fraudulentos, cada quien por su cuenta</td></tr>
       <tr><th>Sesión en vivo</th><td>60 min, por videollamada</td><td>Phishing y fraude fiscal, simulacro de ransomware y uso de IA, en equipo</td></tr>
-      <tr><th>Después de la sesión</th><td>≈ 12 min por persona</td><td>Módulo 8: ejemplos de buen y mal uso de la IA</td></tr>
+      <tr><th>Después de la sesión</th><td>≈ 12 min por persona</td><td>Módulo 4: ejemplos de buen y mal uso de la IA</td></tr>
       <tr><th>Antes de la reunión de entrega</th><td>≈ 11 min por persona</td><td>Repaso de lo esencial y quiz final. El dueño o socio contesta además el diagnóstico en tres partes y la calculadora (≈ 40 min; la parte de TI la puede contestar su soporte técnico)</td></tr>
       <tr><th>Reunión de entrega</th><td>45 min, por videollamada</td><td>Con el dueño o socio: reporte, plan de 30 días, prueba de restauración y encuesta</td></tr>
-      <tr><th>Complementario</th><td>≈ 45 min, opcional</td><td>Módulos 2, 3, 7 y 9 (sellos, e.firma y facturas apócrifas), a su ritmo durante la semana</td></tr></tbody></table></div><p class="nota">Todo se hace a distancia. No hace falta instalar nada. Lo obligatorio por persona suma unos 50 minutos, más la sesión en vivo. Después siguen los retos de repaso y la biblioteca, en Seguir aprendiendo.</p></details>
+      <tr><th>Complementario</th><td>≈ 45 min, opcional</td><td>Módulos 6, 7, 8 y 9 (sellos, e.firma y facturas apócrifas), a su ritmo durante la semana</td></tr></tbody></table></div><p class="nota">Todo se hace a distancia. No hace falta instalar nada. Lo obligatorio por persona suma unos 50 minutos, más la sesión en vivo. Después siguen los retos de repaso y la biblioteca, en Seguir aprendiendo.</p></details>
   <details><summary>Lo que incluiría la suscripción después del piloto</summary>
     <div><p>Después del piloto, el programa completo se imparte en tres sesiones y sigue las seis funciones del NIST Cybersecurity Framework 2.0: gobernar, identificar, proteger, detectar, responder y recuperar.</p>
     <div class="scroll"><table class="t"><thead><tr><th>Sesión</th><th>Duración</th><th>Temas</th></tr></thead><tbody>${PROGRAMA_SUSCRIPCION.map(x => `<tr><th>${x[0]}</th><td>${x[1]}</td><td>${x[2]}</td></tr>`).join('')}</tbody></table></div>
@@ -117,6 +121,7 @@ V.inicio = () => {
   const minRest = MINIMA.filter(x => !pasoHecho(p, x)).reduce((a, x) => a + pasoMin(x), 0);
   return `<section class="franja">${heroParticipante(d, p)}
     ${sigueBloque(p)}</section>
+    ${citaCard(d, p)}
     ${caminoHTML(p)}
     ${simCard(p)}
     ${libretaResumen(p)}
@@ -126,7 +131,7 @@ V.inicio = () => {
     ${sobreServicio()}${dueno(d)}`;
 };
 /* --- Camino gráfico: de «Inicio» a «Meta», con la posición de la persona --- */
-const CAM_SUB = { 'Antes de la sesión': 'Quiz inicial y Módulo 1', 'Sesión en vivo': 'Módulos 4 y 6, en equipo · 60 min', 'Después de la sesión': 'Módulo 8: la IA, así sí y así no', 'Antes de la reunión de entrega': 'Repaso y quiz final' };
+const CAM_SUB = { 'Antes de la sesión': 'Quiz inicial y Módulo 1', 'Sesión en vivo': 'Módulos 2 y 3, en equipo · 60 min', 'Después de la sesión': 'Módulo 4: la IA, así sí y así no', 'Antes de la reunión de entrega': 'Repaso y quiz final' };
 function caminoHTML(p) {
   const et = RUTA.filter(r => !r[2]).map(([n]) => { const xs = PASOS_RUTA.filter(x => x.et === n); const h = p ? xs.filter(x => pasoHecho(p, x)).length : 0; return { n, xs, h, min: xs.reduce((a, x) => a + pasoMin(x), 0), ok: !!p && h === xs.length }; });
   const act = p ? et.findIndex(e => !e.ok) : -1;
@@ -158,11 +163,18 @@ function caminoHTML(p) {
   const comp = p ? COMPL.filter(x => pasoHecho(p, x)).length : 0;
   return `<section class="camino" aria-labelledby="h-camino"><h2 id="h-camino" class="sep">Tu camino <small>${p ? (fin ? 'Llegaste a la meta' : 'Etapa ' + (act + 1) + ' de ' + et.length) : 'Cuatro etapas, unos 50 minutos por tu cuenta'}</small></h2>
     <div class="cam-lienzo">${svg('d', 1000, 320, ruta(pts.d, false))}${svg('m', 360, 580, ruta(pts.m, true))}<ol class="cam-ol">${li}</ol></div>
-    <p class="cam-pie">${p ? `Aparte, a tu ritmo: los módulos 2, 3, 7 y 9 (${comp} de ${COMPL.length}).` : 'Al llegar a la meta tienes tu constancia de participación.'} <button class="lnk" data-a="irservicio">¿Qué recibe el despacho? Ver el servicio</button></p></section>`;
+    <p class="cam-pie">${p ? `Aparte, a tu ritmo: los módulos 6, 7, 8 y 9 (${comp} de ${COMPL.length}).` : 'Al llegar a la meta tienes tu constancia de participación.'} <button class="lnk" data-a="irservicio">¿Qué recibe el despacho? Ver el servicio</button></p></section>`;
 }
-function sigueBloque(p) {
+/* Tarjeta de módulo con tres estados: pendiente, sigue este y completado */
+function modCard(m, av, sg) {
+  const i = m.n - 1, hecho = !!av[i], toca = !hecho && sg && sg.t === 'm' && sg.v === m.n;
+  const est = hecho ? 'Completado' : toca ? 'Sigue este' : 'Pendiente';
+  return `<button class="mod ${hecho ? 'hecho' : toca ? 'toca' : 'pend'}" data-a="mod" data-v="${m.n}" aria-label="Módulo ${dn(m.n)}. ${esc(m.titulo)}. ${est}."><span class="mod-il">${ILUS['m' + m.n]}</span><span class="mod-b"><span class="mod-n">Módulo ${dn(m.n)} · ${m.min} min</span><b>${m.titulo}</b><em>${m.ejercicio}</em><span class="tags">${lpill(m.lugar)}${OBLIG.includes(m.n) ? pill('Obligatorio', 'obl') : m.n === 5 ? pill('Dueño o socio') : pill('Complementario')}<span class="est est-${hecho ? 'ok' : toca ? 'toca' : 'pend'}">${hecho ? '✓ ' : ''}${est}</span></span></span>${hecho ? '<span class="mod-sello" aria-hidden="true">Hecho</span>' : `<span class="mod-pts">+${PUNTOS.modulo} pts</span>`}</button>`;
+}
+function sigueBloque(p, fija) {
   const sig = siguiente(p), algo = PASOS_RUTA.some(x => pasoHecho(p, x)), minOk = MINIMA.every(x => pasoHecho(p, x));
   if (!sig) return `<div class="sigue fin"><div><h2>Terminaste toda la capacitación</h2><p>Sigue en <b>Seguir aprendiendo</b>: retos de repaso a los 7, 30 y 90 días, cápsulas nuevas y tu constancia de participación.</p></div><a class="btn p" href="#aprender">Seguir aprendiendo</a></div>`;
+  if (fija) return `${minOk ? `<div class="fb bien"><b>Terminaste la ruta mínima.</b> Ya cuentas en la medición del piloto y tu constancia está en <a href="#aprender">Seguir aprendiendo</a>. Lo que sigue es complementario.</div>` : ''}<div class="sigue-fija" role="region" aria-label="Tu siguiente paso"><div class="sf-tx"><span class="sf-et">${sig.comp ? 'Complementario' : 'Tu siguiente paso'}</span><b>${esc(pasoTxt(sig))}</b><span class="sf-min">${pasoMin(sig)} min</span></div><button class="btn p" data-a="paso" data-v="${sig.t}:${sig.v}">${algo ? 'Continuar' : 'Empezar'}: ${sig.t === 'm' ? 'Módulo ' + dn(sig.v) : pasoTxt(sig).split('.')[0].split(':')[0]}</button></div>`;
   return `${minOk ? `<div class="fb bien"><b>Terminaste la ruta mínima.</b> Ya cuentas en la medición del piloto y tu constancia está en <a href="#aprender">Seguir aprendiendo</a>. Lo que sigue es complementario: profundiza en lo que más te sirva.</div>` : ''}<div class="sigue ${sig.comp ? 'compl' : ''}"><div><p class="eyebrow">${sig.comp ? 'Complementario · a tu ritmo' : 'Tu siguiente paso · ' + sig.et.toLowerCase()}</p><h2>${pasoTxt(sig)}</h2><p>${pasoDesc(sig)}</p></div><button class="btn p" data-a="paso" data-v="${sig.t}:${sig.v}">${algo ? 'Continuar' : 'Empezar'}</button></div>`;
 }
 function dueno(d) {
@@ -185,49 +197,63 @@ V.capacitacion = () => {
   if (!p && T.mod === 5) return vModulo(null, 5);
   if (!p) return `<h1>Capacitación</h1>${vAlias(d)}`;
   if (T.conf) return vConfianza(p, T.conf.cual);
+  if (T.regla) return vRegla(p);
   if (T.quiz) return vQuiz(p);
   if (T.repaso) return vRepaso(p);
   if (T.mod) return vModulo(p, T.mod);
   const av = p.avance || [];
-  const qi = p.quizInicial, qf = p.quizFinal;
+  const qi = p.quizInicial, qf = p.quizFinal, sg = siguiente(p);
   return `<h1>Capacitación</h1>
     <p class="activo">Participante: <b>${esc(p.alias)}</b> · <button class="lnk" data-a="pid" data-v="">Cambiar</button> · <a href="#inicio">Ver mi ruta</a></p>
     <p class="lead">Al terminar sabrás reconocer un fraude antes de actuar, qué verificar antes de mover dinero o abrir un archivo, cómo usar la IA sin exponer información de tus clientes y qué hacer en la primera hora de un incidente. Cada módulo es corto y termina con un ejercicio práctico; el quiz inicial y el final miden cuánto avanzaste.</p>
-    ${sigueBloque(p)}
+    ${sigueBloque(p, true)}
     <div class="grid3 res">
-      <div class="tile"><span>Evaluación inicial</span><b>${qi ? r1(qi.pct) + '%' : '—'}</b></div>
-      <div class="tile"><span>Evaluación final</span><b>${qf ? r1(qf.pct) + '%' : '—'}</b></div>
-      <div class="tile ${qi && qf && qf.pct - qi.pct >= 20 ? 'ok' : ''}"><span>Mejora</span><b>${qi && qf ? (qf.pct - qi.pct >= 0 ? '+' : '') + r1(qf.pct - qi.pct) + ' pts' : '—'}</b></div>
+      <div class="tile"><span>Evaluación inicial</span><b>${acTxt(qi)}</b><small>${qi ? 'aciertos · ' + r1(qi.pct) + '% del quiz' : 'aciertos'}</small></div>
+      <div class="tile"><span>Evaluación final</span><b>${acTxt(qf)}</b><small>${qf ? 'aciertos · ' + r1(qf.pct) + '% del quiz' : 'aciertos'}</small></div>
+      <div class="tile ${qi && qf && qf.pct - qi.pct >= 20 ? 'ok' : ''}"><span>Mejora</span><b>${qi && qf ? difAc(qi, qf) : '—'}</b><small>${qi && qf ? difPts(qi, qf) : 'frente al quiz inicial'}</small></div>
     </div>
     <div class="card paso ${qi ? 'hecho' : ''}"><div><h2>Quiz inicial</h2><p>16 preguntas, unos 6 minutos, antes de la sesión en vivo. Contesta lo que sabes hoy; las respuestas se revisan al final del programa.</p></div>
       ${qi ? pill('Completado', 'ok') : '<button class="btn p" data-a="quiz" data-v="quizInicial">Comenzar</button>'}</div>
-    <h2 class="sep">Los ${MODULOS.length} módulos <small>1, 4, 6 y 8 son de la ruta mínima · 2, 3, 7 y 9 complementarios · 5 para el dueño o socio</small></h2>
-    <div class="mods">${MODULOS.map((m, i) => `<button class="mod ${av[i] ? 'hecho' : ''}" data-a="mod" data-v="${m.n}"><span class="mod-il">${ILUS['m' + m.n]}</span><span class="mod-b"><span class="mod-n">Módulo ${m.n} · ${m.min} min</span><b>${m.titulo}</b><em>${m.ejercicio}</em><span class="tags">${lpill(m.lugar)}${[2, 3, 7, 9].includes(m.n) ? pill('Complementario') : m.n === 5 ? pill('Dueño o socio') : ''}${av[i] ? pill('Completado', 'ok') : ''}</span></span>${av[i] ? '<span class="mod-sello" aria-hidden="true">Hecho</span>' : `<span class="mod-pts">+${PUNTOS.modulo} pts</span>`}</button>`).join('')}</div>
+    <h2 class="sep">Los ${MODULOS.length} módulos <small>Obligatorios: 1 a 4 · Módulo 5: dueño o socio · Complementarios: 6 a 9</small></h2>
+    ${[['Obligatorios', 'Son los que mide el piloto, en el orden de la ruta.', OBLIG], ['Para el dueño o socio', 'Lo hace solo quien contesta el diagnóstico.', [5]], ['Complementarios', 'A tu ritmo; no cuentan para la ruta mínima.', COMPL_IDS]].map(([t, s, ids]) => `<h3 class="grp-mod">${t} <small>${s}</small></h3><div class="mods">${ids.map(n => modCard(MODULOS[n - 1], av, sg)).join('')}</div>`).join('')}
     <div class="card paso ${qf ? 'hecho' : ''}"><div><h2>Quiz final</h2><p>16 preguntas equivalentes a las del inicio, con otros casos. Se contesta antes de la reunión de entrega; al terminar verás tu mejora y la explicación de cada respuesta.</p></div>
       ${qf ? pill('Completado', 'ok') : (qi ? '<button class="btn p" data-a="quiz" data-v="quizFinal">Comenzar</button>' : pill('Primero el quiz inicial'))}</div>
     <div class="card paso"><div><h2>Envía tus resultados</h2><p>Tus respuestas se guardan solo en este dispositivo. Al terminar cada etapa, copia tus resultados y pégalos en un mensaje al Equipo DELTA. No incluyen datos de clientes.</p></div><button class="btn p" data-a="codigo">Copiar mis resultados</button></div>
-    ${qf ? `<div class="card"><h2>Respuestas y explicaciones</h2>${[['Quiz final', qf], ['Quiz inicial', qi]].map(([t, z], n) => `<details${n ? '' : ' open'}><summary>${t} · ${r1(z.pct)}%</summary>${forma(z).map((q, i) => `<div class="qa"><p><b>${i + 1}. ${q.q}</b></p><p class="${z.resp[i] === q.c ? 'bien' : 'mal'}">Tu respuesta: ${esc(q.o[z.resp[i]] || 'sin respuesta')}</p>${z.resp[i] === q.c ? '' : `<p>Respuesta correcta: ${esc(q.o[q.c])}</p>`}<p class="exp">${q.e}</p></div>`).join('')}</details>`).join('')}</div>` : ''}`;
+    ${qf ? `<div class="card"><h2>Respuestas y explicaciones</h2>${[['Quiz final', qf], ['Quiz inicial', qi]].map(([t, z], n) => `<details${n ? '' : ' open'}><summary>${t} · ${acTxt(z)} aciertos</summary>${forma(z).map((q, i) => `<div class="qa"><p><b>${i + 1}. ${q.q}</b></p><p class="${z.resp[i] === q.c ? 'bien' : 'mal'}">Tu respuesta: ${esc(q.o[z.resp[i]] || 'sin respuesta')}</p>${z.resp[i] === q.c ? '' : `<p>Respuesta correcta: ${esc(q.o[q.c])}</p>`}<p class="exp">${q.e}</p></div>`).join('')}</details>`).join('')}</div>` : ''}`;
 };
 function vRepaso(p) {
   return `<p><button class="lnk" data-a="repsalir">← Volver</button></p><p class="eyebrow">Antes del quiz final</p><h1>Repaso: lo esencial de los ${MODULOS.length} módulos</h1>
     <p class="lead">Unos 5 minutos. Si hiciste los módulos complementarios, te servirá de recordatorio; si no, aquí está lo más importante de cada uno.</p>
-    <div class="repaso">${MODULOS.map(m => `<div class="card"><p class="eyebrow">Módulo ${m.n}</p><h2>${m.titulo}</h2><ul class="lista">${m.clave.map(c => `<li>${c}</li>`).join('')}</ul></div>`).join('')}</div>
+    <div class="repaso">${MODS_ORD.map(m => `<div class="card"><p class="eyebrow">Módulo ${dn(m.n)}</p><h2>${m.titulo}</h2><ul class="lista">${m.clave.map(c => `<li>${c}</li>`).join('')}</ul></div>`).join('')}</div>
     <div class="row end"><button class="btn p" data-a="repfin">Listo, ir al quiz final</button></div>`;
+}
+function vRegla(p) {
+  return `<p><button class="lnk" data-a="reglasalir">← Volver</button></p><p class="eyebrow">Antes del quiz final</p><h1>Examen final con supervisión a distancia</h1>
+    <p class="lead">Se contesta en videollamada con el facilitador del Equipo DELTA. Son 16 preguntas, unos 6 minutos.</p>
+    <div class="card regla"><ul class="lista">
+      <li><b>Cámara encendida</b> durante todo el examen, en la ventana que te indicó el Equipo DELTA.</li>
+      <li><b>Sin ayuda:</b> sin buscar en internet, sin herramientas de IA, sin apuntes y sin preguntar a compañeros. Lo que importa es saber qué sabes hoy.</li>
+      <li><b>Una sola vez:</b> las respuestas se guardan al terminar. Al final ves tu resultado y la explicación de cada pregunta.</li>
+      <li><b>Si se corta la conexión:</b> vuelve a entrar y avisa al facilitador; empiezas el examen otra vez desde la pregunta 1.</li></ul>
+      <label class="chk"><input type="checkbox" id="ex-ok"><span>Estoy en la videollamada con el facilitador y acepto estas reglas.</span></label>
+      <div class="row end"><button class="btn p" data-a="reglaok">Empezar el examen</button></div></div>`;
 }
 function vQuiz(p) {
   const z = T.quiz, QQ = FORMAS[z.forma], q = QQ[z.i], e = z.resp[z.i], QUIZ = QQ;
   return `<h1>${z.tipo === 'quizInicial' ? 'Quiz inicial' : 'Quiz final'}</h1>
     <div class="prog"><i style="width:${(z.i) / QUIZ.length * 100}%"></i></div>
-    <div class="card"><p class="eyebrow">Pregunta ${z.i + 1} de ${QUIZ.length} · Módulo ${q.m}</p><h2>${q.q}</h2>
+    <div class="card quizv"><p class="eyebrow">Pregunta ${z.i + 1} de ${QUIZ.length} · Módulo ${dn(q.m)}</p><h2>${q.q}</h2>
       <div class="ops">${z.perm[z.i].map(k => `<button class="op ${e === k ? 'sel' : ''}" aria-pressed="${e === k}" data-a="qop" data-v="${k}">${esc(q.o[k])}</button>`).join('')}</div>
       <div class="row end"><button class="btn" data-a="qsalir">Salir sin guardar</button><button class="btn p" data-a="qsig" ${e == null ? 'disabled' : ''}>${z.i === QUIZ.length - 1 ? 'Terminar' : 'Siguiente'}</button></div></div>`;
 }
 function vModulo(p, n) {
   const m = MODULOS[n - 1], did = S.ui.did;
   return `<p>${p ? '<button class="lnk" data-a="mod" data-v="">← Volver a la capacitación</button>' : '<button class="lnk" data-a="alinicio">← Volver al inicio</button>'}</p>
-    <header class="mod-head"><div><p class="eyebrow">Módulo ${m.n} · ${m.tema} ${lpill(m.lugar)}</p><h1>${m.titulo}</h1>${!p ? '<p class="nota">Lo llena el dueño o socio con los números del despacho. No necesita alias.</p>' : `<p class="nota">Al completarlo sumas ${PUNTOS.modulo} puntos.</p>`}</div><div class="mod-head-il">${ILUS['m' + m.n]}</div></header>
+    <header class="mod-head"><div><p class="eyebrow">Módulo ${dn(m.n)} · ${m.tema} ${lpill(m.lugar)}</p><h1>${m.titulo}</h1>${!p ? '<p class="nota">Lo llena el dueño o socio con los números del despacho. No necesita alias.</p>' : `<p class="nota">Al completarlo sumas ${PUNTOS.modulo} puntos.</p>`}</div><div class="mod-head-il">${ILUS['m' + m.n]}</div></header>
     <div class="card leccion"><h2>Microlección <small>lectura de unos ${minLectura(m)} min</small></h2>${m.leccion.map(s => `<h3>${s[0]}</h3><div>${s[1]}</div>`).join('')}${m.clave ? `<div class="clave"><b>Lo esencial</b><ul>${m.clave.map(c => `<li>${c}</li>`).join('')}</ul></div>` : ''}${fuentesHTML(m.fuentes)}</div>
+    ${PAUSAS[n] ? `<div class="card pausa"><p class="eyebrow">Pausa de 30 segundos · no cuenta para tu calificación</p><p class="caso">${PAUSAS[n][0]}</p>${(T.pausa || {})[n] ? `<div class="fb bien"><b>Respuesta sugerida.</b> ${PAUSAS[n][1]}</div>` : `<div class="row"><button class="btn" data-a="pausa" data-v="${n}">Ver una respuesta sugerida</button></div>`}</div>` : ''}
     <div class="card ejercicio"><h2>Ejercicio: ${m.ejercicio}</h2>${m.solo ? `<p class="nota">${m.solo}</p>` : ''}${EJ[n](p, did)}</div>
+    ${p ? `<div class="card dudas"><h2><label for="duda${n}">¿Qué duda te quedó?</label></h2><textarea id="duda${n}" rows="3" maxlength="300" data-bind="participantes.${p.id}.dudas.${n}" placeholder="Escríbela aquí. La verá el Equipo DELTA y la contestará en la sesión en vivo o en la reunión de entrega.">${esc(((p.dudas || {})[n]) || '')}</textarea><small>No escribas nombres ni datos de clientes. Máximo 300 caracteres.</small></div>` : ''}
     ${m.guia ? `<details class="card guia"><summary>Guía para conversar en la sesión en vivo</summary><ol>${m.guia.map(g => `<li>${g}</li>`).join('')}</ol></details>` : ''}`;
 }
 function calcComp(c) {
@@ -348,7 +374,7 @@ const EJ = {
       ${fld('Ingresos diarios aproximados (MXN)', inp(b + '.ingresosDia', o), 'Si esos ingresos se recuperan trabajando después, escribe 0.')}${fld('Costo estimado de recuperación técnica (MXN)', inp(b + '.recuperacion', o), 'Soporte, reinstalación, restauración.')}${fld('Clientes con entregas en riesgo', inp(b + '.clientesRiesgo', o))}
       ${fld('Posibles recargos por cliente (MXN)', inp(b + '.recargoCliente', o), 'Estimación propia; déjalo en blanco si no aplica.')}${fld('Utilidad o EBITDA mensual aproximado (MXN, opcional)', inp(b + '.utilidadMes', o), 'Para expresar el costo como porcentaje de tu utilidad. Solo lo ve el Equipo DELTA.')}</div>
       <h3 class="parte">Compara dos escenarios</h3>
-      <div class="grid2">${fld('Días que hoy tardarían en volver a operar', inp(b + '.diasHoy', o), 'Tu mejor estimación. La prueba de restauración del Módulo 3 ayuda a afinarla.')}${fld('Días que tardarían con las medidas del plan', inp(b + '.diasMeta', o), 'Por ejemplo, con respaldo probado y un equipo de reemplazo.')}</div>
+      <div class="grid2">${fld('Días que hoy tardarían en volver a operar', inp(b + '.diasHoy', o), 'Tu mejor estimación. La prueba de restauración del Módulo 7 ayuda a afinarla.')}${fld('Días que tardarían con las medidas del plan', inp(b + '.diasMeta', o), 'Por ejemplo, con respaldo probado y un equipo de reemplazo.')}</div>
       <div id="upd-calc">${UPD.calc()}</div>
       ${prevenirVsRecuperarHTML()}
       <div class="row end"><button class="btn p" data-a="hecho" data-v="5">Guardar y marcar el módulo como completado</button></div>`;
@@ -392,7 +418,7 @@ const UPD = {
   diagres: () => {
     const did = S.ui.did, st = diagStats(did), hs = ordenGravedad(hallazgos(did).filter(h => h.origen === 'Diagnóstico'));
     return `<div class="card resumen"><div class="rh"><div><h2>Resultado</h2><p>${st.contestadas} de ${DIAG.length} preguntas contestadas${st.total == null ? '' : ' · madurez general ' + Math.round(st.total) + '%'}</p></div>${sem(st.sem, st.total)}</div>
-      <div class="doms">${st.dom.map(d => `<div class="dom"><span>${d.n}</span><div class="bar"><i class="b-${d.sem}" style="width:${d.pct == null ? 0 : Math.max(4, d.pct)}%"></i></div>${sem(d.sem, d.pct)}</div>`).join('')}</div>
+      <p class="mini">Cómo se calcula el %: «Sí» vale 100, «Parcialmente» vale 50 y «No» vale 0; cada área es el promedio de sus 5 preguntas.</p><div class="doms">${st.dom.map(d => `<div class="dom"><span>${d.n}</span><div class="bar"><i class="b-${d.sem}" style="width:${d.pct == null ? 0 : Math.max(4, d.pct)}%"></i></div>${sem(d.sem, d.pct)}</div>`).join('')}</div>
       <p class="nota">Semáforo: rojo menos de 40%, amarillo de 40% a 70%, verde más de 70%.</p>
       <h3>${hs.length} hallazgo(s) generados por el diagnóstico</h3>${hs.length ? `<ul class="hall">${hs.map(h => `<li><b>${h.id}</b> ${esc(h.titulo)} ${gpill(h.g)}</li>`).join('')}</ul>` : '<p class="nota">Cada respuesta "No" o "Parcialmente" genera un hallazgo con acciones sugeridas.</p>'}<div class="row">${st.contestadas === DIAG.length ? '<button class="btn" data-a="codigo" data-v="diag">Enviar mis resultados al Equipo DELTA</button>' : ''}${siguienteParte(did, 'diagnostico')}</div></div>`;
   },
@@ -410,7 +436,7 @@ V.encuesta = () => {
   const b = 'encuesta.' + d.id, e = S.encuesta[d.id], precio = (k, t, h) => fld(t, inp(b + '.' + k, { type: 'number', min: 0, ph: '$ al mes' }), h);
   return `<h1>Encuesta final</h1><p class="lead">La contesta el dueño o socio del despacho. Son 3 minutos y nos ayuda a decidir si este servicio vale la pena.</p>
     <div class="card"><div class="f"><label id="lu">¿Qué tan útil fue el servicio para tu despacho?</label><div class="r5" role="radiogroup" aria-labelledby="lu">${[1, 2, 3, 4, 5].map(v => `<label><input type="radio" name="util" value="${v}" data-num data-bind="${b}.utilidad" ${e.utilidad === v ? 'checked' : ''}><span>${v}</span></label>`).join('')}</div><small>1 = nada útil · 5 = muy útil</small></div>
-      ${fld('¿Qué módulo fue el más útil?', `<select id="${idOf(b + '.modulo')}" data-bind="${b}.modulo"><option value="">Elige…</option>${MODULOS.map(m => `<option value="${m.n}"${String(e.modulo) === String(m.n) ? ' selected' : ''}>${m.n}. ${m.titulo}</option>`).join('')}<option value="otro"${e.modulo === 'otro' ? ' selected' : ''}>Otro</option></select>`)}
+      ${fld('¿Qué módulo fue el más útil?', `<select id="${idOf(b + '.modulo')}" data-bind="${b}.modulo"><option value="">Elige…</option>${MODS_ORD.map(m => `<option value="${m.n}"${String(e.modulo) === String(m.n) ? ' selected' : ''}>${dn(m.n)}. ${m.titulo}</option>`).join('')}<option value="otro"${e.modulo === 'otro' ? ' selected' : ''}>Otro</option></select>`)}
       ${fld('Si quieres, cuéntanos por qué', inp(b + '.moduloOtro'))}
       <div class="f"><label id="lc">¿Contratarías un servicio así de forma mensual?</label><div class="r3" role="radiogroup" aria-labelledby="lc">${['Sí', 'Tal vez', 'No'].map(t => `<label><input type="radio" name="contr" value="${t}" data-bind="${b}.contrataria" ${e.contrataria === t ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div></div></div>
     <div class="card"><h2>¿Cuánto valdría para tu despacho?</h2><p>Imagina que el servicio continúa como suscripción mensual: capacitación periódica, simulacros y seguimiento de los hallazgos. Escribe un precio <b>al mes, en pesos</b>, para cada pregunta. No hay respuestas correctas, y no mostramos precios para no influir en la tuya.</p>
@@ -425,6 +451,7 @@ V.reporte = () => {
   const d = D(); if (!d) return sinDespacho();
   const hs = ordenGravedad(hallazgos(d.id)), pl = plan30(d.id), b = 'plan30.' + d.id, ver = T.planTodos ? hs : hs.slice(0, 8), o = { upd: 'rep' };
   return `<div class="row between"><h1>Mi reporte</h1><button class="btn p" data-a="pdf" data-v="reporte">Guardar en PDF</button></div>
+    <div class="card revtit"><h2>Revisión con el titular</h2><p>En la reunión de entrega, el dueño o socio revisa este reporte (incluido el avance de cada persona) y el plan de 30 días. Que lo revise es lo que hace que el personal sí lo haga.</p><div class="f" style="max-width:260px">${fld('Fecha en que lo revisó', inp('despachos.' + d.id + '.revisado', { type: 'date' }))}</div></div>
     <div class="card plan30"><div class="row between"><h2>Plan de 30 días</h2>${hs.length ? '<button class="btn sm" data-a="plan30auto">Proponer las 3 de mayor gravedad</button>' : ''}</div>
       <p>Elige de 3 a 5 acciones y ponles <b>responsable y fecha</b>. Lo que no tiene dueño ni fecha, no se hace. El plan aparece en el reporte y se revisa en la llamada de seguimiento.</p>
       ${hs.length ? `<div class="scroll"><table class="t ed p30"><thead><tr><th>Incluir</th><th>ID</th><th>Acción sin costo</th><th>Responsable (puesto)</th><th>Fecha compromiso</th><th>Hecho</th></tr></thead><tbody>
@@ -477,7 +504,7 @@ function controlesHTML(did) {
 function procedimientoHTML(did) {
   const k = kit(did).restauracion, info = INFO_CRITICA.filter((t, i) => k.info && k.info[i]);
   return `<div class="docp">${docHead('Procedimiento de recuperación de archivos críticos', did)}
-    <p><b>Información crítica del despacho:</b> ${info.length ? info.map(esc).join('; ') + '.' : '<span class="linea">por capturar en el Módulo 3</span>'}</p>
+    <p><b>Información crítica del despacho:</b> ${info.length ? info.map(esc).join('; ') + '.' : '<span class="linea">por capturar en el Módulo 7</span>'}</p>
     <p><b>Dónde están los respaldos:</b> ${blanco(k.donde)}</p>
     <p><b>Copia más reciente si hoy fallara todo:</b> ${blanco(k.rpo)} · <b>Tiempo estimado para volver a trabajar:</b> ${blanco(k.rto)}</p>
     <ol class="pasosdoc"><li>Confirma con el responsable qué archivo o carpeta se perdió y de qué fecha se necesita.</li><li>Usa un equipo que funcione bien. Si hubo un ataque, que soporte técnico confirme que está limpio.</li><li>Abre el respaldo y busca la versión de la fecha requerida.</li><li>Restaura en una carpeta nueva, sin sobrescribir lo actual.</li><li>Abre el archivo y comprueba que está completo.</li><li>Anota la fecha, cuánto tardó y cualquier problema.</li></ol>
@@ -500,6 +527,8 @@ function reporteHTML(did) {
     <div class="cols2r"><div><h2>Semáforo por área</h2><table class="t semt"><tbody>${st.dom.map(x => `<tr><th>${x.n}</th><td><div class="bar"><i class="b-${x.sem}" style="width:${x.pct == null ? 0 : Math.max(4, x.pct)}%"></i></div></td><td>${sem(x.sem, x.pct)}</td></tr>`).join('')}</tbody></table></div>
     <div><h2>Resultado de la capacitación</h2><div class="grid3 res"><div class="tile"><span>Promedio inicial</span><b>${cs.ini == null ? '—' : r1(cs.ini) + '%'}</b></div><div class="tile"><span>Promedio final</span><b>${cs.fin == null ? '—' : r1(cs.fin) + '%'}</b></div><div class="tile"><span>Mejora</span><b>${cs.mejora == null ? '—' : (cs.mejora >= 0 ? '+' : '') + r1(cs.mejora) + ' pts'}</b></div></div>
       <p class="mini">${cs.n} participante(s); ${cs.pares} con evaluación inicial y final. Simulador de phishing: ${cs.phishing == null ? 'sin datos' : r1(cs.phishing) + '% de aciertos'}.</p>
+      ${(() => { const pp = participantesDe(did).filter(conDatos).sort((a, b) => a.alias.localeCompare(b.alias, 'es')); return pp.length ? `<h3>Avance y resultados por persona</h3><table class="t"><thead><tr><th>Alias</th><th>Quiz inicial</th><th>Quiz final</th><th>Mejora</th><th>Módulos obligatorios</th></tr></thead><tbody>${pp.map(p => `<tr><th>${esc(p.alias)}</th><td>${acTxt(p.quizInicial)}</td><td>${acTxt(p.quizFinal)}</td><td>${p.quizInicial && p.quizFinal ? difAc(p.quizInicial, p.quizFinal) : '—'}</td><td>${OBLIG.filter(n => (p.avance || [])[n - 1]).length} de ${OBLIG.length}</td></tr>`).join('')}</tbody></table><p class="mini">Aciertos entre 16 preguntas. Lo ve el titular del despacho; el personal lo sabe desde que empieza.</p>` : ''; })()}
+      ${S.despachos[did] && S.despachos[did].revisado ? `<p class="mini">Revisado con el titular el ${fechaMx(S.despachos[did].revisado)}.</p>` : ''}
       <h2>Costo estimado de una interrupción</h2>${calcListo(c) ? `<div class="grid3 res">${[1, 2, 3].map(n => `<div class="tile"><span>${n} día${n > 1 ? 's' : ''}</span><b>${mxn(calcCosto(c, n).total)}</b></div>`).join('')}</div><p class="mini">${pill('Supuestos capturados por el despacho', 'sup')} Fuente: calculadora del Módulo 5, datos del propio despacho${c.fecha ? ', ' + fechaMx(c.fecha) : ''}. No es una cifra externa ni un pronóstico. ${utilidadTxt(c)}${num(c.diasHoy) > 0 && c.diasMeta !== '' && c.diasMeta != null ? ` Según el despacho, pasar de ${r1(num(c.diasHoy))} a ${r1(num(c.diasMeta))} día(s) de interrupción evitaría unos ${mxn(calcCosto(c, num(c.diasHoy)).total - calcCosto(c, num(c.diasMeta)).total)} por incidente.` : ''}</p>` : '<p class="mini">Pendiente: el dueño captura sus datos en la calculadora del Módulo 5.</p>'}</div></div>
     ${efResumenHTML(did)}
     <h2>Los ${top.length || 5} hallazgos principales</h2>${top.length ? `<table class="t"><thead><tr><th>ID</th><th>Hallazgo</th><th>Impacto en el negocio</th><th>Fundamento</th><th>Gravedad</th></tr></thead><tbody>${top.map(h => `<tr><th>${h.id}</th><td>${esc(h.titulo)}<br><small>Origen: ${h.origen.toLowerCase()} · ${esc(h.det)}</small></td><td>${esc(h.riesgo)}</td><td>${fundHTML(h.f)}</td><td>${gpill(h.g)}</td></tr>`).join('')}</tbody></table>` : '<p class="mini">Sin hallazgos todavía.</p>'}
@@ -530,7 +559,9 @@ V.despachos = () => {
     ${ds.map(d => { const b = 'despachos.' + d.id, ps = participantesDe(d.id); return `<div class="card ${d.id === S.ui.did ? 'activo-c' : ''}"><div class="row between"><h2>${esc(d.nombre)} ${d.stub ? pill('Creado desde un dispositivo; falta registrar', 'g-media') : ''}</h2><span>Código para el personal: <code>${esc(d.id)}</code></span></div>
       <div class="grid3">${fld('Nombre', inp(b + '.nombre', { ph: POR_DEFINIR }))}${fld('Empleados', inp(b + '.empleados', { type: 'number', min: 1 }))}${fld('Computadoras', inp(b + '.computadoras', { type: 'number', min: 0 }))}
       ${fld('Quién decide las compras', inp(b + '.decide', { ph: 'Puesto, por ejemplo: socio director' }))}${fld('Responsable del Equipo DELTA', inp(b + '.responsable', { ph: POR_DEFINIR }))}${fld('Horas invertidas por el equipo', inp(b + '.horas', { type: 'number', min: 0 }))}
-      ${fld('Fecha de la sesión en vivo', inp(b + '.fechaSesion', { type: 'date' }))}${fld('Fecha de la reunión de entrega', inp(b + '.fechaEntrega', { type: 'date' }))}</div>
+      ${fld('Fecha de la sesión en vivo', inp(b + '.fechaSesion', { type: 'date' }))}${fld('Fecha de la reunión de entrega', inp(b + '.fechaEntrega', { type: 'date' }))}
+      ${fld('Hora de la sesión en vivo', inp(b + '.horaSesion', { type: 'time' }), 'Hora de México. Va en el enlace para el personal.')}${fld('Hora de la reunión de entrega', inp(b + '.horaEntrega', { type: 'time' }))}${fld('Enlace de la videollamada', inp(b + '.enlaceVideo', { ph: 'https://…' }), 'Debe empezar con https://. Se usa para la sesión, la entrega y el examen final.')}</div>
+      ${recordatorios(d)}
       <div class="f"><label>Enlace para el personal</label><div class="enlace"><input readonly value="${esc(enlaceDespacho(d.id))}" aria-label="Enlace para el personal"><button class="btn sm" data-a="copiar" data-v="${esc(enlaceDespacho(d.id))}">Copiar enlace</button></div><small>Quien lo abre entra directo a este despacho, sin escribir el código. Sirve cuando la app esté publicada en una dirección web; si se comparte como archivo, el personal escribe el código.</small></div>
       ${seguimiento(d)}
       <div class="row end">${T.confirm === d.id ? `<button class="btn no" data-a="borrar" data-v="${esc(d.id)}">Sí, eliminar el despacho y sus datos</button><button class="btn" data-a="conf" data-v="">Cancelar</button>` : `<button class="btn" data-a="conf" data-v="${esc(d.id)}">Eliminar</button>`}<button class="btn ${d.id === S.ui.did ? '' : 'p'}" data-a="usar" data-v="${esc(d.id)}">${d.id === S.ui.did ? 'Despacho activo' : 'Trabajar con este despacho'}</button></div></div>`; }).join('')}
@@ -545,10 +576,16 @@ function seguimiento(d) {
   return `<div class="segui"><div class="row between"><h3>Quién ha enviado resultados</h3><div class="f" style="max-width:220px">${fld('Participantes esperados', inp('despachos.' + d.id + '.esperados', { type: 'number', min: 0, ph: 'Ej. 6' }))}</div></div>
     <div class="grid4 res"><div class="tile ${esp && ini >= esp ? 'ok' : ''}"><span>Quiz inicial</span><b>${de(ini)}</b></div><div class="tile ${esp && fin >= esp ? 'ok' : ''}"><span>Quiz final</span><b>${de(fin)}</b></div><div class="tile"><span>Con los dos (cuentan para la mejora)</span><b>${de(par)}</b></div><div class="tile ${diagListo(d.id) && efListo(d.id) && tiListo(d.id) && en.ts ? 'ok' : ''}"><span>Dueño o socio</span><b style="font-size:1rem">Diagnóstico ${nd}/${DIAG.length} · e.firmas ${efListo(d.id) ? '✓' : 'falta'} · TI ${tiListo(d.id) ? '✓' : 'falta'} · ${en.ts ? 'encuesta ✓' : 'sin encuesta'}</b></div></div>
     ${esp && ini < esp ? `<p class="fb mal">Faltan ${esp - ini} persona(s) por enviar el quiz inicial. Si alguien no aparece en la lista, todavía no ha mandado ningún código.</p>` : ''}
-    ${ps.length ? `<div class="scroll"><table class="t segt"><thead><tr><th>Alias</th><th>Quiz inicial</th><th>Módulo 1</th><th>Sesión en vivo (4 y 6)</th><th>Quiz final</th><th>Última actividad</th></tr></thead><tbody>${ps.map(p => { const av = p.avance || []; return `<tr><th><button class="lnk" data-a="rp" data-v="${p.id}">${esc(p.alias)}</button></th><td>${si(p.quizInicial, p.quizInicial ? r1(p.quizInicial.pct) + '%' : '')}</td><td>${si(av[0])}</td><td>${av[3] && av[5] ? si(1) : av[3] || av[5] ? '<span class="ok-t">1 de 2</span>' : '<span class="falta">Falta</span>'}</td><td>${si(p.quizFinal, p.quizFinal ? r1(p.quizFinal.pct) + '%' : '')}</td><td>${ult(p)}</td></tr>`; }).join('')}</tbody></table></div>` : '<p class="nota">Aún no llega ningún código de este despacho. Se importan en Datos.</p>'}
+    ${ps.length ? `<div class="scroll"><table class="t segt"><thead><tr><th>Alias</th><th>Quiz inicial</th><th>Obligatorios (1 a 4)</th><th>Sesión en vivo</th><th>Quiz final</th><th>Mejora</th><th>Dudas</th><th>Última actividad</th></tr></thead><tbody>${ps.map(p => { const av = p.avance || [], nob = OBLIG.filter(n => av[n - 1]).length, nd = Object.values(p.dudas || {}).filter(x => String(x).trim()).length; return `<tr><th><button class="lnk" data-a="rp" data-v="${p.id}">${esc(p.alias)}</button></th><td>${si(p.quizInicial, acTxt(p.quizInicial))}</td><td>${nob === OBLIG.length ? si(1, '4 de 4') : nob ? `<span class="ok-t">${nob} de 4</span>` : '<span class="falta">Falta</span>'}</td><td>${repoEstado(d, p) === 'na' ? (sesionHecha(p) ? si(1) : '—') : repoTxt(d, p)}</td><td>${si(p.quizFinal, acTxt(p.quizFinal))}</td><td>${p.quizInicial && p.quizFinal ? difAc(p.quizInicial, p.quizFinal) + ' (' + difPts(p.quizInicial, p.quizFinal).replace(' puntos porcentuales', ' pp') + ')' : '—'}</td><td>${nd || '—'}</td><td>${ult(p)}</td></tr>`; }).join('')}</tbody></table></div>` : '<p class="nota">Aún no llega ningún código de este despacho. Se importan en Datos.</p>'}
     <p class="mini">Diagnóstico ${nd === DIAG.length ? 'completo' : nd + ' de ' + DIAG.length} · e.firmas y sellos ${efListo(d.id) ? 'completo' : 'pendiente'} · TI ${tiListo(d.id) ? 'completo' : 'pendiente'} · calculadora ${calcListo(k.calculadora) ? 'capturada' : 'pendiente'} · encuesta ${en.ts ? 'enviada' : 'pendiente'}. "Última actividad" es la hora en que la persona contestó algo en su dispositivo, según el último código recibido.</p></div>`;
 }
-const enlaceDespacho = id => baseURL() + '?d=' + id;
+const enlaceDespacho = id => {
+  const d = S.despachos[id] || {}, q = ['d=' + id];
+  if (d.fechaSesion) q.push('s=' + d.fechaSesion + (d.horaSesion ? 'T' + d.horaSesion : ''));
+  if (d.fechaEntrega) q.push('e=' + d.fechaEntrega + (d.horaEntrega ? 'T' + d.horaEntrega : ''));
+  if (/^https:\/\//i.test(d.enlaceVideo || '')) q.push('u=' + encodeURIComponent(d.enlaceVideo));
+  return baseURL() + '?' + q.join('&');
+};
 const sinDespachoC = () => `<div class="card aviso"><h2>Elige un despacho</h2><p>Registra o selecciona un despacho en la pantalla <a href="#despachos">Despachos</a>.</p></div>`;
 V.proceso = () => {
   const d = D(); if (!d) return sinDespachoC();

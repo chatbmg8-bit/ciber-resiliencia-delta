@@ -155,6 +155,11 @@ const oportunidadesVivas = did => oportunidades(did).filter(h => h.estado !== 'D
 
 /* --- Capacitación --- */
 const forma = z => FORMAS[(z && z.forma) || 'A'];
+/* Aciertos: lo que ve la persona ("7 de 16"); el porcentaje queda para reportes del Equipo */
+const nAc = z => z ? Math.round(z.pct * (z.resp ? z.resp.length : 16) / 100) : null;
+const acTxt = z => z ? nAc(z) + ' de ' + (z.resp ? z.resp.length : 16) : '—';
+const difAc = (a, b) => { const d = nAc(b) - nAc(a); return (d >= 0 ? '+' : '') + d + (Math.abs(d) === 1 ? ' acierto' : ' aciertos'); };
+const difPts = (a, b) => (b.pct - a.pct >= 0 ? '+' : '') + r1(b.pct - a.pct) + ' puntos porcentuales';
 function calificar(resp, f) { const Q = FORMAS[f || 'A']; let ok = 0; Q.forEach((q, i) => { if (resp[i] === q.c) ok++; }); return Math.round(ok / Q.length * 1000) / 10; }
 const acierta = (z, marca) => { const Q = forma(z), i = Q.findIndex(q => q[marca]); return z.resp[i] === Q[i].c; };
 const barajar = n => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
